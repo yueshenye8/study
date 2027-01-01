@@ -6,10 +6,10 @@
 <title>我的知识库 · 学习总结</title>
 <style>
   :root{
-    --bg:#f5f6f8; --surface:#ffffff; --surface-2:#f9fafb; --line:#e6e8ec;
-    --ink:#1c2026; --ink-2:#4b5563; --muted:#8a93a2; --accent:#4f46e5;
-    --accent-soft:#eef0ff; --radius:14px;
-    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+    --bg:#f4f5f8; --surface:#ffffff; --surface-2:#f8f9fb; --line:#e7e9ee;
+    --ink:#161a20; --ink-2:#48505e; --muted:#8b93a3; --accent:#4f46e5;
+    --accent-2:#7c3aed; --accent-soft:#eef0ff; --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 10px 28px rgba(16,24,40,.06);
   }
   *{box-sizing:border-box}
   html,body{height:100%}
@@ -21,8 +21,11 @@
   button{font-family:inherit;cursor:pointer}
   input,select{font-family:inherit;font-size:14px;color:var(--ink)}
   [hidden]{display:none !important}
+  ::selection{background:#dfe3ff}
 
   .app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+  body.is-detail .app{grid-template-columns:1fr}
+  body.is-detail .sidebar{display:none}
 
   /* ===== 左侧导航 ===== */
   .sidebar{
@@ -33,16 +36,16 @@
   .brand-logo{
     width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#4f46e5,#8b5cf6);
     display:grid;place-items:center;color:#fff;font-size:17px;flex:none;
+    box-shadow:0 6px 14px rgba(79,70,229,.28);
   }
   .brand h1{font-size:16px;margin:0;font-weight:700;letter-spacing:.2px}
   .brand p{margin:0;font-size:11.5px;color:var(--muted)}
   .nav{flex:1;overflow-y:auto;padding-right:2px}
-  .nav-title{
-    font-size:11.5px;color:var(--muted);letter-spacing:.6px;padding:16px 8px 6px;
-  }
+  .nav-title{font-size:11.5px;color:var(--muted);letter-spacing:.6px;padding:16px 8px 6px}
   .nav-item{
     width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;
-    padding:8px 10px;border-radius:9px;color:var(--ink-2);text-align:left;font-size:13.5px;margin-bottom:2px;
+    padding:8px 10px;border-radius:10px;color:var(--ink-2);text-align:left;font-size:13.5px;margin-bottom:2px;
+    transition:background .15s,color .15s;
   }
   .nav-item:hover{background:var(--surface-2)}
   .nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -59,7 +62,7 @@
   .tag-cloud{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
   .tag-chip{
     border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
-    font-size:12px;padding:2px 9px;border-radius:99px;
+    font-size:12px;padding:2px 9px;border-radius:99px;transition:all .15s;
   }
   .tag-chip:hover{border-color:#c7cbf7;color:var(--accent)}
   .tag-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -67,37 +70,44 @@
   .side-foot{border-top:1px solid var(--line);padding:12px 8px 0;font-size:11.5px;color:var(--muted);line-height:1.8}
   .side-foot b{color:var(--ink-2);font-weight:600}
 
-  /* ===== 右侧主区 ===== */
-  .main{padding:28px 34px 56px;min-width:0}
+  /* ===== 右侧列表区 ===== */
+  .main{padding:30px 36px 60px;min-width:0}
   .main-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  .main-head h2{margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:.2px}
+  .main-head h2{margin:0 0 6px;font-size:26px;font-weight:750;letter-spacing:.3px}
   .main-head p{margin:0;color:var(--muted);font-size:13px}
-  .toolbar{display:flex;gap:10px;margin:20px 0 18px;flex-wrap:wrap}
+  .toolbar{display:flex;gap:10px;margin:22px 0 20px;flex-wrap:wrap}
   .search{flex:1;min-width:220px;position:relative}
   .search input{
-    width:100%;height:40px;border:1px solid var(--line);border-radius:11px;background:var(--surface);
-    padding:0 12px 0 36px;outline:none;transition:border-color .15s, box-shadow .15s;
+    width:100%;height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:0 14px 0 38px;outline:none;transition:border-color .15s, box-shadow .15s;
   }
   .search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
-  .search .mag{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+  .search .mag{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+  .search input::-webkit-search-cancel-button{cursor:pointer}
   .toolbar select{
-    height:40px;border:1px solid var(--line);border-radius:11px;background:var(--surface);padding:0 12px;outline:none;
+    height:42px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0 12px;outline:none;
   }
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
   .card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:18px 18px 14px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:10px;
-    transition:transform .15s, box-shadow .15s, border-color .15s;min-height:164px;
+    padding:18px 18px 15px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:10px;
+    transition:transform .16s, box-shadow .16s, border-color .16s;min-height:168px;position:relative;
   }
-  .card:hover{transform:translateY(-2px);border-color:#d6d9f5;box-shadow:0 12px 28px rgba(16,24,40,.09)}
+  .card:hover{transform:translateY(-2px);border-color:#d3d7f6;box-shadow:0 14px 30px rgba(16,24,40,.09)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .card::after{
+    content:"→";position:absolute;right:16px;bottom:12px;color:#c3c8d6;font-size:14px;opacity:0;
+    transition:opacity .16s, transform .16s;
+  }
+  .card:hover::after{opacity:1;transform:translateX(2px)}
   .card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .cat-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-2);font-weight:500}
   .cat-dot{width:8px;height:8px;border-radius:50%;flex:none}
   .card time{font-size:11.5px;color:var(--muted)}
-  .card h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:650}
+  .card h3{margin:0;font-size:15.5px;line-height:1.45;font-weight:650;padding-right:6px}
   .card .summary{margin:0;color:var(--ink-2);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+  .card .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px;padding-right:18px}
   .mini-tag{font-size:11.5px;color:var(--muted);background:var(--surface-2);padding:1px 8px;border-radius:99px}
 
   /* 空状态 */
@@ -113,41 +123,54 @@
   .empty p{margin:0 auto 18px;max-width:420px;color:var(--muted);font-size:13px}
   .empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
-  /* ===== 只读详情弹层 ===== */
+  /* ===== 全屏详情视图 ===== */
   .btn{
     border:1px solid var(--line);background:var(--surface);color:var(--ink);
     padding:8px 14px;border-radius:10px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;
+    transition:background .15s,border-color .15s,color .15s;
   }
   .btn:hover{background:var(--surface-2)}
   .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   .btn.primary:hover{background:#4338ca}
-  .overlay{
-    position:fixed;inset:0;background:rgba(15,23,42,.42);backdrop-filter:blur(2px);
-    display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;
+
+  .detail-view{min-height:100vh;display:flex;flex-direction:column}
+  .detail-topbar{
+    position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 24px;background:rgba(244,245,248,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
   }
-  .modal{
-    width:min(760px,100%);max-height:calc(100vh - 48px);background:var(--surface);border-radius:18px;
-    box-shadow:0 24px 60px rgba(15,23,42,.22);display:flex;flex-direction:column;overflow:hidden;
+  .detail-topbar .left{display:flex;align-items:center;gap:10px;min-width:0}
+  .back-btn{
+    border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 14px;
+    font-size:13.5px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;flex:none;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
   }
-  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
-  .modal-head h3{margin:0;font-size:15px;color:var(--ink-2);font-weight:600}
-  .modal-head .x{border:0;background:transparent;font-size:20px;color:var(--muted);line-height:1;padding:4px 6px;border-radius:8px}
-  .modal-head .x:hover{background:var(--surface-2);color:var(--ink)}
-  .modal-body{padding:22px 24px 24px;overflow-y:auto}
-  .detail-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:10px}
-  .detail-title{margin:0 0 12px;font-size:21px;line-height:1.4;font-weight:700}
+  .back-btn:hover{border-color:#c7cbf7;color:var(--accent)}
+  .crumb{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .detail-topbar .right{display:flex;gap:8px;flex:none}
+
+  .detail-scroll{flex:1;overflow-y:auto}
+  .detail-wrap{max-width:880px;margin:0 auto;padding:34px 24px 90px}
+  .detail-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .detail-meta .sep{width:3px;height:3px;border-radius:50%;background:#c3c8d6}
+  .detail-title{margin:0 0 16px;font-size:30px;line-height:1.38;font-weight:760;letter-spacing:.2px}
   .detail-summary{
-    margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);
-    color:#3730a3;font-size:14px;line-height:1.7;
+    margin:0 0 18px;padding:16px 18px;border-radius:14px;
+    background:linear-gradient(135deg,#eef0ff,#f4f0ff);border:1px solid #e0e3ff;
+    color:#3730a3;font-size:15px;line-height:1.75;font-weight:500;
   }
-  .detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-  .detail-tags .mini-tag{font-size:12px;padding:3px 10px}
+  .detail-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .detail-tags .mini-tag{font-size:12.5px;padding:4px 12px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
   .detail-content{
     margin:0;white-space:pre-wrap;word-break:break-word;
-    font-family:inherit;font-size:14.5px;line-height:1.9;color:var(--ink);
-    border-top:1px solid var(--line);padding-top:16px;
+    font-family:inherit;font-size:16px;line-height:2.0;color:#252c38;
+    border-top:1px solid var(--line);padding-top:24px;
   }
-  .modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:var(--surface-2)}
+  .detail-foot{
+    margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    font-size:12.5px;color:var(--muted);
+  }
 
   .toast{
     position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
@@ -167,12 +190,18 @@
     #cat-list{display:flex;gap:4px}
     .nav-item{width:auto;white-space:nowrap;margin:0}
     .main{padding:20px 16px 40px}
+    .detail-topbar{padding:10px 14px}
+    .crumb{display:none}
+    .detail-wrap{padding:24px 18px 70px}
+    .detail-title{font-size:23px}
+    .detail-content{font-size:15.5px;line-height:1.95}
   }
 </style>
 </head>
 <body>
-<div class="app">
-  <!-- ===== 左侧：分类导航 / 标签 ===== -->
+
+<!-- ===== 视图一：知识列表 ===== -->
+<div class="app" id="app">
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-logo">✦</div>
@@ -199,8 +228,7 @@
     </div>
   </aside>
 
-  <!-- ===== 右侧：主内容区 ===== -->
-  <main class="main">
+  <main class="main" id="list-view">
     <div class="main-head">
       <div>
         <h2 id="view-title">全部知识</h2>
@@ -224,20 +252,21 @@
   </main>
 </div>
 
-<!-- ===== 只读详情弹层 ===== -->
-<div class="overlay" id="overlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
-    <div class="modal-head">
-      <h3>学习总结详情</h3>
-      <button class="x" id="modal-close" type="button" aria-label="关闭">✕</button>
+<!-- ===== 视图二：全屏详情 ===== -->
+<section class="detail-view" id="detail-view" hidden>
+  <div class="detail-topbar">
+    <div class="left">
+      <button class="back-btn" id="btn-back" type="button">← 返回知识库</button>
+      <span class="crumb" id="crumb"></span>
     </div>
-    <div class="modal-body" id="detail-body"></div>
-    <div class="modal-foot">
+    <div class="right">
       <button class="btn" id="btn-copy" type="button">复制全文</button>
-      <button class="btn primary" id="btn-close2" type="button">关闭</button>
     </div>
   </div>
-</div>
+  <div class="detail-scroll" id="detail-scroll">
+    <div class="detail-wrap" id="detail-wrap"></div>
+  </div>
+</section>
 
 <div class="toast" id="toast"></div>
 
@@ -258,9 +287,9 @@ let state = {
   activeCat: 'all',
   activeTag: null,
   q: '',
-  sort: 'updated'
+  sort: 'updated',
+  currentId: null
 };
-let currentNote = null;
 
 function normalizeNote(r){
   const t = r.createdAt || (r.date ? Date.parse(r.date) : Date.now());
@@ -347,7 +376,7 @@ function renderTags(){
   });
 }
 
-/* ============ 渲染：主区域 ============ */
+/* ============ 渲染：列表 ============ */
 function getFilteredNotes(){
   let list = state.notes.slice();
   if (state.activeCat !== 'all') list = list.filter(n => n.cat === state.activeCat);
@@ -420,7 +449,7 @@ function renderMain(){
   }).join('');
 
   grid.querySelectorAll('.card').forEach(card => {
-    const open = () => openDetail(card.dataset.id);
+    const open = () => { location.hash = '#/note/' + encodeURIComponent(card.dataset.id); };
     card.addEventListener('click', open);
     card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
   });
@@ -432,37 +461,70 @@ function renderAll(){
   renderMain();
 }
 
-/* ============ 只读详情 ============ */
-function openDetail(id){
-  const n = state.notes.find(x => x.id === id);
-  if (!n) return;
-  currentNote = n;
+/* ============ 全屏详情视图 ============ */
+function getNoteFromHash(){
+  const m = location.hash.match(/^#\/note\/(.+)$/);
+  if (!m) return null;
+  const id = decodeURIComponent(m[1]);
+  return state.notes.find(n => n.id === id) || null;
+}
+
+function renderDetail(n){
   const c = getCat(n.cat);
   const tags = (n.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join('');
-  $('#detail-body').innerHTML = `
+  $('#crumb').textContent = n.title;
+  $('#detail-wrap').innerHTML = `
     <div class="detail-meta">
       <span class="cat-chip"><span class="cat-dot" style="background:${c.color}"></span>${esc(c.icon)} ${esc(c.name)}</span>
+      <span class="sep"></span>
       <span>${esc(fmtDate(n))}</span>
     </div>
-    <h2 class="detail-title" id="detail-title">${esc(n.title)}</h2>
+    <h1 class="detail-title">${esc(n.title)}</h1>
     ${n.summary ? `<p class="detail-summary">${esc(n.summary)}</p>` : ''}
     ${tags ? `<div class="detail-tags">${tags}</div>` : ''}
-    <pre class="detail-content">${esc(n.content || '暂无详细内容')}</pre>`;
-
-  $('#overlay').hidden = false;
-  document.body.style.overflow = 'hidden';
-  $('#detail-body').scrollTop = 0;
+    <pre class="detail-content">${esc(n.content || '暂无详细内容')}</pre>
+    <div class="detail-foot">
+      <span>来自我的学习总结知识库 · 只读展示</span>
+      <button class="btn" id="btn-back2" type="button">← 返回知识库</button>
+    </div>`;
+  const b2 = $('#btn-back2');
+  if (b2) b2.addEventListener('click', goBack);
+  $('#detail-scroll').scrollTop = 0;
+  document.title = n.title + ' · 我的知识库';
 }
 
-function closeDetail(){
-  $('#overlay').hidden = true;
-  document.body.style.overflow = '';
-  currentNote = null;
+function showListView(){
+  state.currentId = null;
+  document.body.classList.remove('is-detail');
+  $('#detail-view').hidden = true;
+  $('#app').hidden = false;
+  document.title = '我的知识库 · 学习总结';
 }
 
+function showDetailView(n){
+  state.currentId = n.id;
+  renderDetail(n);
+  $('#app').hidden = true;
+  $('#detail-view').hidden = false;
+  document.body.classList.add('is-detail');
+  window.scrollTo(0, 0);
+}
+
+function route(){
+  const n = getNoteFromHash();
+  if (n) showDetailView(n);
+  else showListView();
+}
+
+function goBack(){
+  if (location.hash && location.hash !== '#/') location.hash = '#/';
+}
+
+/* ============ 复制 ============ */
 function copyCurrent(){
-  if (!currentNote) return;
-  const text = `${currentNote.title}\n\n${currentNote.summary ? '一句话总结：' + currentNote.summary + '\n\n' : ''}${currentNote.content}`;
+  const n = state.notes.find(x => x.id === state.currentId);
+  if (!n) return;
+  const text = `${n.title}\n\n${n.summary ? '一句话总结：' + n.summary + '\n\n' : ''}${n.content}`;
   const done = () => toast('已复制到剪贴板');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
@@ -489,13 +551,14 @@ $('#nav-all').addEventListener('click', () => {
 $('#search').addEventListener('input', e => { state.q = e.target.value; renderMain(); });
 $('#sort').addEventListener('change', e => { state.sort = e.target.value; renderMain(); });
 $('#btn-copy').addEventListener('click', copyCurrent);
-$('#modal-close').addEventListener('click', closeDetail);
-$('#btn-close2').addEventListener('click', closeDetail);
-$('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeDetail(); });
+$('#btn-back').addEventListener('click', goBack);
+window.addEventListener('hashchange', route);
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#overlay').hidden) closeDetail();
-  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+  if (e.key === 'Escape' && document.body.classList.contains('is-detail')) {
+    goBack();
+  }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && !document.body.classList.contains('is-detail')) {
     e.preventDefault();
     $('#search').focus();
   }
@@ -504,6 +567,7 @@ document.addEventListener('keydown', e => {
 /* ============ 启动 ============ */
 loadNotes();
 renderAll();
+route();
 </script>
 </body>
 </html>
