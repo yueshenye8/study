@@ -1,0 +1,52 @@
+name: fetch-ez-trees-glb
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-ez-trees-glb.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download 8 GLB files into assets/ez-trees
+        run: |
+          set -euo pipefail
+          mkdir -p assets/ez-trees
+          cd assets/ez-trees
+          curl -fsSL -A 'Mozilla/5.0' -o oak-medium.glb   https://aka.doubaocdn.com/s/V0LDGD2BFe
+          curl -fsSL -A 'Mozilla/5.0' -o oak-medium-b.glb https://aka.doubaocdn.com/s/L4kEDYfs60
+          curl -fsSL -A 'Mozilla/5.0' -o ash-medium.glb   https://aka.doubaocdn.com/s/hQDX2r99WV
+          curl -fsSL -A 'Mozilla/5.0' -o ash-medium-b.glb https://aka.doubaocdn.com/s/CncwcJySil
+          curl -fsSL -A 'Mozilla/5.0' -o pine-large.glb   https://aka.doubaocdn.com/s/8Ph7QdPvOE
+          curl -fsSL -A 'Mozilla/5.0' -o pine-large-b.glb https://aka.doubaocdn.com/s/8AhIa49IBx
+          curl -fsSL -A 'Mozilla/5.0' -o bush-2.glb       https://aka.doubaocdn.com/s/MSWl4Irh5y
+          curl -fsSL -A 'Mozilla/5.0' -o bush-3.glb       https://aka.doubaocdn.com/s/02ibrNJiQ7
+
+      - name: Verify magic header + size
+        run: |
+          set -euo pipefail
+          cd assets/ez-trees
+          for f in oak-medium oak-medium-b ash-medium ash-medium-b pine-large pine-large-b bush-2 bush-3; do
+            magic=$(head -c 4 "$f.glb")
+            size=$(stat -c%s "$f.glb")
+            echo "$f.glb $size $magic"
+            [ "$magic" = "glTF" ] || { echo "bad magic: $f"; exit 1; }
+            [ "$size" -gt 400000 ] || { echo "too small: $f"; exit 1; }
+          done
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/ez-trees/*.glb
+          if git diff --cached --quiet; then echo 'nothing to commit'; exit 0; fi
+          git commit -m 'feat(kb): add ez-trees glb assets (8 trees)'
+          git push
