@@ -292,6 +292,8 @@
 
 <div class="toast" id="toast"></div>
 
+<!-- 仓库中的知识条目（由 AI 总结后推送，页面自动合并展示） -->
+<script src="notes-data.js"></script>
 <script>
 /* ============ 数据层 ============ */
 const STORE_KEY = 'study-kb-v1';
@@ -656,9 +658,34 @@ $('#file-import').addEventListener('change', e => {
   reader.readAsText(file);
 });
 
+/* ============ 仓库数据：notes-data.js ============ */
+function loadRemoteNotes(){
+  const remote = Array.isArray(window.KB_REMOTE_NOTES) ? window.KB_REMOTE_NOTES : [];
+  if (!remote.length) return;
+  const localIds = new Set(state.notes.map(n => n.id));
+  let added = 0;
+  remote.forEach(r => {
+    if (!r || !r.id || localIds.has(r.id)) return;
+    const t = r.createdAt || (r.date ? Date.parse(r.date) : Date.now());
+    state.notes.push({
+      id: r.id,
+      title: r.title || '',
+      cat: r.cat || 'tech',
+      tags: Array.isArray(r.tags) ? r.tags : [],
+      summary: r.summary || '',
+      content: r.content || '',
+      createdAt: t,
+      updatedAt: r.updatedAt || t
+    });
+    added++;
+  });
+  if (added) renderAll();
+}
+
 /* ============ 启动 ============ */
 loadState();
 renderAll();
+loadRemoteNotes();
 </script>
 </body>
 </html>
