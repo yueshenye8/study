@@ -1,0 +1,56 @@
+name: deploy rock-maker page
+
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-rock.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  download-and-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download files from CDN
+        run: |
+          set -e
+          mkdir -p assets/game-kit _tmp
+          curl -fsSL --compressed --retry 6 --retry-delay 6 --max-time 300 -o _tmp/rock.html "https://aka.doubaocdn.com/s/5oWOsPhdEr"
+          curl -fsSL --compressed --retry 6 --retry-delay 6 --max-time 300 -o _tmp/notes.js "https://aka.doubaocdn.com/s/k2uF3LsJSx"
+          curl -fsSL --compressed --retry 6 --retry-delay 6 --max-time 300 -o _tmp/stub.html "https://aka.doubaocdn.com/s/q3kIetaUyj"
+          ls -l _tmp
+          sha256sum _tmp/*
+
+      - name: Verify sha256
+        run: |
+          set -e
+          echo "2048120e9c1f47a14093073fa13b34eceb0c48a1cbb40d6334a837180fd4f97b  _tmp/rock.html" | sha256sum -c -
+          echo "c8311d222c43ef3356e1889bb393da6cf62a5ef890ea3f014ba412ccc0c0e9e8  _tmp/notes.js" | sha256sum -c -
+          echo "fa0e96457b751ecdeb18957e7a5cf88e509a053c2858b33a1ee867213bbc7c24  _tmp/stub.html" | sha256sum -c -
+
+      - name: Place files
+        run: |
+          set -e
+          grep -q "石头构造器" _tmp/rock.html && echo rock-ok
+          cp _tmp/rock.html assets/game-kit/rock-maker.html
+          cp _tmp/notes.js notes-data.js
+          cp _tmp/stub.html assets/game-kit/index.html
+          rm -rf _tmp
+          grep -c "rock-maker-param-builder" notes-data.js
+          grep -c "mZS4wMWw8h" assets/game-kit/index.html
+
+      - name: Commit and push
+        run: |
+          set -e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/game-kit/rock-maker.html notes-data.js assets/game-kit/index.html
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "feat(game-kit): add rock-maker (石头构造器) + 程序化乱石组件卡 + notes 条目; point game-kit stub to updated page"
+          git pull --rebase origin main
+          git push
