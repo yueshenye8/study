@@ -95,5 +95,20 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-01",
     "content": "- 现象：vite dev 页面一直停在 Loading assets...，控制台报 Failed to load module script ... MIME type of \"\"（指向 reveal 的 vertex/fragment.glsl），服务端日志有 Pre-transform error: Failed to load url /src/main.js (resolved id: D:/...). Does the file exist?；vite build 报 emitted chunks/assets fileName must not be absolute: \"D:/.../index.html\"。\n- 原因：项目位于 C:\\Users\\qyduan\\Doubao\\...（映射到 D:\\doubao\\...），进程 cwd 是 C: 写法而 Vite 把 root 解析成 D: 真实路径，两边不一致，导致 vite-plugin-glsl 的 transform 不执行，.glsl 被当静态文件原样返回（无 Content-Type），浏览器拒收为模块。\n- 解决：cd 到真实路径 D:\\doubao\\work\\<项目> 再 npm run dev / npm run build；从 D: 启动后 66 个资源全部正常加载，build 22 秒成功（dist/assets/index-*.js 约 1.29MB）。\n- 一般化：Windows 存在 subst、目录联接（junction）、软链接时，Vite / Rollup 命令行必须在物理真实路径下执行；也适用于其他依赖 id/path 匹配的插件。"
+  },
+  {
+    "id": "browser-split-screen-side-by-side",
+    "cat": "tech",
+    "title": "浏览器左右分屏对着看：窗口贴靠、Edge 分屏、Chrome 扩展",
+    "summary": "两页对着看：Win+←/→ 两窗口各占半边最通用；Edge 自带页内分屏；Chrome 需扩展或窗口贴靠。",
+    "tags": [
+      "浏览器",
+      "分屏",
+      "Windows",
+      "Edge",
+      "效率技巧"
+    ],
+    "date": "2027-01-01",
+    "content": "- 通用做法（Chrome/Edge 都行）：开两个窗口分别放要对比的页面，选中窗口按 Win+← / Win+→ 左右贴靠各占半边；也可把窗口拖到屏幕左右边缘自动贴靠。Win11 按 Win+Z 可选贴靠布局。\n- Edge 自带分屏：工具栏分屏按钮，或标签页右键把该页添加到分屏窗口 / 选分屏，同一窗口内左右各一个独立页面，中间分隔条可拖宽度，适合同一网站或文档对照。\n- Chrome 无原生分屏：装扩展（如 Tab Resize、Split Screen），或直接用两个窗口贴靠，稳定一样好。\n- 跨应用对照：浏览器贴靠一半，PDF 阅读器/Word 贴靠另一半，同样 Win+←/→。\n- 单页想悬浮不占屏：小窗播放/画中画，或用 PowerToys 的“始终置顶”固定窗口。"
   }
 ];
