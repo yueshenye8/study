@@ -170,5 +170,20 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-01",
     "content": "- 地址：https://yueshenye8.github.io/study/assets/campfire-maker/index.html （从场景组件库顶部横幅 / 左侧菜单 / 篝火卡片进入）。\n- 用法（不会写代码也行）：打开就是实时 3D 篝火，右侧分组拖滑条调 火焰 / 烟 / 火星 / 光照 / 场景 五类参数（粒子速率、寿命、大小、速度、扩散角、4 段颜色、涡流、灯光强度等），6 套预设：森林篝火 / 熊熊烈焰 / 温柔小炉 / 幽蓝鬼火 / 余烬微光 / 火星四溅；🎲 随机、↺ 重置恢复原版。\n- 复制提示词：点页面底部「📋 复制提示词」，会把当前所有参数值 + 实现方案拼成一段中文提示词，直接贴给 AI 就能在别的对话 / 游戏里生成同款篝火；也可先看提示词预览。\n- 还原的真实实现（Elemental Serenity Fire.class.js）：火焰 500 粒/秒 寿命 1s、烟 50 粒/秒 寿命 3s、余烬火星 30 粒/秒 寿命 3s，均为 Points + 自定义 ShaderMaterial，大小 / 颜色 / 闪烁随寿命走 1D 渐变曲线；双 PointLight（#fcad5c 强度 4、#f7bb76 强度 2）按噪声抖动；石圈 11 块 + 交叉木柴 6 根 + 炭床。\n- 踩坑：BufferGeometry 的位置数组必须与 CPU 端共用同一个 Float32Array 并传 BufferAttribute，用 Float32BufferAttribute 会复制数组导致 GPU 缓冲全 0 粒子不可见；贴图改内联 alpha 通道 DataTexture，避免 file:// 下跨域读图。\n- 产出：单文件离线 HTML，内联 Three.js r160，双击即用；构建源码在本地 campfire-maker/（template.html + build.mjs）。"
+  },
+  {
+    "id": "hyperframes-ai-video-html-render",
+    "cat": "ai",
+    "title": "HyperFrames：一句话让 AI 写 HTML 渲染视频的开源框架",
+    "summary": "HeyGen 开源框架：一句话让智能体写 HTML 动效并逐帧渲染成 MP4，可逐帧改稿；适合信息类视频，不适合真人剧情。",
+    "tags": [
+      "HyperFrames",
+      "AI视频剪辑",
+      "HTML转视频",
+      "FFmpeg",
+      "AI工具"
+    ],
+    "date": "2027-01-01",
+    "content": "- 定位：HeyGen 开源的 AI 视频编辑器/框架（Apache 2.0）：AI 智能体写 HTML/CSS/JS 动效网页，再用 Headless Chrome + FFmpeg 逐帧渲染成确定性 MP4，不是文生视频模型。\n- 入口：网页版 Studio / 桌面 App（Mac·Win·Linux，免费）；编码智能体+CLI：npx skills add heygen-com/hyperframes，hyperframes init → preview → render；Claude/ChatGPT/Grok 连接器（Beta）。\n- 改稿方式：一句话起项目后得到可编辑工程，可按帧下指令（“第8秒把产品放大”），Studio 里可点选/画圈/钉备注；支持按转录文字改视频、逐字字幕；约 450 个可复用组件；动画支持 GSAP/CSS/Lottie/Three.js。\n- 价格：引擎与本地渲染免费；Studio Free 一次性 2 万积分 + 每月 3 个 AI 片段；Pro $25/月含 2.5 万积分、Seedance 2.5 等模型与云端导出。\n- 适合图表、产品演示、教程、官网/文档/仓库转视频；不适合真人剧情、情绪口播、电影感运镜。\n- Windows 安装踩坑（v0.10.85 实测）：需 Node≥22.19 + FFmpeg；winget 装 FFmpeg 建软链接失败，可解压其缓存 zip 并手动加 PATH；Chrome 下载源不通时设 HYPERFRAMES_BROWSER_PATH 指向本机 chrome.exe；GitHub clone 被重置则技能包装不上；i7-8565U 渲染 10 秒 1080p 约 7.5 分钟，先用 --quality draft。"
   }
 ];
