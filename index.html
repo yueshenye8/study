@@ -45,7 +45,7 @@
   .nav-item{
     width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;
     padding:8px 10px;border-radius:10px;color:var(--ink-2);text-align:left;font-size:13.5px;margin-bottom:2px;
-    transition:background .15s,color .15s;
+    transition:background .15s,color .15s;text-decoration:none;
   }
   .nav-item:hover{background:var(--surface-2)}
   .nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
@@ -59,6 +59,8 @@
     font-size:11.5px;color:var(--muted);background:var(--surface-2);padding:1px 7px;border-radius:99px;
   }
   .nav-item.active .count{background:#fff;color:var(--accent)}
+  .nav-item .ext{font-size:11px;color:var(--muted);opacity:.7;margin-left:2px}
+  .nav-item.portal .ico{background:linear-gradient(135deg,#e6f2ec,#d8ecdf)}
   .tag-cloud{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
   .tag-chip{
     border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
@@ -215,6 +217,10 @@
       <button class="nav-item active" data-cat="all" id="nav-all" type="button">
         <span class="ico">📚</span><span class="name">全部知识</span><span class="count" id="count-all">0</span>
       </button>
+
+      <a class="nav-item portal" href="assets/game-kit/index.html" title="打开游戏特效组件库（选组件即出提示词）">
+        <span class="ico">🎮</span><span class="name">游戏特效组件库</span><span class="count">17</span>
+      </a>
 
       <div class="nav-title">知识分类</div>
       <div id="cat-list"></div>
