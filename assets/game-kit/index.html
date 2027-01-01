@@ -91,11 +91,18 @@
   .tool-banner .tb-txt b{font-size:14.5px;color:#1f5c40}
   .tool-banner .tb-txt small{font-size:12px;color:var(--ink2);line-height:1.5}
   .tool-banner .tb-go{flex:none;background:var(--accent);color:#fff;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:700;white-space:nowrap}
-  .tool-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
-  .tool-row .tool-banner{margin:0}
   .card.tool-card{text-decoration:none;color:inherit;outline:1.5px dashed #9fd0b0;outline-offset:1px}
   .card.tool-card:hover{outline-color:var(--accent);transform:translateY(-2px)}
   .go-badge{position:absolute;right:10px;top:10px;z-index:3;background:var(--accent);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
+/* 篝火构造器（暖橙主题） */
+.tool-banner.fire{background:linear-gradient(100deg,#fff1e6,#fff8f2 50%,#fff3d9);border-color:#f3c9a6}
+.tool-banner.fire:hover{border-color:#e0661f;box-shadow:0 8px 22px rgba(224,102,31,.18)}
+.tool-banner.fire .tb-txt b{color:#a1470f}
+.tool-banner.fire .tb-go{background:#e0661f}
+.card.tool-card.fire{outline-color:#f3c9a6}
+.card.tool-card.fire .go-badge{background:#e0661f}
+.card-tool-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:999px;background:#fff1e6;color:#a1470f;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #f3c9a6}
+.card-tool-link:hover{background:#e0661f;color:#fff;border-color:#e0661f}
 
   .dock{
     position:sticky;top:10px;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
@@ -166,7 +173,6 @@
   footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.85}
   footer code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#e9edf0;padding:1px 5px;border-radius:5px;color:var(--ink2)}
   @media (max-width:640px){
-    .tool-row{grid-template-columns:1fr}
     .tool-banner{padding:10px 12px;gap:9px;flex-wrap:wrap}
     .tool-banner .tb-txt b{font-size:13.5px}
     .tool-banner .tb-go{padding:6px 12px}
@@ -203,7 +209,7 @@
     <a class="kb-item" href="../../index.html"><span class="ico">📚</span>全部知识</a>
     <a class="kb-item active" href="#"><span class="ico">🎮</span>场景组件库<span class="cnt">32</span></a>
     <a class="kb-item" href="./tree-maker.html"><span class="ico">🪄</span>造树器 · 22 种树</a>
-    <a class="kb-item" href="./grass-maker.html"><span class="ico">🌿</span>草坪器 · 草皮+小花</a>
+    <a class="kb-item" href="../campfire-maker/index.html"><span class="ico">🔥</span>篝火构造器 · 调参实时预览</a>
   </nav>
   <div class="kb-title">其它图鉴</div>
   <a class="kb-item" href="../elemental-serenity/gallery.html"><span class="ico">🖼️</span>Elemental 原始图例</a>
@@ -224,24 +230,23 @@
     </div>
   </header>
 
-  <div class="tool-row">
-    <a class="tool-banner" href="./tree-maker.html">
-      <span class="tb-ico">🪄</span>
-      <span class="tb-txt">
-        <b>EZ-Tree 造树器 · 免代码 · 22 种树</b>
-        <small>官方 16 种 + 扩展 6 种（垂柳 / 白桦 / 云杉 / 红枫）。选树种 → 🎲 换种子 → 拖叶量 / 枝密度 / 叶色，实时预览；看中哪棵一键「下载 GLB」或「复制给 AI 的提示词」。</small>
-      </span>
-      <span class="tb-go">打开造树器 →</span>
-    </a>
-    <a class="tool-banner" href="./grass-maker.html">
-      <span class="tb-ico">🌿</span>
-      <span class="tb-txt">
-        <b>EZ-Tree 草坪器 · 免代码 · 1 个 draw call</b>
-        <small>官方 Grass 模块：一簇草实例化铺满整片（1 万株 = 1 个 draw call）。草高 / 密度 / 斑块 / 草色 / 风强 / 三色小花可调，🎲 换种子实时看；一键「复制给 AI」的草坪参数 + 代码。</small>
-      </span>
-      <span class="tb-go">打开草坪器 →</span>
-    </a>
-  </div>
+  <a class="tool-banner" href="./tree-maker.html">
+    <span class="tb-ico">🪄</span>
+    <span class="tb-txt">
+      <b>EZ-Tree 造树器 · 免代码 · 22 种树</b>
+      <small>官方 16 种 + 扩展 6 种（垂柳 / 白桦 / 云杉 / 红枫）。选树种 → 🎲 换种子 → 拖叶量 / 枝密度 / 叶色，实时预览；看中哪棵一键「下载 GLB」或「复制给 AI 的提示词」。</small>
+    </span>
+    <span class="tb-go">打开造树器 →</span>
+  </a>
+
+  <a class="tool-banner fire" href="../campfire-maker/index.html">
+    <span class="tb-ico">🔥</span>
+    <span class="tb-txt">
+      <b>篝火构造器 · 免代码 · 实时调参预览</b>
+      <small>复刻 Elemental Serenity 的粒子篝火：火焰 / 烟 / 火星 / 双灯闪烁 / 4 种场景主题，6 套预设一键切换；拖滑条看效果 → 「复制提示词」贴给 AI 就能在你自己的游戏里生成同款篝火。</small>
+    </span>
+    <span class="tb-go">打开篝火构造器 →</span>
+  </a>
 
   <div class="toolbar">
     <div class="chips" id="chips"></div>
@@ -269,7 +274,7 @@
     <div>📁 本地副本：<code>D:\doubao\work\2027-01-01\new-chat-2\Elemental-Serenity</code>（原始仓库）；<code>D:\doubao\work\2027-01-01\new-chat-2\grass-weather-demo.html</code>（草浪+雨雪已移植的单文件版）。</div>
     <div>🖼 效果图例：<a href="https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html" target="_blank" rel="noopener">Elemental Serenity 原始图例</a></div>
     <div>🪄 造树器（免代码 · 22 种树 · 下载 GLB / 复制提示词）：<a href="./tree-maker.html">assets/game-kit/tree-maker.html</a></div>
-    <div>🌿 草坪器（免代码 · grass.glb 实例化 · 草高/密度/草色/风强/小花 · 复制提示词）：<a href="./grass-maker.html">assets/game-kit/grass-maker.html</a></div>
+    <div>🔥 篝火构造器（免代码 · 拖滑条实时预览 · 6 套预设 · 复制提示词）：<a href="../campfire-maker/index.html">assets/campfire-maker/index.html</a></div>
     <div>⚠️ 授权：代码 MIT 可自由借鉴；模型素材另有许可（木桥 CC BY-NC 非商用、帐篷/营地 CC BY 需署名）。本页提示词全部要求「纯代码程序化生成、不依赖外部模型」，不含上述模型资产。</div>
   </footer>
 </div>
@@ -321,6 +326,20 @@ const TREE_SHOTS = {
 };
 
 const COMPONENTS = [
+  // ========== 工具：篝火构造器（点开即用，不参与勾选与计数） ==========
+  {
+    id: "tool-campfire-maker", tool: true, fireStyle: true, href: "../campfire-maker/index.html", goText: "打开篝火构造器 →",
+    name: "篝火构造器 · 免代码调参", en: "Campfire Maker", cat: "mood", emoji: "🔥",
+    shot: "https://aka.doubaocdn.com/s/ROyXsY4Sbv",
+    tags: ["篝火构造器", "免代码", "实时预览", "6 套预设", "复制提示词"],
+    desc: "拖滑条调火焰 / 烟 / 火星 / 光照 / 场景，实时 3D 预览；6 套预设（森林篝火 / 熊熊烈焰 / 温柔小炉 / 幽蓝鬼火 / 余烬微光 / 火星四溅），看中后一键复制给 AI 的提示词。",
+    pts: [
+      "打开就是实时渲染的 3D 篝火：拖动旋转、滚轮或双指缩放；右侧面板分组调 火焰 / 烟 / 火星 / 光照 / 场景 五类参数，拨一下就变。",
+      "6 套预设一键切换：森林篝火（原版）/ 熊熊烈焰 / 温柔小炉 / 幽蓝鬼火 / 余烬微光 / 火星四溅；🎲 随机、↺ 重置恢复原版。",
+      "📋 复制提示词：把当前滑条的每个数值（粒子速率 / 寿命 / 大小 / 速度 / 扩散 / 颜色 / 涡流 / 灯光强度等）连同实现方案一起写成一段中文提示词，贴给 AI 即可在别的游戏里生成同款。",
+      "场景主题可切 深夜 / 黄昏 / 晴日 / 雾林（白天烟更浓、夜里烟更淡），页面底部有提示词预览。单文件离线 HTML，内联 Three.js r160，双击即用。"
+    ]
+  },
   // ========== 工具：造树器（点开即用，不参与勾选与计数） ==========
   {
     id: "tool-tree-maker", tool: true, href: "./tree-maker.html",
@@ -335,22 +354,6 @@ const COMPONENTS = [
       "同一「树种 + 种子」永远生成同一棵树；精简档约省一半面（= 组件库那 8 棵 GLB 的系数）；白杨原色即官方金秋叶。"
     ],
     params: "preset（22 种）/ seed / leaves.count / branch.children / 叶色 hue / quality(std|lite)"
-  },
-  // ========== 工具：草坪器（点开即用，不参与勾选与计数） ==========
-  {
-    id: "tool-grass-maker", tool: true, href: "./grass-maker.html", go: "打开草坪器 →",
-    name: "草坪器 · 免代码铺草坪", en: "EZ-Tree Grass Maker · 1 个 draw call", cat: "runtime", emoji: "🌿",
-    shot: "https://aka.doubaocdn.com/s/jG9SlcT8fW",
-    tags: ["草坪器", "免代码", "InstancedMesh", "三色小花", "复制提示词"],
-    desc: "用官方 EZ-Tree Grass 模块（grass.glb 一簇草实例化）铺满整片草坪：草高 / 密度 / 半径 / 斑块感 / 草色 / 风强 / 三色小花滑条可调，🎲 换种子实时看；看中哪片就「复制给 AI」（参数 + 运行时生成代码）。",
-    pts: [
-      "打开就是实时草坪预览：左侧拖草高 / 密度 / 草坪半径 / 斑块感（越小越成片、露地越多），选草色（原绿 / 嫩绿 / 深绿 / 墨绿 / 秋黄），调风强与小花数量 / 大小；拖动旋转、滚轮或双指缩放。",
-      "整片草 = 1 个 InstancedMesh（1 个 draw call），三色小花按「颜色 × 部件」各用 InstancedMesh（各 1~2 个 draw call），所以上万株也不卡。",
-      "🎲 换一片 = 换种子；同一「种子 + 参数」永远生成同一片草坪（斑块、每株位置 / 旋转 / 高矮 / 色差、每朵花位置都跟着种子走）。",
-      "复制给 AI：自动生成「草坪参数 + 4 个 glb 资产地址 + 可直接抄的 three.js 运行时代码（含顶点风 shader）+ 用在哪儿」整段提示词，粘贴即用。",
-      "草坪不走 GLB 导出：2 万株实例烘成 GLB 会有上百 MB；正确形态是运行时用 grass.glb 现场实例化。官方 grass.glb 就在 assets/game-kit/grass/ 下。"
-    ],
-    params: "seed / count / radius / height / patchiness / tint 草色 / windStrength / flowers 三色小花 / flowerHeight"
   },
   // ========== 天气 ==========
   {
@@ -419,8 +422,7 @@ const COMPONENTS = [
       "草叶几何：PlaneGeometry(0.13, 1, 1, 4)，上移 0.5 并按 y 让顶部收尖；整片草用 1 个 InstancedMesh，每实例矩阵只放平移，缩放放属性 aBaseScale，xz 放 aWorldPosition。",
       "MeshStandardMaterial.onBeforeCompile 注入四段：①common 加入 fbm 风场函数 ②beginnormal_vertex 里 objectNormal = (0,1,0) ③begin_vertex 里按 atan 求相机方向做 billboard，按 position.y 平方加权绕 cross(windDir, up) 弯曲，乘 aBaseScale ④color_fragment 用 smoothstep(position.y) 在 shadow / dark / light 三色间混合。",
       "片元里把 #include <normal_fragment_begin> 整段替换为 vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal; 避免 DoubleSide 背面法线被翻转导致一半草发黑（漏写 nonPerturbedNormal 会编译报错）。",
-      "草与地面共用同一个 heightAt(x,z) 正弦地形函数落地；按到小路中心线的距离（< 1.05 不长草）做路径避让。",
-      "想要更写实、上万株铺满一片的草皮（+ 白 / 蓝 / 黄三色小花）：用本页顶部的「🌿 草坪器」（官方 grass.glb 一簇草实例化，1 个 draw call）；这条『实例化草浪』是纯几何草叶的卡通奇幻版。"
+      "草与地面共用同一个 heightAt(x,z) 正弦地形函数落地；按到小路中心线的距离（< 1.05 不长草）做路径避让。"
     ],
     params: "密度 4500 / 11000 / 20000 三档、草高、风力、风向、三色（shadow/dark/light）"
   },
@@ -553,14 +555,18 @@ const COMPONENTS = [
   },
   {
     id: "fire", name: "篝火", en: "Fire", cat: "mood", emoji: "🔥",
-    tags: ["ShaderMaterial", "PointLight 闪烁", "火星粒子"],
-    desc: "跳动的火焰 + 上升火星 + 忽明忽暗的暖光，是夜景的视觉中心。",
+    shot: "https://aka.doubaocdn.com/s/ROyXsY4Sbv", href: "../campfire-maker/index.html",
+    tags: ["GPU 点精灵粒子", "ShaderMaterial", "三位发射器", "PointLight 闪烁", "可调参数"],
+    desc: "GPU 点精灵三发射器（火焰 / 烟 / 余烬火星）+ 双暖光闪烁，粒子大小、颜色、闪烁随寿命走 1D 渐变曲线；源自 Elemental Serenity Fire.class.js，并在「篝火构造器」里做成可调参实时预览。",
     pts: [
-      "火焰：2~3 个交叉的竖向平面 + 程序化噪声火焰 ShaderMaterial（橙红→黄白渐变、向上淡出、边缘扰动），AdditiveBlending、depthWrite false。",
-      "火星：20~40 个加法混合的点精灵，从火芯随机向上飘、左右抖动并渐隐，升到顶后从底部重生。",
-      "光照：PointLight 暖橙 0xffa040，强度在 3~5 间按噪声抖动；地面叠一张贴地辉光圆片（径向渐变 CanvasTexture）；可音频叠加篝火噼啪声（可关）。"
+      "火焰：约 500 粒/秒、寿命 1s，从火床沿圆锥向上喷（倾角约 -5.6°、扩散 11°），初速 0.5 m/s、阻尼 0.5；大小随寿命 0 → 0.15 → 0.60 → 0.05（峰值在中段），透明度 0 → 0.78 → 0.66 → 0；颜色随寿命 暗橙 #946110 → #9f710f → 橙红 #fd4700 → 红 #fc0000，再叠一层亮度闪烁 0 → 0.8 → 1 与左右摇摆 / 涡流；AdditiveBlending、depthWrite false、火焰形状用径向 alpha 贴图做软边蒙版，顶点着色器 gl_PointSize = 尺寸曲线采样 × 1500 / -mvPosition.z（限制 1~640 像素）。",
+      "烟：约 50 粒/秒、寿命 3s，尺寸约 1、初速 0.8，倾角 -22.5°、扩散 22.5°、重力 -0.3；颜色 浅黄 #fff1cc → 奶白 #fffbf0 → 白 #ffffff，透明度 0 → 0.10（约 0.1 寿命处）→ 0.04 → 0.01，普通混合 NormalBlending；上升时绕 Y 轴缓慢涡流（x 轴 0.02、z 轴 0.01）；白天烟更浓、夜里更淡。",
+      "火星 / 余烬：约 30 粒/秒、寿命 3s，尺寸 0.42、初速 0.12、随机扩散 0.6、阻尼 2.8、重力 -0.2，倾角 -15°、扩散 30°；颜色 红 #ff0000 / #ff2424 → 峰值亮黄 #ffd438 → 橙 #ff961f，亮度随寿命 0 → 0.75 → 0、闪烁 0 → 0.5 → 0.3；Additive 加法混合，左右摇摆，向上飘散。",
+      "光照：主灯 PointLight #fcad5c 强度 4、距离 4、decay 2，位于火上方约 y=0.92 并以上下 ±0.1 浮动；副灯 #f7bb76 强度 2、距离 1、位于 y=0.45；两灯强度按「速度 10、幅度 40%」的噪声抖动，形成忽明忽暗的暖光。",
+      "场景道具：圆形地面 + 11 块十二面体石头围成火圈 + 6 根低矮交叉斜靠的木柴 + 两层自发光炭床；相机绕 (0, 0.78, 0) 轨道旋转（距离约 4.9，fov 42），支持拖动 / 滚轮缩放。",
+      "粒子系统写法：每个发射器一套 Points + 自定义 ShaderMaterial，BufferGeometry 的 position 与粒子数据（当前寿命 / 最大寿命 / 种子 id）用同一个 Float32Array 共享成 BufferAttribute（不要 new Float32BufferAttribute 复制数组，否则 GPU 缓冲全 0 粒子不可见）；对象池复用死亡粒子，CPU 每帧更新位置/寿命，GPU 用曲线贴图采样大小/颜色/闪烁。"
     ],
-    params: "火焰高度与宽度、火焰/火星颜色、光照强度、火星数量、是否带声音"
+    params: "火焰 rate / life / size / speed / spreadDeg / twinkle / 摇摆 / 涡流 / 4 段颜色（c0~c3）；烟 on / rate / life / size / alpha / 涡流 / 3 段颜色；火星 on / rate / life / size / 阻尼 drag / 重力 / 峰值 peak / 4 段颜色；光照 两灯颜色 / 强度 / 距离 / 抖动速度 / 幅度；场景主题 深夜·黄昏·晴日·雾林"
   },
   {
     id: "season", name: "四季/昼夜调色系统", en: "SeasonManager", cat: "mood", emoji: "🎨",
@@ -810,7 +816,7 @@ function renderGrid(){
     const co = catObj(c.cat);
     if(c.tool){
       const a = document.createElement("a");
-      a.className = "card tool-card";
+      a.className = "card tool-card" + (c.fireStyle ? " fire" : "");
       a.href = c.href;
       a.dataset.id = c.id;
       a.innerHTML = `
@@ -818,7 +824,7 @@ function renderGrid(){
           <span class="cat">工具 · 点开即用</span>
           <span class="emoji">${c.emoji}</span>
           <span class="en">${c.en}</span>
-          <span class="go-badge">${c.go || "打开造树器 →"}</span>
+          <span class="go-badge">${c.goText || "打开 →"}</span>
         </div>
         <div class="body">
           <div class="title-row"><b>${c.emoji} ${c.name}</b></div>
@@ -856,6 +862,7 @@ function renderGrid(){
           <summary>实现要点（给 AI 的细节）</summary>
           <ul>${c.pts.map(p => `<li>${p}</li>`).join("")}</ul>
         </details>
+        ${c.href ? `<a class="card-tool-link" href="${c.href}" onclick="event.stopPropagation()">🎛 打开篝火构造器 · 调参实时预览 →</a>` : ""}
         ${c.extend ? `<details>
           <summary>🌱 如何拓展：生成新的树</summary>
           <ul>${c.extend.map(p => `<li>${p}</li>`).join("")}</ul>
