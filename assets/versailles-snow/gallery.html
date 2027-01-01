@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D 场景复刻 · 下单模板与示例截图</title>
+<style>
+:root{--bg:#f5f6f8;--surface:#fff;--line:#e6e8ec;--ink:#1c2026;--ink2:#4b5563;--muted:#8a93a2;--accent:#b45309;--soft:#fff7ed}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.75}
+.wrap{max-width:1120px;margin:0 auto;padding:26px 20px 70px}
+header h1{margin:0 0 6px;font-size:22px}
+header p{margin:0 0 4px;color:var(--ink2);font-size:13px}
+header .sub{color:var(--muted);font-size:12.5px}
+header a{color:var(--accent);text-decoration:none}
+h2{font-size:16px;margin:28px 0 6px}
+.lead{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+.box{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);padding:16px 18px}
+.box pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.95;color:#252c38}
+.cp{position:absolute;right:12px;top:12px;border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:12px;padding:5px 10px;border-radius:8px;cursor:pointer;font-family:inherit}
+.cp:hover{border-color:var(--accent);color:var(--accent)}
+.tip{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--soft);border:1px solid #fed7aa;font-size:12.8px;color:#7c2d12}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05)}
+.card img{display:block;width:100%;height:auto}
+.cap{padding:10px 13px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2);background:#fafbfc}
+.cap b{color:var(--ink)}
+.full{grid-column:1/-1}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:18px 14px 50px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🏔️ 类似 3D 场景复刻 · 下单模板与示例截图</h1>
+    <p>不会写提示词也能用：照着“填空题”说清 6 件事即可，其余交给 AI 实现。</p>
+    <p class="sub">示例成品：重庆融创·凡尔赛花园（一期）四季昼夜漫游 · <a href="https://4mk0gxw1hf010.doubao.link/app/app_17n0ftfh9k1" target="_blank" rel="noopener">在线体验</a></p>
+  </header>
+  <h2>① 空白模板（直接复制改字）</h2>
+  <p class="lead">6 个空，每个一句话就够；括号里是可选。</p>
+  <div class="box">
+    <button class="cp" data-t="t1">复制</button>
+    <pre id="t1">1. 地点：做一个 ______（小区 / 学校 / 老家 / 公园）的 3D 场景
+2. 参考图：见附图（地图截图），图上标注：这是大门 / 这是湖 / 这是中心广场
+3. 天气和时间：下雪 / 晴天 / 下雨；春 夏 秋 冬、白天 夜晚（要能一键切换）
+4. 镜头：站在街中间平视 / 从高处往下看 / 边走边看 / 自动转圈（要能拖动转头、WASD 走、点按钮切视角）
+5. 想看什么：大门、中心广场、主楼、湖、泳池、几栋楼
+6. 设备：荣耀平板 10 横屏 / 电脑 / 手机（都可以）
+（可选）能走动、能坐船、能下水游泳；要小地图、脚印、夜景路灯</pre>
+  </div>
+  <h2>② 填好的示例（照这个说就行）</h2>
+  <div class="box">
+    <button class="cp" data-t="t2">复制</button>
+    <pre id="t2">做一个 重庆××小区 的 3D 场景，地图截图已发（红圈是 1 期）。
+进去先看到 大门 和 中心广场，可以拖动转头、WASD 走动、点右侧按钮切换 大门 / 湖 / 楼栋 视角。
+要能切换 春夏秋冬 和 白天夜晚，冬天下雪，湖上能划船，泳池能下水游泳，带小地图。
+荣耀平板 10 横屏和电脑手机都能用。</pre>
+  </div>
+  <div class="tip">💡 改需求不用重写提示词：直接说“加个小地图”“湖里加条船”“把小人物加上”“不要冬天”——AI 会在同一个链接上继续改。</div>
+  <h2>③ 示例截图（融创·凡尔赛花园一期 · 四季 / 昼夜 / 游泳 / 脚印）</h2>
+  <p class="lead">按上面的模板下单后做出的成品，同一场景不同设置下的画面。</p>
+  <div class="grid">
+    <div class="card"><img src="https://aka.doubaocdn.com/s/zxdWKuQdlP" alt="春 · 白天 · 归家大道"><div class="cap"><b>春 · 白天</b>　草地返青带小花、树冠嫩绿、飘花瓣</div></div>
+    <div class="card"><img src="https://aka.doubaocdn.com/s/Fo3Fcx6x0I" alt="夏 · 白天 · 会所泳池"><div class="cap"><b>夏 · 白天</b>　浓绿晴天光照，会所与泳池</div></div>
+    <div class="card"><img src="https://aka.doubaocdn.com/s/WHOiILZfZt" alt="秋 · 白天 · 归家大道"><div class="cap"><b>秋 · 白天</b>　金黄草地铺落叶、橙色树冠、飘落叶</div></div>
+    <div class="card"><img src="https://aka.doubaocdn.com/s/ikalQT0eGB" alt="冬 · 夜晚 · 东门"><div class="cap"><b>冬 · 夜晚</b>　星空、路灯暖光、窗户亮灯、门楼匾额</div></div>
+    <div class="card"><img src="https://aka.doubaocdn.com/s/l9vnlZvEnx" alt="冬 · 夜晚 · 俯瞰全景"><div class="cap"><b>冬 · 夜晚 · 俯瞰全景</b>　整个一期与孝泉湖尽收眼底</div></div>
+    <div class="card"><img src="https://aka.doubaocdn.com/s/5ujbjSfItA" alt="泳池游泳"><div class="cap"><b>泳池下水游泳</b>　俯卧划水姿态 + 水波涟漪</div></div>
+    <div class="card full"><img src="https://aka.doubaocdn.com/s/0A4tXsDM0V" alt="雪地脚印与小地图"><div class="cap"><b>雪地随处可走 + 脚印 + 右上角小地图</b>　黄点是当前位置并带朝向扇形，橙点是湖里的船</div></div>
+  </div>
+</div>
+<script>
+document.querySelectorAll('.cp').forEach(function(b){
+  b.addEventListener('click', function(){
+    var el = document.getElementById(b.getAttribute('data-t'));
+    var txt = el.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+    else { var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
+    b.textContent='已复制'; setTimeout(function(){b.textContent='复制';}, 1400);
+  });
+});
+</script>
+</body>
+</html>
