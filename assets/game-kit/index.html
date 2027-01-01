@@ -150,6 +150,14 @@
 
   footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.85}
   footer code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#e9edf0;padding:1px 5px;border-radius:5px;color:var(--ink2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 48px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .cover{height:92px}
+    .cover .emoji{font-size:34px}
+    .search{width:100%}
+    .prompt-text{max-height:180px}
+  }
   @media (max-width:900px){
     body{padding-left:0;padding-top:52px}
     .kb-side{
@@ -163,14 +171,6 @@
     .kb-item{white-space:nowrap;margin:0;padding:6px 10px;flex:none}
     .kb-back{margin-top:0;margin-left:auto;flex:none;padding:6px 12px;font-size:12.5px;white-space:nowrap}
   }
-  @media (max-width:640px){
-    .wrap{padding:16px 12px 48px}
-    .grid{grid-template-columns:1fr 1fr;gap:10px}
-    .cover{height:92px}
-    .cover .emoji{font-size:34px}
-    .search{width:100%}
-    .prompt-text{max-height:180px}
-  }
   @media (max-width:420px){ .grid{grid-template-columns:1fr} }
 </style>
 </head>
@@ -182,7 +182,7 @@
   </a>
   <nav>
     <a class="kb-item" href="../../index.html"><span class="ico">📚</span>全部知识</a>
-    <a class="kb-item active" href="#"><span class="ico">🎮</span>场景组件库<span class="cnt">25</span></a>
+    <a class="kb-item active" href="#"><span class="ico">🎮</span>场景组件库<span class="cnt">32</span></a>
   </nav>
   <div class="kb-title">其它图鉴</div>
   <a class="kb-item" href="../elemental-serenity/gallery.html"><span class="ico">🖼️</span>Elemental 原始图例</a>
@@ -193,8 +193,8 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">
-      <h1>🎮 场景组件库 <small>GameKit · 自然场景 25 件套</small></h1>
-      <p>来源：<a href="https://github.com/SahilK-027/Elemental-Serenity" target="_blank" rel="noopener">Elemental Serenity</a>（特效 17 件，代码 MIT）+ <a href="https://github.com/dgreenheck/ez-tree" target="_blank" rel="noopener">EZ-Tree</a>（树木 8 棵，代码 MIT）。勾选组件 → 自动拼提示词 → 复制给 AI 一键出同款效果。</p>
+      <h1>🎮 场景组件库 <small>GameKit · 自然场景 32 件套</small></h1>
+      <p>来源：<a href="https://github.com/SahilK-027/Elemental-Serenity" target="_blank" rel="noopener">Elemental Serenity</a>（特效 17 件，代码 MIT）+ <a href="https://github.com/dgreenheck/ez-tree" target="_blank" rel="noopener">EZ-Tree</a>（树木 8 棵，代码 MIT）+ <a href="https://github.com/dgreenheck/ez-tree" target="_blank" rel="noopener">EZ-Tree 实时生成</a>（7 件，运行时现场长树）。勾选组件 → 自动拼提示词 → 复制给 AI 一键出同款效果。树木与实时生成卡片的示例图都是真实渲染截图。</p>
     </div>
     <div class="stats">
       <div><b id="statAll">0</b><span>个组件</span></div>
@@ -205,7 +205,7 @@
 
   <div class="toolbar">
     <div class="chips" id="chips"></div>
-    <input class="search" id="search" type="search" placeholder="搜组件：雨 / 雪 / 草 / 树 / 水面…">
+    <input class="search" id="search" type="search" placeholder="搜组件：雨 / 雪 / 草 / 水面…">
     <button class="plain" id="btnAll">全选当前类</button>
     <button class="plain" id="btnClear">清空选择</button>
   </div>
@@ -227,8 +227,8 @@
 
   <footer>
     <div>📁 本地副本：<code>D:\doubao\work\2027-01-01\new-chat-2\Elemental-Serenity</code>（原始仓库）；<code>D:\doubao\work\2027-01-01\new-chat-2\grass-weather-demo.html</code>（草浪+雨雪已移植的单文件版）。</div>
-    <div>🌳 树模型资产：<a href="https://yueshenye8.github.io/study/assets/ez-trees/gallery.html" target="_blank" rel="noopener">EZ-Tree 树图鉴</a>；🖼 效果图例：<a href="https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html" target="_blank" rel="noopener">Elemental Serenity 原始图例</a></div>
-    <div>⚠️ 授权：代码 MIT 可自由借鉴；Elemental 的模型素材另有许可（木桥 CC BY-NC 非商用、帐篷/营地 CC BY 需署名），本页提示词不含这些模型；EZ-Tree 导出的 GLB 为 MIT 生成资产，可自由使用。</div>
+    <div>🖼 效果图例：<a href="https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html" target="_blank" rel="noopener">Elemental Serenity 原始图例</a></div>
+    <div>⚠️ 授权：代码 MIT 可自由借鉴；模型素材另有许可（木桥 CC BY-NC 非商用、帐篷/营地 CC BY 需署名）。本页提示词全部要求「纯代码程序化生成、不依赖外部模型」，不含上述模型资产。</div>
   </footer>
 </div>
 
@@ -236,10 +236,19 @@
 const CATS = [
   { id: "weather", name: "天气",  c1: "#8fb8de", c2: "#5c86b8" },
   { id: "plant",   name: "植被",  c1: "#9fd68a", c2: "#4f9a5e" },
-  { id: "tree",    name: "树木",  c1: "#8fd08a", c2: "#2f7a4e" },
   { id: "mood",    name: "氛围光影", c1: "#f4c27a", c2: "#d97b4a" },
   { id: "terrain", name: "地形水面", c1: "#7fd0c8", c2: "#3c8f96" },
-  { id: "system",  name: "系统工具", c1: "#b7a6e8", c2: "#7a63c4" }
+  { id: "system",  name: "系统工具", c1: "#b7a6e8", c2: "#7a63c4" },
+  { id: "tree",    name: "树木",    c1: "#8fd08a", c2: "#2f7a4e" },
+  { id: "runtime", name: "实时生成", c1: "#a7e3c0", c2: "#2f8f6a" }
+];
+
+const TREE_BASE = "https://yueshenye8.github.io/study/assets/ez-trees/";
+const TREE_EXTEND = [
+  "换一棵树（最省事）：对 AI 说「用 ez-tree 的 <预设名> 预设、seed 换成 <数字>，按上面同样规格再生成一棵」，预设可选 Ash/Aspen/Oak/Pine 的 Small/Medium/Large、Bush 1/2/3、Trellis；或打开 eztree.dev（中文界面）选预设、拖参数、Export GLB 后用图鉴页预览。",
+  "代码里实时生成（实测 v1.1.0）：import { Tree } from '@dgreenheck/ez-tree'; const tree = new Tree(); tree.loadPreset('Oak Medium'); tree.options.seed = 12345; tree.generate(); scene.add(tree); 每帧 tree.update(elapsed) 出风动。参数都在 tree.options：seed、type、bark（type/tint/roughness）、branch（各层 children 的 angle/force/gnarliness/segments 等）、leaves（count/size/start 等）、trellis。注意必须先 new Tree() 再 loadPreset(预设名)，直接 new Tree(预设对象) 会报 this.options.copy is not a function；改完 seed 要重新 generate()。",
+  "把新树入库：① 运行时生成无需入库，换 seed 即可；② 想做成固定 GLB 资产（像现有 8 棵那样）：用 eztree.dev 调好导出 GLB → 归一化（树高=1、基部 y=0、x/z 居中）→ 上传到 study 仓库 assets/ez-trees/ → 打开本页在 COMPONENTS 数组加一条（文件名、中文名、预设、三角面、大小、宽高比、shot 截图链接），刷新即出现在组件库可选。",
+  "批量种植：同一棵树大量摆放用 InstancedMesh（trunk、leaves 各 1 个 draw call）；运行时生成的多棵树把 branches / leaves 几何分别 mergeGeometries 合并，或同树种换 3~5 个 seed 交替实例化，避免整片林子一个样。"
 ];
 
 const SHOTS = {
@@ -249,13 +258,25 @@ const SHOTS = {
   winter: "https://aka.doubaocdn.com/s/sHHNGjdXvJ"
 };
 
-/* 树木通用拓展说明：怎么生成新的树 */
-const TREE_EXTEND = [
-  "换一棵树（最省事）：直接对 AI 说「用 EZ-Tree 的 <预设名> 预设、seed 换一个数字，按同样规格重新生成一棵」，或打开 eztree.dev（中文界面）选预设、调参数、Export GLB，再用图鉴页预览确认效果。",
-  "参数化生成新树：AI 直接用 @dgreenheck/ez-tree（npm，MIT，three ≥ 0.167）写代码：const tree = new Tree({ preset: 'Oak Medium', seed: 12345, ...参数 }); tree.generate(); 可调 50+ 参数（树干高度/粗细/弯曲 branch.angle/force/segments、枝层级 levels、叶簇数量与大小 leaves.count/size、树皮与叶片色板等）；每帧 tree.update(t) 得到风动，大场景可 generateLODs() 分级 LOD。",
-  "把新树入库：导出 GLB → 归一化（树高 = 1 单位、基部 y = 0、x/z 居中）→ 上传到 study 仓库 assets/ez-trees/ → 打开本页在 COMPONENTS 数组的「树木」分类里加一条（文件名、中文名、预设、三角面、大小、宽高比），刷新即出现在组件库可选。",
-  "批量种植：同一棵树大量摆放用 InstancedMesh（trunk、leaves 各 1 个 draw call，即每树种 2 个）；想更自然就用同树种换 3~5 个不同 seed 生成 3~5 个 GLB，交替实例化。"
-];
+/* 真实渲染截图：用 three r180 + GLTFLoader 加载 assets/ez-trees/*.glb（树木），
+   或用 @dgreenheck/ez-tree 在页面里实时生成（实时生成）后实拍，不是示意图 */
+const TREE_SHOTS = {
+  "oak-medium":   "https://aka.doubaocdn.com/s/BQvGX8gYPv",
+  "oak-medium-b": "https://aka.doubaocdn.com/s/jOLTgQZsFN",
+  "ash-medium":   "https://aka.doubaocdn.com/s/5irTQDEPn7",
+  "ash-medium-b": "https://aka.doubaocdn.com/s/TaQ77M0059",
+  "pine-large":   "https://aka.doubaocdn.com/s/RzPgTjMYPY",
+  "pine-large-b": "https://aka.doubaocdn.com/s/qfeVmyUREa",
+  "bush-2":       "https://aka.doubaocdn.com/s/N5vyCXekCd",
+  "bush-3":       "https://aka.doubaocdn.com/s/vNAsm8G44U",
+  "rt-oak":       "https://aka.doubaocdn.com/s/6rolpDyXat",
+  "rt-ash":       "https://aka.doubaocdn.com/s/1pOgbjdaSF",
+  "rt-aspen":     "https://aka.doubaocdn.com/s/sQdq3T04zz",
+  "rt-pine":      "https://aka.doubaocdn.com/s/QH8QQOlYqF",
+  "rt-bush":      "https://aka.doubaocdn.com/s/8vb12dcBQH",
+  "rt-trellis":   "https://aka.doubaocdn.com/s/u5GIGU1hvN",
+  "rt-forest":    "https://aka.doubaocdn.com/s/IUJ0SJUrAR"
+};
 
 const COMPONENTS = [
   // ========== 天气 ==========
@@ -352,102 +373,84 @@ const COMPONENTS = [
     params: "数量、丛大小、摆动幅度、花色、季节三色"
   },
 
-  // ========== 树木（EZ-Tree 导出的 GLB 资产） ==========
+  // ========== 实时生成（EZ-Tree 运行时程序化生成，无需 GLB 文件） ==========
   {
-    id: "tree-oak-a", name: "橡树 A", en: "oak-medium.glb", cat: "tree", emoji: "🌳",
-    tags: ["GLB 模型", "橡树", "11,554 面"],
-    desc: "橡树 A（预设 Oak Medium #5203）：宽圆树冠的常见落叶乔木，适合做村庄/林地的骨架树。",
+    id: "rt-oak", name: "实时生成·橡树", en: "ez-tree · Oak", cat: "runtime", emoji: "🌳", shot: TREE_SHOTS["rt-oak"],
+    tags: ["运行时生成", "EZ-Tree", "seed 可复现", "实拍截图"],
+    desc: "用 ez-tree 在页面里现场长出一棵橡树（预设 Oak Small/Medium/Large，示例图 seed 777），改一个 seed 就是另一棵，不用任何模型文件。",
     pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/oak-medium.glb（11,554 三角面，1.01 MB，宽高比 0.86，预设 Oak Medium #5203）",
-      "树冠宽大（冠幅 ≈ 0.86 × 树高），作主景树按 6~8 米高摆放，树间距 ≥ 冠幅 × 0.8（约 5~6 米）。",
-      "想和橡树 B 搭配种出自然感：交替使用两棵，并用 instanceColor 做 0.8~1.1 明暗差。"
+      "预设：'Oak Small' / 'Oak Medium' / 'Oak Large'；示例图用的是 'Oak Large'、seed = 777。",
+      "形态：宽圆树冠的落叶大乔木，做主景树按 7~10 米高摆放，树间距 ≥ 冠幅 × 0.8；换个 seed（如 101、202、303）能得到同种但枝形不同的变体。",
+      "颜色想偏黄/偏红：不改库源码，给叶片贴图做 hue-rotate 变体，或调 tree.options 里 bark / leaves 的色板与色调。"
     ],
-    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
-    extend: TREE_EXTEND
+    params: "预设名、seed、树高（米）、旋转、叶量/叶片大小"
   },
   {
-    id: "tree-oak-b", name: "橡树 B", en: "oak-medium-b.glb", cat: "tree", emoji: "🌳",
-    tags: ["GLB 模型", "橡树", "11,554 面"],
-    desc: "橡树 B（预设 Oak Medium #77120）：同一预设换 seed 的变体，枝叶形状不同，用来打破重复感。",
+    id: "rt-ash", name: "实时生成·白蜡", en: "ez-tree · Ash", cat: "runtime", emoji: "🌿", shot: TREE_SHOTS["rt-ash"],
+    tags: ["运行时生成", "EZ-Tree", "seed 可复现", "实拍截图"],
+    desc: "用 ez-tree 实时生成的挺拔白蜡（预设 Ash Small/Medium/Large，示例图 seed 4107），枝叶细密，适合中景/背景林。",
     pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/oak-medium-b.glb（11,554 三角面，1.01 MB，宽高比 0.86，预设 Oak Medium #77120）",
-      "与橡树 A 同为 11,554 面，可共享同一份材质设置；同一片树林里 A/B 交替、随机缩放 0.85~1.15，几乎看不出重复。",
-      "树冠宽大，作主景树按 6~8 米高摆放，树间距 ≥ 冠幅 × 0.8。"
+      "预设：'Ash Small' / 'Ash Medium' / 'Ash Large'；示例图用的是 'Ash Medium'、seed = 4107。",
+      "形态：主干挺拔、枝叶细密，按 6~9 米高摆放；成片时换 seed（如 4107、8823、1201）交替种，避免每棵一模一样。",
+      "面数偏高：成片时优先合并几何或 InstancedMesh，并控制总面数。"
     ],
-    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
-    extend: TREE_EXTEND
+    params: "预设名、seed、树高（米）、旋转、叶量/叶片大小"
   },
   {
-    id: "tree-ash-a", name: "白蜡 A", en: "ash-medium.glb", cat: "tree", emoji: "🌿",
-    tags: ["GLB 模型", "白蜡", "13,924 面"],
-    desc: "白蜡 A（预设 Ash Medium #4107）：树形挺拔、枝叶细密，适合做背景林。",
+    id: "rt-aspen", name: "实时生成·杨树", en: "ez-tree · Aspen", cat: "runtime", emoji: "🍃", shot: TREE_SHOTS["rt-aspen"],
+    tags: ["运行时生成", "EZ-Tree", "seed 可复现", "实拍截图"],
+    desc: "用 ez-tree 实时生成的杨树（预设 Aspen Small/Medium/Large，示例图 seed 1201），浅色树干 + 轻盈树冠，适合山坡与林缘。",
     pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/ash-medium.glb（13,924 三角面，1.05 MB，宽高比 0.86，预设 Ash Medium #4107）",
-      "面数是这批树里最高的，成片使用时优先走 InstancedMesh；单棵距离较远（>20 米）可考虑用低级 LOD 或适当减少数量。",
-      "树冠较密，适合放在中景/背景成片排布，按 6~9 米高摆放。"
+      "预设：'Aspen Small' / 'Aspen Medium' / 'Aspen Large'；示例图用的是 'Aspen Medium'、seed = 1201。",
+      "形态：高挑纤细、树皮偏白，按 6~9 米高摆放；可成小片（3~7 棵）或点缀林缘。",
+      "多个 seed（1201、1202、1203…）混种，形成秋日白桦/杨树林的感觉。"
     ],
-    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
-    extend: TREE_EXTEND
+    params: "预设名、seed、树高（米）、旋转、叶量/叶片大小"
   },
   {
-    id: "tree-ash-b", name: "白蜡 B", en: "ash-medium-b.glb", cat: "tree", emoji: "🌿",
-    tags: ["GLB 模型", "白蜡", "13,924 面"],
-    desc: "白蜡 B（预设 Ash Medium #88231）：白蜡的 seed 变体，与白蜡 A 交替种出不规则林线。",
+    id: "rt-pine", name: "实时生成·松树", en: "ez-tree · Pine", cat: "runtime", emoji: "🌲", shot: TREE_SHOTS["rt-pine"],
+    tags: ["运行时生成", "EZ-Tree", "seed 可复现", "实拍截图"],
+    desc: "用 ez-tree 实时生成的高瘦松树（预设 Pine Small/Medium/Large，示例图 seed 6109），针叶层叠，适合远山与背景林。",
     pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/ash-medium-b.glb（13,924 三角面，1.05 MB，宽高比 0.86，预设 Ash Medium #88231）",
-      "与白蜡 A 同面数，可交替使用；远景成片优先 InstancedMesh。",
-      "按 6~9 米高摆放，作为中景/背景林。"
+      "预设：'Pine Small' / 'Pine Medium' / 'Pine Large'；示例图用的是 'Pine Large'、seed = 6109。",
+      "形态：锥形针叶树、冠幅窄，可密植（间距 2.5~3 米），按 7~12 米高摆放；换 seed（6109、3045 等）成松林。",
+      "远景可配合雾做剪影，性价比最高。"
     ],
-    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
-    extend: TREE_EXTEND
+    params: "预设名、seed、树高（米）、旋转、叶量/叶片大小"
   },
   {
-    id: "tree-pine-a", name: "松树 A", en: "pine-large.glb", cat: "tree", emoji: "🌲",
-    tags: ["GLB 模型", "松树", "11,908 面"],
-    desc: "松树 A（预设 Pine Large #6109）：高瘦锥形针叶树（宽高比仅 0.61），适合做远景天际线和山坡林。",
+    id: "rt-bush", name: "实时生成·灌木", en: "ez-tree · Bush", cat: "runtime", emoji: "🌳", shot: TREE_SHOTS["rt-bush"],
+    tags: ["运行时生成", "EZ-Tree", "seed 可复现", "实拍截图"],
+    desc: "用 ez-tree 实时生成的矮胖灌木丛（预设 Bush 1/2/3，示例图 seed 7002），用来铺路边、水岸和树下。",
     pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/pine-large.glb（11,908 三角面，0.93 MB，宽高比 0.61，预设 Pine Large #6109）",
-      "冠幅窄，可以密植：间距 2.5~3 米即可成林，是性价比最高的背景树；按 7~10 米高摆放。",
-      "可放在地势高处（heightAt 抬高）配合雾做远山剪影。"
+      "预设：'Bush 1' / 'Bush 2' / 'Bush 3'；示例图用的是 'Bush 3'、seed = 7002。",
+      "形态：矮胖丛生，按 0.6~1.5 米高摆放；随机偏移与旋转，避免等距排列。",
+      "可和灌木花点、石头混搭，填补大树之间的空隙。"
     ],
-    params: "放置位置、树高 scale（米，可到 10）、旋转、明暗色差、风强 windStrength",
-    extend: TREE_EXTEND
+    params: "预设名、seed、高（米）、旋转、数量"
   },
   {
-    id: "tree-pine-b", name: "松树 B", en: "pine-large-b.glb", cat: "tree", emoji: "🌲",
-    tags: ["GLB 模型", "松树", "11,908 面"],
-    desc: "松树 B（预设 Pine Large #30455）：松树的 seed 变体（宽高比 0.60），和松树 A 混种成片更自然。",
+    id: "rt-trellis", name: "实时生成·葡萄篱架", en: "ez-tree · Trellis", cat: "runtime", emoji: "🍇", shot: TREE_SHOTS["rt-trellis"],
+    tags: ["运行时生成", "EZ-Tree", "Trellis", "实拍截图"],
+    desc: "用 ez-tree 实时生成的攀藤篱架（预设 Trellis，示例图 seed 9001）：藤蔓沿着方格木架向上爬，适合田园、花园、酒庄场景。",
     pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/pine-large-b.glb（11,908 三角面，0.93 MB，宽高比 0.60，预设 Pine Large #30455）",
-      "冠幅窄可密植，间距 2.5~3 米；与松树 A 交替、随机高低（7~10 米）排成松林。",
-      "可放在地势高处配合雾做远景层。"
+      "预设：'Trellis'；示例图用的是 seed = 9001。",
+      "形态：一株藤蔓 + 一扇方格木架（宽约 2 米、高约 2.5 米），可一排多扇变成葡萄长廊（每扇换 seed 与朝向，间距≈架宽）。",
+      "篱架的宽高、格距、颜色、藤蔓牵引参数都在 tree.options.trellis 里调。"
     ],
-    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
-    extend: TREE_EXTEND
+    params: "seed、架宽/架高/格距、颜色、藤蔓密度"
   },
   {
-    id: "tree-bush-2", name: "灌木", en: "bush-2.glb", cat: "tree", emoji: "🌱",
-    tags: ["GLB 模型", "灌木", "3,032 面"],
-    desc: "灌木（预设 Bush 2 #7001）：只有 3,032 面的低模小丛，适合大量点缀路边、水岸与树下。",
+    id: "rt-forest", name: "实时生成·整片树林", en: "ez-tree · Forest", cat: "runtime", emoji: "🏞️", shot: TREE_SHOTS["rt-forest"],
+    tags: ["运行时生成", "批量合并", "InstancedMesh", "实拍截图"],
+    desc: "不靠任何模型文件，运行时用 ez-tree 现场生成整片树林（示例图：5 棵 Oak Medium，seed 101/202/303/404/505，随机大小与朝向）。",
     pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/bush-2.glb（3,032 三角面，0.50 MB，宽高比 1.02，预设 Bush 2 #7001）",
-      "面数最低、矮胖（宽高比 1.02），按 0.6~1.2 米高摆放，可几十丛走 InstancedMesh 铺路边/岸边/树脚。",
-      "避免并排等距：随机偏移 ±0.3 米、随机旋转变体，搭配少量小花点更活泼。"
+      "思路：同树种一次生成 3~5 个 seed 的树 → 把 branches 与 leaves 的几何分别合并（BufferGeometryUtils.mergeGeometries），每个树种只剩 2 个 draw call；数量很大时改用 InstancedMesh（200 棵 ≈ 2 个 draw call）。",
+      "布置：随机位置（避开水面与小路）、随机 rotation.y、scale 0.8~1.1、instanceColor 0.8~1.1 明暗差；间距 ≥ 冠幅 × 0.8。",
+      "实测参考：运行时生成 37 棵约 349k 面、11 个 draw call、单文件 951KB；放在加载阶段一次性生成并显示进度，生成完再淡入，避免卡在首帧。",
+      "风动：合并几何后自己写 onBeforeCompile 的顶点风（按 position.y 平方加权），或每棵树各自 tree.update(elapsed)。"
     ],
-    params: "摆放范围、数量、高矮 scale（0.6~1.2）、旋转、明暗色差",
-    extend: TREE_EXTEND
-  },
-  {
-    id: "tree-bush-3", name: "大灌木", en: "bush-3.glb", cat: "tree", emoji: "🌳",
-    tags: ["GLB 模型", "灌木", "12,420 面"],
-    desc: "大灌木（预设 Bush 3 #7002）：宽高比达 1.56 的丛生大树丛（近 1.2 万面），做视觉挡墙或林缘过渡。",
-    pts: [
-      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/bush-3.glb（12,420 三角面，0.90 MB，宽高比 1.56，预设 Bush 3 #7002）",
-      "体量较大、三角面接近乔木（12,420 面），适合少量摆在林缘、转角做遮挡与层次过渡；按 2~3.5 米高摆放。",
-      "数量多时同样用 InstancedMesh，避免和其他高面数组件堆叠导致总面数超过 50 万。"
-    ],
-    params: "放置位置、数量、高 scale（2~3.5 米）、旋转、明暗色差",
-    extend: TREE_EXTEND
+    params: "树种与预设、seed 组、树数量、分布半径、高度范围、密度上限"
   },
 
   // ========== 氛围光影 ==========
@@ -554,6 +557,104 @@ const COMPONENTS = [
       "与季节/天气系统联动：切到夏雨自动开雨声，切到冬雪静掉雨声，闪电触发后延迟 0.3~1 秒播雷声（低频噪声爆发）；右上角提供一键静音按钮。"
     ],
     params: "各音轨音量、淡入淡出时长、静音键、雷声延迟范围"
+  },
+
+  // ========== 树木（EZ-Tree 导出的 GLB 资产） ==========
+  {
+    id: "tree-oak-a", name: "橡树 A", en: "oak-medium.glb", cat: "tree", emoji: "🌳", shot: TREE_SHOTS["oak-medium"],
+    tags: ["GLB 模型", "橡树", "11,554 面"],
+    desc: "橡树 A（预设 Oak Medium #5203）：宽圆树冠的常见落叶乔木，适合做村庄/林地的骨架树。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/oak-medium.glb（11,554 三角面，1.01 MB，宽高比 0.86）",
+      "树冠宽大（冠幅≈0.86×树高），作主景树按 6~8 米高摆放，树间距 ≥ 冠幅×0.8（约 5~6 米）。",
+      "想和橡树 B 搭配种出自然感：交替使用两棵，并用 instanceColor 做 0.8~1.1 明暗差。"
+    ],
+    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
+    extend: TREE_EXTEND
+  },
+  {
+    id: "tree-oak-b", name: "橡树 B", en: "oak-medium-b.glb", cat: "tree", emoji: "🌳", shot: TREE_SHOTS["oak-medium-b"],
+    tags: ["GLB 模型", "橡树", "11,554 面"],
+    desc: "橡树 B（预设 Oak Medium #77120）：同一预设换 seed 的变体，枝叶形状不同，用来打破重复感。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/oak-medium-b.glb（11,554 三角面，1.01 MB，宽高比 0.86）",
+      "与橡树 A 同为 11,554 面，可共享同一份材质设置；同一片树林里 A/B 交替、随机缩放 0.85~1.15，几乎看不出重复。",
+      "树冠宽大，作主景树按 6~8 米高摆放，树间距 ≥ 冠幅×0.8。"
+    ],
+    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
+    extend: TREE_EXTEND
+  },
+  {
+    id: "tree-ash-a", name: "白蜡 A", en: "ash-medium.glb", cat: "tree", emoji: "🌿", shot: TREE_SHOTS["ash-medium"],
+    tags: ["GLB 模型", "白蜡", "13,924 面"],
+    desc: "白蜡 A（预设 Ash Medium #4107）：树形挺拔、枝叶细密，适合做背景林。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/ash-medium.glb（13,924 三角面，1.05 MB，宽高比 0.86）",
+      "面数是这批树里最高的，成片使用时优先走 InstancedMesh；单棵距离较远（>20 米）可考虑用低级 LOD 或减少数量。",
+      "树冠较密，适合放在中景/背景成片排布，按 6~9 米高摆放。"
+    ],
+    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
+    extend: TREE_EXTEND
+  },
+  {
+    id: "tree-ash-b", name: "白蜡 B", en: "ash-medium-b.glb", cat: "tree", emoji: "🌿", shot: TREE_SHOTS["ash-medium-b"],
+    tags: ["GLB 模型", "白蜡", "13,924 面"],
+    desc: "白蜡 B（预设 Ash Medium #88231）：白蜡的 seed 变体，与白蜡 A 交替种出不规则林线。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/ash-medium-b.glb（13,924 三角面，1.05 MB，宽高比 0.86）",
+      "与白蜡 A 同面数，可交替使用；远景成片优先 InstancedMesh。",
+      "按 6~9 米高摆放，作为中景/背景林。"
+    ],
+    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
+    extend: TREE_EXTEND
+  },
+  {
+    id: "tree-pine-a", name: "松树 A", en: "pine-large.glb", cat: "tree", emoji: "🌲", shot: TREE_SHOTS["pine-large"],
+    tags: ["GLB 模型", "松树", "11,908 面"],
+    desc: "松树 A（预设 Pine Large #6109）：高瘦锥形针叶树（宽高比仅 0.61），适合做远景天际线和山坡林。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/pine-large.glb（11,908 三角面，0.93 MB，宽高比 0.61）",
+      "冠幅窄，可以密植：间距 2.5~3 米即可成林，是性价比最高的背景树；按 7~10 米高摆放。",
+      "可放在地势高处（heightAt 抬高）配合雾做远山剪影。"
+    ],
+    params: "放置位置、树高 scale（米，可到 10）、旋转、明暗色差、风强 windStrength",
+    extend: TREE_EXTEND
+  },
+  {
+    id: "tree-pine-b", name: "松树 B", en: "pine-large-b.glb", cat: "tree", emoji: "🌲", shot: TREE_SHOTS["pine-large-b"],
+    tags: ["GLB 模型", "松树", "11,908 面"],
+    desc: "松树 B（预设 Pine Large #30455）：松树的 seed 变体（宽高比 0.60），和松树 A 混种成片更自然。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/pine-large-b.glb（11,908 三角面，0.93 MB，宽高比 0.60）",
+      "冠幅窄可密植，间距 2.5~3 米；与松树 A 交替、随机高低（7~10 米）排成松林。",
+      "可放在地势高处配合雾做远景层。"
+    ],
+    params: "放置位置、树高 scale（米）、旋转、明暗色差、风强 windStrength",
+    extend: TREE_EXTEND
+  },
+  {
+    id: "tree-bush-2", name: "灌木", en: "bush-2.glb", cat: "tree", emoji: "🌱", shot: TREE_SHOTS["bush-2"],
+    tags: ["GLB 模型", "灌木", "3,032 面"],
+    desc: "灌木（预设 Bush 2 #7001）：只有 3,032 面的低模小丛，适合大量点缀路边、水岸与树下。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/bush-2.glb（3,032 三角面，0.50 MB，宽高比 1.02）",
+      "面数最低、矮胖（宽高比 1.02），按 0.6~1.2 米高摆放，可几十丛走 InstancedMesh 铺路边/岸边/树脚。",
+      "避免并排等距：随机偏移 ±0.3 米、随机旋转变体，搭配少量小花点更活泼。"
+    ],
+    params: "摆放范围、数量、高矮 scale（0.6~1.2）、旋转、明暗色差",
+    extend: TREE_EXTEND
+  },
+  {
+    id: "tree-bush-3", name: "大灌木", en: "bush-3.glb", cat: "tree", emoji: "🌳", shot: TREE_SHOTS["bush-3"],
+    tags: ["GLB 模型", "灌木", "12,420 面"],
+    desc: "大灌木（预设 Bush 3 #7002）：高达 1.56 宽高比的丛生大树丛（近 1.2 万面），做视觉挡墙或林缘过渡。",
+    pts: [
+      "资产文件：https://yueshenye8.github.io/study/assets/ez-trees/bush-3.glb（12,420 三角面，0.90 MB，宽高比 1.56）",
+      "体量较大、三角面接近乔木（12,420 面），适合少量摆在林缘、转角做遮挡与层次过渡；按 2~3.5 米高摆放。",
+      "数量多时同样用 InstancedMesh，避免和其他高面数组件堆叠造成超 50 万面。"
+    ],
+    params: "放置位置、数量、高 scale（2~3.5 米）、旋转、明暗色差",
+    extend: TREE_EXTEND
   }
 ];
 
@@ -567,6 +668,15 @@ const TREE_RULES = [
   "光影：打开 castShadow / receiveShadow；PBR 材质，树叶保持 alphaTest 裁切，不要改成 transparent: true。"
 ];
 
+/* 实时生成（EZ-Tree 运行时）通用接入要求：选中任意「实时生成」组件时拼进提示词 */
+const RUNTIME_RULES = [
+  "依赖：@dgreenheck/ez-tree v1.1.0（MIT，npm 包，peer 依赖 three ≥ 0.167）；纯 JS 程序化生成，不需要任何 GLB/外部模型文件，树皮与叶子贴图已 base64 内嵌在库里。单文件离线 HTML：把 ez-tree.es.js（约 4MB）内联或放本地用 importmap 指向，three 用 r167 及以上（可用 r180）。",
+  "最小用法（实测跑通）：import { Tree } from '@dgreenheck/ez-tree'; const tree = new Tree(); tree.loadPreset('Oak Medium'); tree.options.seed = 5203; tree.generate(); scene.add(tree); 动画循环里每帧 tree.update(elapsed) 驱动叶片风动。Tree 继承自 THREE.Group，里面是 branchesMesh（树干/枝）和 leavesMesh（叶片）两个子 Mesh。",
+  "踩坑：① 必须 new Tree() 空构造再 loadPreset(预设名)；直接 new Tree(预设对象) 会报 this.options.copy is not a function；② 预设名必须一字不差：'Ash Small/Medium/Large'、'Aspen Small/Medium/Large'、'Bush 1/2/3'、'Oak Small/Medium/Large'、'Pine Small/Medium/Large'、'Trellis'；③ 贴图是异步加载的 dataURL，加载完之前叶子因 alphaTest 会不可见（首帧/截图前要等贴图就绪）；④ 改完 seed 或参数后要重新调用 tree.generate()。",
+  "归一化与落地：生成后用 Box3 量包围盒，把整体缩放到「树高 = 1、基部 y = 0、x/z 居中」，之后 scale 直接就是米数；树叶材质保持 alphaTest 双面，开 castShadow；不要改成 transparent: true。",
+  "性能预算：单棵树生成约 0.1~0.5 秒，放在加载阶段一次性生成并显示进度；同树种多棵树把 branches、leaves 几何分别用 BufferGeometryUtils.mergeGeometries 合并，或换 InstancedMesh；总面数控制在 50 万以内，荣耀平板 10 横屏 ≥ 55fps。"
+];
+
 const RULES = [
   "技术栈：Three.js r160（内联全局构建 THREE），纯前端单文件 HTML，不使用构建工具，不引用任何外部模型、图片、字体或 CDN；所有贴图与几何体都用代码程序化生成。",
   "目标设备：以荣耀平板 10 横屏为主，兼容电脑浏览器；devicePixelRatio 上限 2，帧率目标 ≥ 55fps；同类物体用 InstancedMesh，粒子上限千级，动画循环里不 new 对象、复用临时 Vector3/Matrix。",
@@ -576,8 +686,8 @@ const RULES = [
 ];
 
 const OPENERS = {
-  fromScratch: "你是一名 Three.js 特效与场景专家。请从零新建一个可直接双击打开的单文件 HTML 页面（内联 Three.js r160 全局构建），在其中实现下面这些场景组件，并直接给出完整可运行的代码（不要伪代码、不要省略）。",
-  merge: "你是一名 Three.js 特效与场景专家。请在我现有的 Three.js 单文件游戏/页面里合并实现下面这些场景组件：不破坏原有玩法、界面和数据；新增代码用清晰的注释块隔离，并说明加在哪个文件、哪个位置；直接给出完整代码（不要伪代码、不要省略）。"
+  fromScratch: "你是一名 Three.js 特效专家。请从零新建一个可直接双击打开的单文件 HTML 页面（内联 Three.js r160 全局构建），在其中实现下面这些自然特效组件，并直接给出完整可运行的代码（不要伪代码、不要省略）。",
+  merge: "你是一名 Three.js 特效专家。请在我现有的 Three.js 单文件游戏/页面里合并实现下面这些场景组件（自然特效 / 树木 / 实时生成）：不破坏原有玩法、界面和数据；新增代码用清晰的注释块隔离，并说明加在哪个文件、哪个位置；直接给出完整代码（不要伪代码、不要省略）。"
 };
 
 const state = { cat: "all", q: "", selected: [], mode: "fromScratch" };
@@ -593,6 +703,7 @@ function renderChips(){
   chipsEl.innerHTML = "";
   const all = document.createElement("button");
   all.className = "chip" + (state.cat === "all" ? " on" : "");
+  all.innerHTML = `<em>${COMPONENTS.length}</em>`;
   all.innerHTML = `全部<em>${COMPONENTS.length}</em>`;
   all.onclick = () => { state.cat = "all"; renderChips(); renderGrid(); };
   chipsEl.appendChild(all);
@@ -691,6 +802,12 @@ function buildPrompt(){
     lines.push("");
     lines.push("【如何拓展：生成新的树】");
     TREE_EXTEND.forEach((r, i) => lines.push(`${i + 1}. ${r}`));
+  }
+  const hasRT = picked.some(c => c.cat === "runtime");
+  if (hasRT) {
+    lines.push("");
+    lines.push("【实时生成要求（EZ-Tree 运行时，通用）】");
+    RUNTIME_RULES.forEach((r, i) => lines.push(`${i + 1}. ${r}`));
   }
   lines.push("");
   lines.push("【集成与验收】");
