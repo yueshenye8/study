@@ -37,5 +37,63 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-01",
     "content": "- 是什么：github.com/dgreenheck/ez-tree，MIT 可商用，Three.js 程序化建树库；浏览器调参实时生成，在线版 eztree.dev 有中文界面，可导出 GLB 给 three.js / Unity / Blender。\n- 能力：15 套预设（Ash/Oak/Pine/Aspen 大中小 + Bush 1-3 + Trellis）、50+ 参数、seed 可复现；generate() 重建、update(t) 风动、generateLODs() 分级 LOD；npm 包 @dgreenheck/ez-tree 1.1.0（three >= 0.167）。\n- 接入：① 现成 GLB，0.5~1.1MB/棵，贴图内嵌，归一化为树高 1、基部 y=0，scale 即米数；② 单文件离线：GLB 转 base64 + GLTFLoader.parse（file:// 不能 fetch，GLTFLoader 要单独打包；r160 实测可读）；③ 运行时生成并同树种合并：37 棵 349k 面 11 draw call、单文件 951KB；大量摆放用 InstancedMesh（200 棵 2 draw call）。\n- 风动 GLB 不带：clone 材质后 onBeforeCompile 改 begin_vertex，按 position.y 平方加权摆动。\n- 踩坑：导出前先 generate() 否则带上所有 LOD；贴图压 512px webp、树皮改 jpeg，否则单文件 3~5MB；叶片 alphaTest 双面 overdraw 高；降面数打 0.6~0.8 折；卡通描边用分支 pajama-studio/ez-tree-toon。\n- 资产入库：assets/ez-trees/ 下 8 棵 glb（橡树/白蜡/松树各 2 棵 + 灌木 2 种，已归一化）；图例页 + 可一键复制的使用提示词：https://yueshenye8.github.io/study/assets/ez-trees/gallery.html"
+  },
+  {
+    "id": "elemental-serenity-threejs-diorama",
+    "cat": "game",
+    "title": "Elemental Serenity：Three.js 森林四季天气开源项目",
+    "summary": "MIT 开源的 Three.js 森林小景：四季×昼夜 8 套调色板、GLSL 草浪/水面、雨雪闪电、空间音频，可作 3D 场景美术标杆。",
+    "tags": [
+      "Three.js",
+      "开源项目",
+      "WebGL",
+      "着色器",
+      "天气系统"
+    ],
+    "date": "2027-01-01",
+    "content": "- 仓库 github.com/SahilK-027/Elemental-Serenity（代码 MIT），在线 https://elemental-serenity.vercel.app/ ，技术栈 Three.js 0.182 + Vite 6 + GSAP + vite-plugin-glsl + three-perf；URL 加 ?mode=debug 开启 lil-gui 调参面板与 FPS 监控。\n- 草：整片草是一个 InstancedMesh，每片草叶在顶点着色器里 billboard 转向相机；一张 RGB 控制贴图决定路/草密/粗细/风强；风场用 fbm 噪声全在顶点着色器算。四档画质草量 10000/12500/25000/50000，存 localStorage。\n- 季节与昼夜：4 季 × 2 时段共 8 套调色板，由 SeasonManager 单例广播；切换时 JS 先插值好颜色，着色器按 u_seasonBlend 混合，不掉帧。\n- 天气与音频：雨用 900 段 LineSegments、雪用 600 个 Points（CPU 更新 BufferAttribute 重生）；Web Audio 空间音频按距离衰减；移除对象必须 dispose() 防显存泄漏（作者说崩溃/泄漏就是靠这个治好的）。\n- 授权边界：代码 MIT 可自由借鉴；模型另算——木桥 CC BY-NC（非商用）、帐篷 CC BY 需署名。移植进单文件 r160 游戏要：GLSL 内联成字符串、去掉 GLB/HDR/贴图外链、按 r160 的 shader chunk 位置注入。\n- 本地副本：D:\\doubao\\work\\2027-01-01\\new-chat-2\\Elemental-Serenity（务必从 D: 真实路径启动，见条目 vite-junction-path-glsl-load-fail）。"
+  },
+  {
+    "id": "threejs-instanced-grass-weather-singlefile",
+    "cat": "game",
+    "title": "单文件 r160 移植：实例化草浪 + 雨雪与四季切换",
+    "summary": "把 Elemental Serenity 的草浪/雨雪压成单文件：InstancedMesh 草叶在顶点着色器 billboard 并随风弯，雨 LineSegments、雪 Points，四季配色 lerp。",
+    "tags": [
+      "Three.js",
+      "单文件HTML",
+      "实例化渲染",
+      "着色器",
+      "粒子"
+    ],
+    "date": "2027-01-01",
+    "content": "- 成果文件：D:\\doubao\\work\\2027-01-01\\new-chat-2\\grass-weather-demo.html（约 700KB，内联与 word-isle 同一份 three r160 全局构建，离线双击可开）。草密度低/中/高 = 4500/11000/20000 片；四季预设 春·晴 / 夏·雨 / 秋·大风 / 冬·雪；右上“自己调一调”可改草叶深浅色、地面色、天空色、风力、雨雪开关并存 localStorage。\n- 草叶几何：PlaneGeometry(0.13,1,1,4) 上移 0.5 并让 x 随 y 收尖；InstancedMesh 矩阵只放平移，缩放放自定义属性 aBaseScale、xz 放 aWorldPosition。\n- 材质注入（MeshStandardMaterial.onBeforeCompile，四段）：common 里加 fbm 风场 calculateWindVector + rotateUV/rotateAxis；beginnormal_vertex 换成 objectNormal = (0,1,0) 让草像地面一样受光；begin_vertex 里按 atan 把 xz 旋向相机（billboard）、乘 aBaseScale、按 position.y 平方加权绕 cross(windDir, up) 弯曲；color_fragment 里用 smoothstep(position.y) 在 shadow → dark → light 三色混合。\n- 摆放与地面：圆盘半径 15.2 拒绝采样，离小路中心线 <1.05 不长草；地面 PlaneGeometry(38,38,90,90) 与草共用同一个 heightAt(x,z) 正弦地形函数，草按 heightAt 落地。\n- 雨雪：雨 900 根 LineSegments，每帧 CPU 更新头尾点（长度 = 速度×0.08，头亮尾暗、AdditiveBlending）；雪 700 个 Points + 32px 径向渐变 CanvasTexture + sin 摆动；落到 heightAt 即重生。\n- 换季过渡：PRESETS 里存 hex 色值、风参数、是否雨雪；切换后 0.9 秒 smoothstep 在 from→tgt 间 lerp 颜色，applyCur() 统一写 background / fog / groundMat / 草三色 / sun / hemi / 风 uniforms。\n- 复用方式：把 GRASS_* 注入串、makeGrassMaterial()、buildGrass()、RainSystem、SnowSystem 拷进目标单文件游戏，再把 heightAt 和小路判断换成目标场景自己的即可；非 Three 的 2D 小游戏只能另做 2D 版。"
+  },
+  {
+    "id": "threejs-grass-doubleside-normal-flip",
+    "cat": "game",
+    "title": "Three.js 双面草叶背面法线翻转导致一半草发黑",
+    "summary": "billboard 草叶用 DoubleSide 时背面法线被 faceDirection 翻成朝下只剩暗面；片元里接管 normal_fragment_begin 并补 nonPerturbedNormal 即修复。",
+    "tags": [
+      "Three.js",
+      "着色器",
+      "法线",
+      "踩坑"
+    ],
+    "date": "2027-01-01",
+    "content": "- 现象：实例化 billboard 草叶用 MeshStandardMaterial + side: DoubleSide，约一半草发黑发暗；改 FrontSide 后大部分草直接被裁剪看不见（billboard 朝向让背面朝向相机）。\n- 原因：r160 的 normal_fragment_begin 在 DOUBLE_SIDED 下会执行 normal *= faceDirection；我们把 objectNormal 设成 (0,1,0) 模拟地面受光，背面一翻就变成朝下法线，只剩半球光的地面暗色。\n- 修法：在 onBeforeCompile 里把片元 '#include <normal_fragment_begin>' 整段替换为：vec3 normal = normalize( vNormal ); vec3 nonPerturbedNormal = normal;（不乘 faceDirection）。漏写 nonPerturbedNormal 会编译报 undeclared identifier。\n- 效果与代价：草色明亮均匀、四季配色明显；丢掉背面的明暗差异，风格化场景完全可接受。"
+  },
+  {
+    "id": "vite-junction-path-glsl-load-fail",
+    "cat": "tech",
+    "title": "Vite 项目在路径映射目录下启动会卡在加载页",
+    "summary": "经 C 盘映射目录启动 Vite 时真实路径不一致，glsl 插件不生效、页面卡 Loading、build 报 fileName 绝对路径；cd 到真实磁盘路径启动即可。",
+    "tags": [
+      "Vite",
+      "Windows",
+      "排障",
+      "Three.js"
+    ],
+    "date": "2027-01-01",
+    "content": "- 现象：vite dev 页面一直停在 Loading assets...，控制台报 Failed to load module script ... MIME type of \"\"（指向 reveal 的 vertex/fragment.glsl），服务端日志有 Pre-transform error: Failed to load url /src/main.js (resolved id: D:/...). Does the file exist?；vite build 报 emitted chunks/assets fileName must not be absolute: \"D:/.../index.html\"。\n- 原因：项目位于 C:\\Users\\qyduan\\Doubao\\...（映射到 D:\\doubao\\...），进程 cwd 是 C: 写法而 Vite 把 root 解析成 D: 真实路径，两边不一致，导致 vite-plugin-glsl 的 transform 不执行，.glsl 被当静态文件原样返回（无 Content-Type），浏览器拒收为模块。\n- 解决：cd 到真实路径 D:\\doubao\\work\\<项目> 再 npm run dev / npm run build；从 D: 启动后 66 个资源全部正常加载，build 22 秒成功（dist/assets/index-*.js 约 1.29MB）。\n- 一般化：Windows 存在 subst、目录联接（junction）、软链接时，Vite / Rollup 命令行必须在物理真实路径下执行；也适用于其他依赖 id/path 匹配的插件。"
   }
 ];
