@@ -81,6 +81,19 @@
   .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,122,86,.12)}
   .plain{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink2)}
   .plain:hover{background:#f6f8f9}
+  /* ===== 造树器：顶部工具条 + 工具卡片 ===== */
+  .tool-banner{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:11px 16px;border-radius:16px;
+    background:linear-gradient(100deg,#eaf7ef 0%,#f3fbf5 45%,#fff8ec 100%);border:1px solid #cfe6d6;
+    color:var(--ink);text-decoration:none;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(47,122,86,.08)}
+  .tool-banner:hover{border-color:#9fd0b0;box-shadow:0 8px 22px rgba(47,122,86,.16)}
+  .tool-banner .tb-ico{font-size:26px;line-height:1}
+  .tool-banner .tb-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .tool-banner .tb-txt b{font-size:14.5px;color:#1f5c40}
+  .tool-banner .tb-txt small{font-size:12px;color:var(--ink2);line-height:1.5}
+  .tool-banner .tb-go{flex:none;background:var(--accent);color:#fff;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .card.tool-card{text-decoration:none;color:inherit;outline:1.5px dashed #9fd0b0;outline-offset:1px}
+  .card.tool-card:hover{outline-color:var(--accent);transform:translateY(-2px)}
+  .go-badge{position:absolute;right:10px;top:10px;z-index:3;background:var(--accent);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
 
   .dock{
     position:sticky;top:10px;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
@@ -151,6 +164,9 @@
   footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.85}
   footer code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#e9edf0;padding:1px 5px;border-radius:5px;color:var(--ink2)}
   @media (max-width:640px){
+    .tool-banner{padding:10px 12px;gap:9px;flex-wrap:wrap}
+    .tool-banner .tb-txt b{font-size:13.5px}
+    .tool-banner .tb-go{padding:6px 12px}
     .wrap{padding:16px 12px 48px}
     .grid{grid-template-columns:1fr 1fr;gap:10px}
     .cover{height:92px}
@@ -183,6 +199,7 @@
   <nav>
     <a class="kb-item" href="../../index.html"><span class="ico">📚</span>全部知识</a>
     <a class="kb-item active" href="#"><span class="ico">🎮</span>场景组件库<span class="cnt">32</span></a>
+    <a class="kb-item" href="./tree-maker.html"><span class="ico">🪄</span>造树器 · 22 种树</a>
   </nav>
   <div class="kb-title">其它图鉴</div>
   <a class="kb-item" href="../elemental-serenity/gallery.html"><span class="ico">🖼️</span>Elemental 原始图例</a>
@@ -202,6 +219,15 @@
       <div><b id="statSel">0</b><span>已选中</span></div>
     </div>
   </header>
+
+  <a class="tool-banner" href="./tree-maker.html">
+    <span class="tb-ico">🪄</span>
+    <span class="tb-txt">
+      <b>EZ-Tree 造树器 · 免代码 · 22 种树</b>
+      <small>官方 16 种 + 扩展 6 种（垂柳 / 白桦 / 云杉 / 红枫）。选树种 → 🎲 换种子 → 拖叶量 / 枝密度 / 叶色，实时预览；看中哪棵一键「下载 GLB」或「复制给 AI 的提示词」。</small>
+    </span>
+    <span class="tb-go">打开造树器 →</span>
+  </a>
 
   <div class="toolbar">
     <div class="chips" id="chips"></div>
@@ -228,6 +254,7 @@
   <footer>
     <div>📁 本地副本：<code>D:\doubao\work\2027-01-01\new-chat-2\Elemental-Serenity</code>（原始仓库）；<code>D:\doubao\work\2027-01-01\new-chat-2\grass-weather-demo.html</code>（草浪+雨雪已移植的单文件版）。</div>
     <div>🖼 效果图例：<a href="https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html" target="_blank" rel="noopener">Elemental Serenity 原始图例</a></div>
+    <div>🪄 造树器（免代码 · 22 种树 · 下载 GLB / 复制提示词）：<a href="./tree-maker.html">assets/game-kit/tree-maker.html</a></div>
     <div>⚠️ 授权：代码 MIT 可自由借鉴；模型素材另有许可（木桥 CC BY-NC 非商用、帐篷/营地 CC BY 需署名）。本页提示词全部要求「纯代码程序化生成、不依赖外部模型」，不含上述模型资产。</div>
   </footer>
 </div>
@@ -245,7 +272,7 @@ const CATS = [
 
 const TREE_BASE = "https://yueshenye8.github.io/study/assets/ez-trees/";
 const TREE_EXTEND = [
-  "换一棵树（最省事）：对 AI 说「用 ez-tree 的 <预设名> 预设、seed 换成 <数字>，按上面同样规格再生成一棵」，预设可选 Ash/Aspen/Oak/Pine 的 Small/Medium/Large、Bush 1/2/3、Trellis；或打开 eztree.dev（中文界面）选预设、拖参数、Export GLB 后用图鉴页预览。",
+  "造一棵新树（最省事）：打开本页顶部 / 左侧的「造树器」（同地址：https://yueshenye8.github.io/study/assets/game-kit/tree-maker.html）—— 22 种树里选树种（官方 16 种 + 扩展垂柳/白桦/云杉/红枫），点 🎲 换种子，拖叶量 / 枝密度 / 叶色滑条实时看效果；满意后点「下载 GLB」或「复制给 AI」（已带树种、种子、系数、生成代码与 GLB 规格，粘贴即用）。也可用 eztree.dev（中文界面）手动拖参数、Export GLB。",
   "代码里实时生成（实测 v1.1.0）：import { Tree } from '@dgreenheck/ez-tree'; const tree = new Tree(); tree.loadPreset('Oak Medium'); tree.options.seed = 12345; tree.generate(); scene.add(tree); 每帧 tree.update(elapsed) 出风动。参数都在 tree.options：seed、type、bark（type/tint/roughness）、branch（各层 children 的 angle/force/gnarliness/segments 等）、leaves（count/size/start 等）、trellis。注意必须先 new Tree() 再 loadPreset(预设名)，直接 new Tree(预设对象) 会报 this.options.copy is not a function；改完 seed 要重新 generate()。",
   "把新树入库：① 运行时生成无需入库，换 seed 即可；② 想做成固定 GLB 资产（像现有 8 棵那样）：用 eztree.dev 调好导出 GLB → 归一化（树高=1、基部 y=0、x/z 居中）→ 上传到 study 仓库 assets/ez-trees/ → 打开本页在 COMPONENTS 数组加一条（文件名、中文名、预设、三角面、大小、宽高比、shot 截图链接），刷新即出现在组件库可选。",
   "批量种植：同一棵树大量摆放用 InstancedMesh（trunk、leaves 各 1 个 draw call）；运行时生成的多棵树把 branches / leaves 几何分别 mergeGeometries 合并，或同树种换 3~5 个 seed 交替实例化，避免整片林子一个样。"
@@ -279,6 +306,21 @@ const TREE_SHOTS = {
 };
 
 const COMPONENTS = [
+  // ========== 工具：造树器（点开即用，不参与勾选与计数） ==========
+  {
+    id: "tool-tree-maker", tool: true, href: "./tree-maker.html",
+    name: "造树器 · 免代码造树", en: "EZ-Tree Maker · 22 种树", cat: "runtime", emoji: "🪄",
+    shot: "https://aka.doubaocdn.com/s/Q49qLlPB9W",
+    tags: ["造树器", "免代码", "22 种树", "导出 GLB", "复制提示词"],
+    desc: "选树种（官方 16 + 扩展 6：垂柳 / 白桦 / 云杉 / 红枫）→ 点 🎲 换种子 → 拖叶量 / 枝密度 / 叶色滑条，看中哪棵就「下载 GLB」（树高归一化为 1）或「复制给 AI 的提示词」。",
+    pts: [
+      "打开就是实时预览的 3D 窗口：左侧选树种、填种子、调叶量 / 枝密度 / 叶色（原色 · 嫩绿 · 青绿 · 秋黄 · 橙红 · 火红）/ 面数（标准·精简），拖动旋转、滚轮或双指缩放。",
+      "下载 GLB：贴图内嵌、只有 trunk / leaves 两个子节点；树高 = 1 单位、基部 y=0、x/z 居中，scale 就是米数。",
+      "复制给 AI：自动生成「树种 + 种子 + 参数系数 + 运行时生成代码 + GLB 规格」整段提示词；扩展树种直接内嵌完整参数 JSON（npm 包无同名预设）。",
+      "同一「树种 + 种子」永远生成同一棵树；精简档约省一半面（= 组件库那 8 棵 GLB 的系数）；白杨原色即官方金秋叶。"
+    ],
+    params: "preset（22 种）/ seed / leaves.count / branch.children / 叶色 hue / quality(std|lite)"
+  },
   // ========== 天气 ==========
   {
     id: "rain", name: "雨幕", en: "RainSystem", cat: "weather", emoji: "🌧️", shot: SHOTS.summer,
@@ -703,12 +745,12 @@ function renderChips(){
   chipsEl.innerHTML = "";
   const all = document.createElement("button");
   all.className = "chip" + (state.cat === "all" ? " on" : "");
-  all.innerHTML = `<em>${COMPONENTS.length}</em>`;
-  all.innerHTML = `全部<em>${COMPONENTS.length}</em>`;
+  const pool = COMPONENTS.filter(c => !c.tool);
+  all.innerHTML = `全部<em>${pool.length}</em>`;
   all.onclick = () => { state.cat = "all"; renderChips(); renderGrid(); };
   chipsEl.appendChild(all);
   CATS.forEach(c => {
-    const n = COMPONENTS.filter(x => x.cat === c.id).length;
+    const n = pool.filter(x => x.cat === c.id).length;
     const b = document.createElement("button");
     b.className = "chip" + (state.cat === c.id ? " on" : "");
     b.innerHTML = `${c.name}<em>${n}</em>`;
@@ -734,6 +776,34 @@ function renderGrid(){
   }
   list.forEach(c => {
     const co = catObj(c.cat);
+    if(c.tool){
+      const a = document.createElement("a");
+      a.className = "card tool-card";
+      a.href = c.href;
+      a.dataset.id = c.id;
+      a.innerHTML = `
+        <div class="cover photo" style="--c1:${co.c1};--c2:${co.c2};background-image:url('${c.shot}')">
+          <span class="cat">工具 · 点开即用</span>
+          <span class="emoji">${c.emoji}</span>
+          <span class="en">${c.en}</span>
+          <span class="go-badge">打开造树器 →</span>
+        </div>
+        <div class="body">
+          <div class="title-row"><b>${c.emoji} ${c.name}</b></div>
+          <p class="desc">${c.desc}</p>
+          <div class="tags">${c.tags.map(t => `<span>${t}</span>`).join("")}</div>
+          <details>
+            <summary>它是什么 / 怎么用</summary>
+            <ul>${c.pts.map(p => `<li>${p}</li>`).join("")}</ul>
+          </details>
+        </div>`;
+      a.addEventListener("click", (e) => {
+        const s = e.target.closest("summary");
+        if(s){ e.preventDefault(); s.parentElement.open = !s.parentElement.open; }
+      });
+      grid.appendChild(a);
+      return;
+    }
     const card = document.createElement("div");
     card.className = "card" + (state.selected.includes(c.id) ? " sel" : "");
     card.dataset.id = c.id;
@@ -853,7 +923,7 @@ function syncUI(){
 $("#search").addEventListener("input", e => { state.q = e.target.value.trim(); renderGrid(); });
 $("#btnClear").onclick = () => { state.selected = []; syncUI(); };
 $("#btnAll").onclick = () => {
-  const ids = COMPONENTS.filter(matches).map(c => c.id);
+  const ids = COMPONENTS.filter(c => !c.tool && matches(c)).map(c => c.id);
   const allOn = ids.every(id => state.selected.includes(id));
   if(allOn) state.selected = state.selected.filter(id => !ids.includes(id));
   else { ids.forEach(id => { if(!state.selected.includes(id)) state.selected.push(id); });
@@ -890,7 +960,7 @@ $("#btnCopy").onclick = async () => {
 };
 
 /* ---------- 启动 ---------- */
-$("#statAll").textContent = COMPONENTS.length;
+$("#statAll").textContent = COMPONENTS.filter(c => !c.tool).length;
 $("#statCat").textContent = CATS.length;
 renderChips();
 renderGrid();
