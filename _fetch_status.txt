@@ -1,0 +1,25 @@
+assets/game-kit/grass-maker.html http=200 size=1984242
+assets/game-kit/index.html http=200 size=68530
+assets/ez-trees/gallery.html http=200 size=16178
+notes-data.js http=200 size=20281
+assets/game-kit/grass/grass.glb http=200 size=63236
+assets/game-kit/grass/flower_white.glb http=200 size=153248
+assets/game-kit/grass/flower_blue.glb http=200 size=154308
+assets/game-kit/grass/flower_yellow.glb http=200 size=158712
+--- verification ---
+assets/game-kit/grass/flower_blue.glb glb magic OK
+assets/game-kit/grass/flower_white.glb glb magic OK
+assets/game-kit/grass/flower_yellow.glb glb magic OK
+assets/game-kit/grass/grass.glb glb magic OK
+gk index link OK
+gk tool card OK
+gallery link OK
+notes link OK
+e6ed77137a49322963178ebf72528c6f70aab58490a054360ffda307a4bd5ea9  assets/game-kit/grass-maker.html
+c8f8d08b0a770a6fca0a73d648f38d4cd293c1ea460408584982301bf5edc6a2  assets/game-kit/index.html
+7fac59588ad21756fd04a54026564b9cf57fdb4d3dbd7380b2b6129a89038a58  assets/ez-trees/gallery.html
+b0c99820483995f565f85f502fa03ab9dc98ff909c28abe26a419260d30f7799  notes-data.js
+1174f9130672bef1b5aa7e30a6d8b7ba8128ce59fa5c9d462ff04c21831851a8  assets/game-kit/grass/flower_blue.glb
+b38fd66e59764f21c2ed1054717817161bf8bbc28c7947e7f3a5f3fa6fdaea9b  assets/game-kit/grass/flower_white.glb
+778351964bf00f586a86280c9324376e9be845703d65566e24c74374cdd04f81  assets/game-kit/grass/flower_yellow.glb
+13f83e0a6b7a8756642e030bcbe7e335092a1bad3d6f42a3d65f422a25016c28  assets/game-kit/grass/grass.glb

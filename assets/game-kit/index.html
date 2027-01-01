@@ -91,6 +91,8 @@
   .tool-banner .tb-txt b{font-size:14.5px;color:#1f5c40}
   .tool-banner .tb-txt small{font-size:12px;color:var(--ink2);line-height:1.5}
   .tool-banner .tb-go{flex:none;background:var(--accent);color:#fff;border-radius:999px;padding:7px 15px;font-size:12.5px;font-weight:700;white-space:nowrap}
+  .tool-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+  .tool-row .tool-banner{margin:0}
   .card.tool-card{text-decoration:none;color:inherit;outline:1.5px dashed #9fd0b0;outline-offset:1px}
   .card.tool-card:hover{outline-color:var(--accent);transform:translateY(-2px)}
   .go-badge{position:absolute;right:10px;top:10px;z-index:3;background:var(--accent);color:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;white-space:nowrap}
@@ -164,6 +166,7 @@
   footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.85}
   footer code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#e9edf0;padding:1px 5px;border-radius:5px;color:var(--ink2)}
   @media (max-width:640px){
+    .tool-row{grid-template-columns:1fr}
     .tool-banner{padding:10px 12px;gap:9px;flex-wrap:wrap}
     .tool-banner .tb-txt b{font-size:13.5px}
     .tool-banner .tb-go{padding:6px 12px}
@@ -200,6 +203,7 @@
     <a class="kb-item" href="../../index.html"><span class="ico">📚</span>全部知识</a>
     <a class="kb-item active" href="#"><span class="ico">🎮</span>场景组件库<span class="cnt">32</span></a>
     <a class="kb-item" href="./tree-maker.html"><span class="ico">🪄</span>造树器 · 22 种树</a>
+    <a class="kb-item" href="./grass-maker.html"><span class="ico">🌿</span>草坪器 · 草皮+小花</a>
   </nav>
   <div class="kb-title">其它图鉴</div>
   <a class="kb-item" href="../elemental-serenity/gallery.html"><span class="ico">🖼️</span>Elemental 原始图例</a>
@@ -220,14 +224,24 @@
     </div>
   </header>
 
-  <a class="tool-banner" href="./tree-maker.html">
-    <span class="tb-ico">🪄</span>
-    <span class="tb-txt">
-      <b>EZ-Tree 造树器 · 免代码 · 22 种树</b>
-      <small>官方 16 种 + 扩展 6 种（垂柳 / 白桦 / 云杉 / 红枫）。选树种 → 🎲 换种子 → 拖叶量 / 枝密度 / 叶色，实时预览；看中哪棵一键「下载 GLB」或「复制给 AI 的提示词」。</small>
-    </span>
-    <span class="tb-go">打开造树器 →</span>
-  </a>
+  <div class="tool-row">
+    <a class="tool-banner" href="./tree-maker.html">
+      <span class="tb-ico">🪄</span>
+      <span class="tb-txt">
+        <b>EZ-Tree 造树器 · 免代码 · 22 种树</b>
+        <small>官方 16 种 + 扩展 6 种（垂柳 / 白桦 / 云杉 / 红枫）。选树种 → 🎲 换种子 → 拖叶量 / 枝密度 / 叶色，实时预览；看中哪棵一键「下载 GLB」或「复制给 AI 的提示词」。</small>
+      </span>
+      <span class="tb-go">打开造树器 →</span>
+    </a>
+    <a class="tool-banner" href="./grass-maker.html">
+      <span class="tb-ico">🌿</span>
+      <span class="tb-txt">
+        <b>EZ-Tree 草坪器 · 免代码 · 1 个 draw call</b>
+        <small>官方 Grass 模块：一簇草实例化铺满整片（1 万株 = 1 个 draw call）。草高 / 密度 / 斑块 / 草色 / 风强 / 三色小花可调，🎲 换种子实时看；一键「复制给 AI」的草坪参数 + 代码。</small>
+      </span>
+      <span class="tb-go">打开草坪器 →</span>
+    </a>
+  </div>
 
   <div class="toolbar">
     <div class="chips" id="chips"></div>
@@ -255,6 +269,7 @@
     <div>📁 本地副本：<code>D:\doubao\work\2027-01-01\new-chat-2\Elemental-Serenity</code>（原始仓库）；<code>D:\doubao\work\2027-01-01\new-chat-2\grass-weather-demo.html</code>（草浪+雨雪已移植的单文件版）。</div>
     <div>🖼 效果图例：<a href="https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html" target="_blank" rel="noopener">Elemental Serenity 原始图例</a></div>
     <div>🪄 造树器（免代码 · 22 种树 · 下载 GLB / 复制提示词）：<a href="./tree-maker.html">assets/game-kit/tree-maker.html</a></div>
+    <div>🌿 草坪器（免代码 · grass.glb 实例化 · 草高/密度/草色/风强/小花 · 复制提示词）：<a href="./grass-maker.html">assets/game-kit/grass-maker.html</a></div>
     <div>⚠️ 授权：代码 MIT 可自由借鉴；模型素材另有许可（木桥 CC BY-NC 非商用、帐篷/营地 CC BY 需署名）。本页提示词全部要求「纯代码程序化生成、不依赖外部模型」，不含上述模型资产。</div>
   </footer>
 </div>
@@ -320,6 +335,22 @@ const COMPONENTS = [
       "同一「树种 + 种子」永远生成同一棵树；精简档约省一半面（= 组件库那 8 棵 GLB 的系数）；白杨原色即官方金秋叶。"
     ],
     params: "preset（22 种）/ seed / leaves.count / branch.children / 叶色 hue / quality(std|lite)"
+  },
+  // ========== 工具：草坪器（点开即用，不参与勾选与计数） ==========
+  {
+    id: "tool-grass-maker", tool: true, href: "./grass-maker.html", go: "打开草坪器 →",
+    name: "草坪器 · 免代码铺草坪", en: "EZ-Tree Grass Maker · 1 个 draw call", cat: "runtime", emoji: "🌿",
+    shot: "https://aka.doubaocdn.com/s/jG9SlcT8fW",
+    tags: ["草坪器", "免代码", "InstancedMesh", "三色小花", "复制提示词"],
+    desc: "用官方 EZ-Tree Grass 模块（grass.glb 一簇草实例化）铺满整片草坪：草高 / 密度 / 半径 / 斑块感 / 草色 / 风强 / 三色小花滑条可调，🎲 换种子实时看；看中哪片就「复制给 AI」（参数 + 运行时生成代码）。",
+    pts: [
+      "打开就是实时草坪预览：左侧拖草高 / 密度 / 草坪半径 / 斑块感（越小越成片、露地越多），选草色（原绿 / 嫩绿 / 深绿 / 墨绿 / 秋黄），调风强与小花数量 / 大小；拖动旋转、滚轮或双指缩放。",
+      "整片草 = 1 个 InstancedMesh（1 个 draw call），三色小花按「颜色 × 部件」各用 InstancedMesh（各 1~2 个 draw call），所以上万株也不卡。",
+      "🎲 换一片 = 换种子；同一「种子 + 参数」永远生成同一片草坪（斑块、每株位置 / 旋转 / 高矮 / 色差、每朵花位置都跟着种子走）。",
+      "复制给 AI：自动生成「草坪参数 + 4 个 glb 资产地址 + 可直接抄的 three.js 运行时代码（含顶点风 shader）+ 用在哪儿」整段提示词，粘贴即用。",
+      "草坪不走 GLB 导出：2 万株实例烘成 GLB 会有上百 MB；正确形态是运行时用 grass.glb 现场实例化。官方 grass.glb 就在 assets/game-kit/grass/ 下。"
+    ],
+    params: "seed / count / radius / height / patchiness / tint 草色 / windStrength / flowers 三色小花 / flowerHeight"
   },
   // ========== 天气 ==========
   {
@@ -388,7 +419,8 @@ const COMPONENTS = [
       "草叶几何：PlaneGeometry(0.13, 1, 1, 4)，上移 0.5 并按 y 让顶部收尖；整片草用 1 个 InstancedMesh，每实例矩阵只放平移，缩放放属性 aBaseScale，xz 放 aWorldPosition。",
       "MeshStandardMaterial.onBeforeCompile 注入四段：①common 加入 fbm 风场函数 ②beginnormal_vertex 里 objectNormal = (0,1,0) ③begin_vertex 里按 atan 求相机方向做 billboard，按 position.y 平方加权绕 cross(windDir, up) 弯曲，乘 aBaseScale ④color_fragment 用 smoothstep(position.y) 在 shadow / dark / light 三色间混合。",
       "片元里把 #include <normal_fragment_begin> 整段替换为 vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal; 避免 DoubleSide 背面法线被翻转导致一半草发黑（漏写 nonPerturbedNormal 会编译报错）。",
-      "草与地面共用同一个 heightAt(x,z) 正弦地形函数落地；按到小路中心线的距离（< 1.05 不长草）做路径避让。"
+      "草与地面共用同一个 heightAt(x,z) 正弦地形函数落地；按到小路中心线的距离（< 1.05 不长草）做路径避让。",
+      "想要更写实、上万株铺满一片的草皮（+ 白 / 蓝 / 黄三色小花）：用本页顶部的「🌿 草坪器」（官方 grass.glb 一簇草实例化，1 个 draw call）；这条『实例化草浪』是纯几何草叶的卡通奇幻版。"
     ],
     params: "密度 4500 / 11000 / 20000 三档、草高、风力、风向、三色（shadow/dark/light）"
   },
@@ -786,7 +818,7 @@ function renderGrid(){
           <span class="cat">工具 · 点开即用</span>
           <span class="emoji">${c.emoji}</span>
           <span class="en">${c.en}</span>
-          <span class="go-badge">打开造树器 →</span>
+          <span class="go-badge">${c.go || "打开造树器 →"}</span>
         </div>
         <div class="body">
           <div class="title-row"><b>${c.emoji} ${c.name}</b></div>
