@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elemental Serenity 原始图例 · 四季天气 Three.js 场景</title>
+<style>
+  :root{ --bg:#f5f6f8; --surface:#fff; --line:#e6e8ec; --ink:#1c2026; --ink2:#4b5563; --muted:#8a93a2; --accent:#2f7a56; --accent-soft:#eaf5ee; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.7}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+  header h1{margin:0 0 6px;font-size:22px}
+  header p{margin:0 0 4px;color:var(--ink2);font-size:13px}
+  header .sub{color:var(--muted);font-size:12.5px}
+  header a{color:var(--accent);text-decoration:none}
+  header a:hover{text-decoration:underline}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);overflow:hidden;margin-top:16px}
+  .card img{display:block;width:100%;height:auto}
+  .cap{padding:12px 16px 14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink2);background:#fafbfc}
+  .cap b{color:var(--ink)}
+  h2{font-size:16px;margin:28px 0 4px}
+  h2 + .lead{margin:0 0 10px;color:var(--muted);font-size:12.5px}
+  .legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
+  .legend .it{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.8px}
+  .legend .it b{display:block;font-size:13.5px;margin-bottom:2px}
+  .legend .it span{color:var(--ink2)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+  .grid .card{margin-top:0}
+  .grid .cap{padding:9px 12px 10px}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin-top:10px}
+  th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#fafbfc;color:var(--ink2);font-weight:600;font-size:12px;white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#f1f3f5;padding:1px 5px;border-radius:5px}
+  .note{margin-top:14px;padding:10px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid #cfe6d8;font-size:12.6px;color:#24513a}
+  .warn{margin-top:10px;padding:10px 14px;border-radius:12px;background:#fef3c7;border:1px solid #fde68a;font-size:12.6px;color:#78350f}
+  @media (max-width:820px){
+    .legend{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🍃 Elemental Serenity 原始图例</h1>
+    <p>开源 Three.js 森林小景：四季 × 昼夜 × 实时天气（雨、雪、风、闪电），单页 WebGL，接近游戏引擎观感</p>
+    <p class="sub">图片来源：官方仓库根目录 <a href="https://github.com/SahilK-027/Elemental-Serenity" target="_blank" rel="noopener">SahilK-027/Elemental-Serenity</a>（代码 MIT）· 在线体验：<a href="https://elemental-serenity.vercel.app/" target="_blank" rel="noopener">elemental-serenity.vercel.app</a></p>
+  </header>
+
+  <h2>📷 官方原始图例（四联图）</h2>
+  <p class="lead">同一个池塘小景的四种状态——看这一张就知道它能做到什么。</p>
+  <div class="card">
+    <img src="https://cdn.jsdelivr.net/gh/SahilK-027/Elemental-Serenity@main/elemental_serenity.jpg" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/SahilK-027/Elemental-Serenity/main/elemental_serenity.jpg'" alt="Elemental Serenity 官方四联图：夏夜 / 秋日 / 冬雪 / 雨天">
+    <div class="cap"><b>官方主图 elemental_serenity.jpg</b>（2560×1440 原图，直接引用官方仓库根目录文件，未做裁剪与压缩）</div>
+  </div>
+
+  <div class="legend">
+    <div class="it"><b>左上 · 夏夜</b><span>月亮、篝火暖光、暗色水面反光、夜雾与低饱和草地</span></div>
+    <div class="it"><b>右上 · 秋 · 白天</b><span>金黄草浪、橙色树冠、木桥与帐篷、水面高光</span></div>
+    <div class="it"><b>左下 · 冬 · 雪</b><span>积雪树冠与草地、结冰水面纹理、飘雪粒子</span></div>
+    <div class="it"><b>右下 · 雨天 + 闪电</b><span>雨丝、暗沉天色、水面涟漪、竖向闪电与湿草</span></div>
+  </div>
+
+  <h2>🧩 单文件 r160 移植版 · 实测截图</h2>
+  <p class="lead">把它的“实例化草浪 + 雨雪 + 四季配色”压进单个离线 HTML（grass-weather-demo.html，约 700KB，内联 three r160）后的实际运行画面。</p>
+  <div class="grid">
+    <div class="card">
+      <img src="https://aka.doubaocdn.com/s/aBuUzgx4Uk" alt="移植版截图：春 · 晴">
+      <div class="cap"><b>春 · 晴</b>　11000 片实例化 billboard 草叶，风场在顶点着色器计算；中间蜿蜒小路不长草</div>
+    </div>
+    <div class="card">
+      <img src="https://aka.doubaocdn.com/s/Q9NdAXl6WJ" alt="移植版截图：夏 · 雨">
+      <div class="cap"><b>夏 · 雨</b>　900 根 LineSegments 雨丝，雾变近变灰、天色压暗</div>
+    </div>
+    <div class="card">
+      <img src="https://aka.doubaocdn.com/s/0Uk8DKD2ZQ" alt="移植版截图：秋 · 大风">
+      <div class="cap"><b>秋 · 大风</b>　草色换成金橙，风速与振幅拉大，整片草浪成片伏倒</div>
+    </div>
+    <div class="card">
+      <img src="https://aka.doubaocdn.com/s/sHHNGjdXvJ" alt="移植版截图：冬 · 雪">
+      <div class="cap"><b>冬 · 雪</b>　700 个 Points 雪片 + 径向渐变贴图，草与地面转为霜白</div>
+    </div>
+  </div>
+
+  <h2>🔧 可借鉴的技术点</h2>
+  <table>
+    <tr><th>模块</th><th>做法</th><th>要点</th></tr>
+    <tr><td>草地</td><td>单个 InstancedMesh + 顶点着色器 billboard</td><td>风场用 fbm 噪声在顶点着色器算，按叶高平方加权弯曲；草色按叶高在 shadow → dark → light 三色混合；四档画质 1万~5万片</td></tr>
+    <tr><td>季节与昼夜</td><td>SeasonManager 单例 + 调色板事件广播</td><td>4 季 × 2 时段 = 8 套调色板；JS 侧插值，着色器按 <code>u_seasonBlend</code> 过渡，切换不掉帧</td></tr>
+    <tr><td>天气</td><td>CPU 粒子 + BufferAttribute</td><td>雨 900 段 LineSegments（头亮尾淡、Additive）；雪 600 个 Points；另有落雷系统与 PMREM 环境贴图昼夜切换</td></tr>
+    <tr><td>音频</td><td>Web Audio 空间音频</td><td>鸟鸣/篝火随距离衰减，听不到的音源不解码不播放；切曲用淡入淡出防杂音</td></tr>
+    <tr><td>显存</td><td>严格清理</td><td>移除对象必须 <code>dispose()</code> geometry/material/texture，粒子对象池复用</td></tr>
+    <tr><td>调试</td><td>URL 加 <code>?mode=debug</code></td><td>开启 lil-gui 调参面板与 three-perf 的 FPS / draw call 监控</td></tr>
+  </table>
+
+  <div class="note">🏠 本地副本：<code>D:\doubao\work\2027-01-01\new-chat-2\Elemental-Serenity</code>；单文件移植版：<code>D:\doubao\work\2027-01-01\new-chat-2\grass-weather-demo.html</code>（双击浏览器即可离线打开）。</div>
+  <div class="warn">⚠️ 授权：代码为 MIT 可自由借鉴；但模型素材另有许可——木桥为 CC BY-NC（非商用）、帐篷为 CC BY（需署名）。自行使用请替换或重绘，不要直接搬模型文件。</div>
+</div>
+</body>
+</html>
