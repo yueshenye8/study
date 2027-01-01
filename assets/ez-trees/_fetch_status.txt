@@ -1,0 +1,17 @@
+Fri Jan  1 07:57:08 UTC 2027
+oak-medium.glb => 200 1037160 2.066736s
+oak-medium-b.glb => 200 1037156 0.899131s
+ash-medium.glb => 200 1071380 2.980713s
+ash-medium-b.glb => 200 1071380 3.404821s
+pine-large.glb => 200 947668 1.644741s
+pine-large-b.glb => 200 947692 3.881357s
+bush-2.glb => 200 506492 3.233138s
+bush-3.glb => 200 916984 2.649869s
+ash-medium-b.glb size=1071380 magic=glTF
+ash-medium.glb size=1071380 magic=glTF
+bush-2.glb size=506492 magic=glTF
+bush-3.glb size=916984 magic=glTF
+oak-medium-b.glb size=1037156 magic=glTF
+oak-medium.glb size=1037160 magic=glTF
+pine-large-b.glb size=947692 magic=glTF
+pine-large.glb size=947668 magic=glTF
