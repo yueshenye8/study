@@ -19,7 +19,7 @@
     font-size:14px; line-height:1.6; -webkit-font-smoothing:antialiased;
   }
   button{font-family:inherit;cursor:pointer}
-  input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+  input,select{font-family:inherit;font-size:14px;color:var(--ink)}
   [hidden]{display:none !important}
 
   .app{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
@@ -38,14 +38,8 @@
   .brand p{margin:0;font-size:11.5px;color:var(--muted)}
   .nav{flex:1;overflow-y:auto;padding-right:2px}
   .nav-title{
-    display:flex;align-items:center;justify-content:space-between;
     font-size:11.5px;color:var(--muted);letter-spacing:.6px;padding:16px 8px 6px;
   }
-  .nav-title button{
-    width:20px;height:20px;border-radius:6px;border:1px solid var(--line);background:var(--surface);
-    color:var(--ink-2);font-size:14px;line-height:1;display:grid;place-items:center;
-  }
-  .nav-title button:hover{background:var(--accent-soft);color:var(--accent);border-color:#c7cbf7}
   .nav-item{
     width:100%;display:flex;align-items:center;gap:9px;border:0;background:transparent;
     padding:8px 10px;border-radius:9px;color:var(--ink-2);text-align:left;font-size:13.5px;margin-bottom:2px;
@@ -62,12 +56,6 @@
     font-size:11.5px;color:var(--muted);background:var(--surface-2);padding:1px 7px;border-radius:99px;
   }
   .nav-item.active .count{background:#fff;color:var(--accent)}
-  .cat-form{display:flex;gap:6px;padding:4px 6px 8px}
-  .cat-form input{
-    flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12.5px;outline:none;
-  }
-  .cat-form input:focus{border-color:var(--accent)}
-  .cat-form button{border:0;border-radius:8px;padding:6px 10px;font-size:12.5px;background:var(--accent);color:#fff}
   .tag-cloud{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px 8px}
   .tag-chip{
     border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
@@ -76,27 +64,14 @@
   .tag-chip:hover{border-color:#c7cbf7;color:var(--accent)}
   .tag-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
   .empty-tags{font-size:12px;color:var(--muted);padding:2px 8px}
-  .side-foot{border-top:1px solid var(--line);padding-top:12px;display:flex;gap:8px}
-  .side-foot button{
-    flex:1;border:1px solid var(--line);background:var(--surface);border-radius:9px;
-    padding:7px 0;font-size:12.5px;color:var(--ink-2);
-  }
-  .side-foot button:hover{background:var(--surface-2);color:var(--ink)}
+  .side-foot{border-top:1px solid var(--line);padding:12px 8px 0;font-size:11.5px;color:var(--muted);line-height:1.8}
+  .side-foot b{color:var(--ink-2);font-weight:600}
 
   /* ===== 右侧主区 ===== */
   .main{padding:28px 34px 56px;min-width:0}
   .main-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .main-head h2{margin:0 0 6px;font-size:24px;font-weight:700;letter-spacing:.2px}
   .main-head p{margin:0;color:var(--muted);font-size:13px}
-  .btn{
-    border:1px solid var(--line);background:var(--surface);color:var(--ink);
-    padding:8px 14px;border-radius:10px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;
-  }
-  .btn:hover{background:var(--surface-2)}
-  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(79,70,229,.22)}
-  .btn.primary:hover{background:#4338ca}
-  .btn.danger{color:#dc2626;border-color:#fecaca}
-  .btn.danger:hover{background:#fef2f2}
   .toolbar{display:flex;gap:10px;margin:20px 0 18px;flex-wrap:wrap}
   .search{flex:1;min-width:220px;position:relative}
   .search input{
@@ -138,31 +113,41 @@
   .empty p{margin:0 auto 18px;max-width:420px;color:var(--muted);font-size:13px}
   .empty .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 
-  /* ===== 编辑弹层 ===== */
+  /* ===== 只读详情弹层 ===== */
+  .btn{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink);
+    padding:8px 14px;border-radius:10px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn:hover{background:var(--surface-2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#4338ca}
   .overlay{
     position:fixed;inset:0;background:rgba(15,23,42,.42);backdrop-filter:blur(2px);
     display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;
   }
   .modal{
-    width:min(720px,100%);max-height:calc(100vh - 48px);background:var(--surface);border-radius:18px;
+    width:min(760px,100%);max-height:calc(100vh - 48px);background:var(--surface);border-radius:18px;
     box-shadow:0 24px 60px rgba(15,23,42,.22);display:flex;flex-direction:column;overflow:hidden;
   }
-  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
-  .modal-head h3{margin:0;font-size:16px}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;border-bottom:1px solid var(--line)}
+  .modal-head h3{margin:0;font-size:15px;color:var(--ink-2);font-weight:600}
   .modal-head .x{border:0;background:transparent;font-size:20px;color:var(--muted);line-height:1;padding:4px 6px;border-radius:8px}
   .modal-head .x:hover{background:var(--surface-2);color:var(--ink)}
-  .modal-body{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
-  .field label{display:block;font-size:12.5px;color:var(--ink-2);margin-bottom:6px;font-weight:500}
-  .field input,.field select,.field textarea{
-    width:100%;border:1px solid var(--line);border-radius:10px;background:var(--surface);
-    padding:9px 12px;outline:none;transition:border-color .15s, box-shadow .15s;
+  .modal-body{padding:22px 24px 24px;overflow-y:auto}
+  .detail-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .detail-title{margin:0 0 12px;font-size:21px;line-height:1.4;font-weight:700}
+  .detail-summary{
+    margin:0 0 16px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);
+    color:#3730a3;font-size:14px;line-height:1.7;
   }
-  .field textarea{resize:vertical;min-height:200px;line-height:1.75}
-  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,70,229,.12)}
-  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .hint{font-size:11.5px;color:var(--muted);margin-top:5px}
-  .modal-foot{display:flex;align-items:center;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:var(--surface-2)}
-  .modal-foot .spacer{flex:1}
+  .detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+  .detail-tags .mini-tag{font-size:12px;padding:3px 10px}
+  .detail-content{
+    margin:0;white-space:pre-wrap;word-break:break-word;
+    font-family:inherit;font-size:14.5px;line-height:1.9;color:var(--ink);
+    border-top:1px solid var(--line);padding-top:16px;
+  }
+  .modal-foot{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line);background:var(--surface-2)}
 
   .toast{
     position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
@@ -176,21 +161,18 @@
     .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);
       flex-direction:row;align-items:center;gap:10px;overflow-x:auto;padding:12px 16px}
     .brand{padding:0 6px 0 0}
-    .brand p{display:none}
+    .brand p,.side-foot{display:none}
     .nav{display:flex;align-items:center;gap:4px;overflow:visible;flex:none}
-    .nav-title,.nav-title+*,.tag-cloud,.empty-tags,.cat-form{display:none !important}
-    .nav #cat-list{display:flex;gap:4px}
+    .nav-title,.tag-cloud,.empty-tags{display:none !important}
+    #cat-list{display:flex;gap:4px}
     .nav-item{width:auto;white-space:nowrap;margin:0}
-    .side-foot{border-top:0;padding-top:0;flex:none}
-    .side-foot button{white-space:nowrap;padding:7px 10px}
     .main{padding:20px 16px 40px}
-    .field-row{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
 <div class="app">
-  <!-- ===== 左侧：分类导航 / 标签 / 备份 ===== -->
+  <!-- ===== 左侧：分类导航 / 标签 ===== -->
   <aside class="sidebar">
     <div class="brand">
       <div class="brand-logo">✦</div>
@@ -201,25 +183,19 @@
     </div>
 
     <nav class="nav">
-      <button class="nav-item active" data-cat="all" id="nav-all">
+      <button class="nav-item active" data-cat="all" id="nav-all" type="button">
         <span class="ico">📚</span><span class="name">全部知识</span><span class="count" id="count-all">0</span>
       </button>
 
-      <div class="nav-title"><span>知识分类</span><button id="btn-add-cat" title="新增分类">+</button></div>
-      <div class="cat-form" id="cat-form" hidden>
-        <input id="cat-name" maxlength="8" placeholder="分类名，如 读书">
-        <button id="cat-save" type="button">添加</button>
-      </div>
+      <div class="nav-title">知识分类</div>
       <div id="cat-list"></div>
 
-      <div class="nav-title"><span>标签</span></div>
+      <div class="nav-title">标签</div>
       <div class="tag-cloud" id="tag-cloud"></div>
     </nav>
 
     <div class="side-foot">
-      <button id="btn-export" type="button">导出备份</button>
-      <button id="btn-import" type="button">导入</button>
-      <input type="file" id="file-import" accept=".json,application/json" hidden>
+      <b>只读展示</b> · 条目由 AI 总结后<br>推送到仓库，自动同步到这里
     </div>
   </aside>
 
@@ -230,7 +206,6 @@
         <h2 id="view-title">全部知识</h2>
         <p id="view-desc">把学到的内容按分类收进来，随时搜索回看。</p>
       </div>
-      <button class="btn primary" id="btn-new" type="button">＋ 新建总结</button>
     </div>
 
     <div class="toolbar">
@@ -249,107 +224,75 @@
   </main>
 </div>
 
-<!-- ===== 编辑 / 详情弹层 ===== -->
+<!-- ===== 只读详情弹层 ===== -->
 <div class="overlay" id="overlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
     <div class="modal-head">
-      <h3 id="modal-title">新建学习总结</h3>
+      <h3>学习总结详情</h3>
       <button class="x" id="modal-close" type="button" aria-label="关闭">✕</button>
     </div>
-    <div class="modal-body">
-      <div class="field">
-        <label for="f-title">标题</label>
-        <input id="f-title" maxlength="80" placeholder="一句话说明这条总结讲什么">
-      </div>
-      <div class="field-row">
-        <div class="field">
-          <label for="f-cat">分类</label>
-          <select id="f-cat"></select>
-        </div>
-        <div class="field">
-          <label for="f-tags">标签</label>
-          <input id="f-tags" placeholder="用逗号分隔，如：Three.js, 性能">
-        </div>
-      </div>
-      <div class="field">
-        <label for="f-summary">一句话总结（卡片上展示）</label>
-        <input id="f-summary" maxlength="120" placeholder="提炼最关键的一句结论">
-      </div>
-      <div class="field">
-        <label for="f-content">详细内容</label>
-        <textarea id="f-content" placeholder="记录要点、例子、踩坑与反思……"></textarea>
-        <div class="hint">内容只保存在当前浏览器（localStorage）；换设备时用左下角「导出备份 / 导入」迁移。</div>
-      </div>
-    </div>
+    <div class="modal-body" id="detail-body"></div>
     <div class="modal-foot">
-      <button class="btn danger" id="btn-delete" type="button" hidden>删除</button>
-      <span class="spacer"></span>
-      <button class="btn" id="btn-cancel" type="button">取消</button>
-      <button class="btn primary" id="btn-save" type="button">保存</button>
+      <button class="btn" id="btn-copy" type="button">复制全文</button>
+      <button class="btn primary" id="btn-close2" type="button">关闭</button>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-<!-- 仓库中的知识条目（由 AI 总结后推送，页面自动合并展示） -->
+<!-- 仓库中的知识条目（由 AI 总结后推送，页面自动加载） -->
 <script src="notes-data.js"></script>
 <script>
-/* ============ 数据层 ============ */
-const STORE_KEY = 'study-kb-v1';
+/* ============ 数据 ============ */
 const DEFAULT_CATS = [
   { id:'tech', name:'技术', icon:'💻', color:'#3b82f6', desc:'架构、编码、工具与工程实践' },
   { id:'biz',  name:'业务', icon:'🧭', color:'#10b981', desc:'航空 IT、研发治理与业务流程' },
   { id:'game', name:'游戏', icon:'🎮', color:'#f59e0b', desc:'游戏设计、玩法机制与 Three.js 实践' },
   { id:'ai',   name:'AI',   icon:'🤖', color:'#8b5cf6', desc:'大模型、提示词与应用落地' }
 ];
-const CAT_COLORS = ['#3b82f6','#10b981','#f59e0b','#8b5cf6','#ec4899','#14b8a6','#f97316','#6366f1'];
 
 let state = {
-  notes: [],
   cats: DEFAULT_CATS.map(c => ({ ...c })),
+  notes: [],
   activeCat: 'all',
   activeTag: null,
   q: '',
-  sort: 'updated',
-  editingId: null
+  sort: 'updated'
 };
+let currentNote = null;
 
-function loadState(){
-  try {
-    const raw = localStorage.getItem(STORE_KEY);
-    if (!raw) return;
-    const saved = JSON.parse(raw);
-    if (Array.isArray(saved.notes)) state.notes = saved.notes;
-    if (Array.isArray(saved.cats) && saved.cats.length) {
-      const map = new Map(saved.cats.map(c => [c.id, c]));
-      DEFAULT_CATS.forEach(c => { if (!map.has(c.id)) map.set(c.id, { ...c }); });
-      state.cats = Array.from(map.values());
-    }
-  } catch (e) { console.warn('读取本地数据失败', e); }
+function normalizeNote(r){
+  const t = r.createdAt || (r.date ? Date.parse(r.date) : Date.now());
+  return {
+    id: r.id || ('n_' + Math.random().toString(36).slice(2, 8)),
+    title: r.title || '未命名总结',
+    cat: r.cat || 'tech',
+    tags: Array.isArray(r.tags) ? r.tags : [],
+    summary: r.summary || '',
+    content: r.content || '',
+    date: r.date || '',
+    createdAt: t,
+    updatedAt: r.updatedAt || t
+  };
 }
-function saveState(){
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ notes: state.notes, cats: state.cats }));
-    return true;
-  } catch (e) { toast('保存失败：浏览器存储不可用'); return false; }
+function loadNotes(){
+  const raw = Array.isArray(window.KB_REMOTE_NOTES) ? window.KB_REMOTE_NOTES : [];
+  state.notes = raw.map(normalizeNote);
 }
 
-/* ============ 工具函数 ============ */
+/* ============ 工具 ============ */
 const $ = (sel) => document.querySelector(sel);
-function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function esc(s){
   return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
-function fmtDate(ts){
-  if (!ts) return '';
-  const d = new Date(ts);
+function fmtDate(n){
+  if (n.date) return n.date;
+  const d = new Date(n.updatedAt || n.createdAt);
+  if (isNaN(d)) return '';
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 function getCat(id){ return state.cats.find(c => c.id === id) || { id, name:'未分类', icon:'📄', color:'#94a3b8', desc:'' }; }
-function parseTags(str){
-  return Array.from(new Set(String(str || '').split(/[,\uFF0C\u3001\s]+/).map(s => s.trim()).filter(Boolean))).slice(0, 12);
-}
 let toastTimer = null;
 function toast(msg){
   const el = $('#toast');
@@ -359,14 +302,12 @@ function toast(msg){
   toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
 }
 
-/* ============ 渲染：侧边栏分类 ============ */
+/* ============ 渲染：分类 / 标签 ============ */
 function renderCats(){
   const counts = {};
   state.notes.forEach(n => { counts[n.cat] = (counts[n.cat] || 0) + 1; });
   $('#count-all').textContent = state.notes.length;
-
-  const allBtn = $('#nav-all');
-  allBtn.classList.toggle('active', state.activeCat === 'all');
+  $('#nav-all').classList.toggle('active', state.activeCat === 'all');
 
   $('#cat-list').innerHTML = state.cats.map(c => `
     <button class="nav-item ${state.activeCat === c.id ? 'active' : ''}" data-cat="${esc(c.id)}" type="button">
@@ -377,18 +318,22 @@ function renderCats(){
   `).join('');
 
   $('#cat-list').querySelectorAll('.nav-item').forEach(btn => {
-    btn.addEventListener('click', () => setActiveCat(btn.dataset.cat));
+    btn.addEventListener('click', () => {
+      state.activeCat = btn.dataset.cat;
+      state.activeTag = null;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
   });
 }
 
-/* ============ 渲染：标签云 ============ */
 function renderTags(){
   const map = new Map();
   state.notes.forEach(n => (n.tags || []).forEach(t => map.set(t, (map.get(t) || 0) + 1)));
-  const tags = Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  const tags = Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, 40);
 
   if (!tags.length) {
-    $('#tag-cloud').innerHTML = '<span class="empty-tags">新建带标签的总结后，标签会出现在这里</span>';
+    $('#tag-cloud').innerHTML = '<span class="empty-tags">暂无标签</span>';
     return;
   }
   $('#tag-cloud').innerHTML = tags.map(([t, c]) => `
@@ -411,7 +356,7 @@ function getFilteredNotes(){
   const q = state.q.trim().toLowerCase();
   if (q) {
     list = list.filter(n =>
-      [n.title, n.summary, n.content, ...(n.tags || []), getCat(n.cat).name]
+      [n.title, n.summary, n.content, ...(n.tags || []), getCat(n.cat).name, n.date]
         .some(v => String(v || '').toLowerCase().includes(q))
     );
   }
@@ -423,8 +368,6 @@ function getFilteredNotes(){
 
 function renderMain(){
   const cat = state.activeCat === 'all' ? null : getCat(state.activeCat);
-  const inCat = state.activeCat === 'all' ? state.notes : state.notes.filter(n => n.cat === state.activeCat);
-
   $('#view-title').textContent = cat ? `${cat.icon} ${cat.name}` : '全部知识';
   $('#view-desc').textContent = cat
     ? (cat.desc || '这个分类下的学习总结')
@@ -434,35 +377,28 @@ function renderMain(){
   const grid = $('#grid');
 
   if (!list.length) {
-    const hasAny = state.notes.length > 0;
     const isFiltering = state.q.trim() || state.activeTag;
-    let title, desc, showNew = true;
+    let title, desc, extra = '';
     if (isFiltering) {
       title = '没有找到匹配的总结';
       desc = '换个关键词，或清除标签筛选再试试。';
-      showNew = false;
+      extra = '<button class="btn" id="empty-clear" type="button">清除筛选</button>';
     } else if (cat) {
       title = `「${cat.name}」还没有学习总结`;
-      desc = `这里用来沉淀${cat.desc || '这一领域'}的学习内容，第一条总结从一个小结论开始。`;
+      desc = `这里用来沉淀${cat.desc || '这一领域'}的学习内容，等 AI 总结后推送进来。`;
     } else {
       title = '知识库还是空的';
-      desc = '点击「新建总结」，把今天学到的一点东西先记下来——技术、业务、游戏、AI 都可以。';
+      desc = '当你在对话里说“这个记一下”，AI 会把知识点总结并推送到这里。';
     }
     grid.innerHTML = `
       <div class="empty" style="grid-column:1/-1">
         <div class="art">${cat ? esc(cat.icon) : '🌱'}</div>
         <h3>${esc(title)}</h3>
         <p>${esc(desc)}</p>
-        <div class="row">
-          ${showNew ? '<button class="btn primary" id="empty-new" type="button">＋ 新建第一条总结</button>' : ''}
-          ${isFiltering ? '<button class="btn" id="empty-clear" type="button">清除筛选</button>' : ''}
-        </div>
+        <div class="row">${extra}</div>
       </div>`;
-
-    const emptyNew = $('#empty-new');
-    if (emptyNew) emptyNew.addEventListener('click', () => openEditor(null));
-    const emptyClear = $('#empty-clear');
-    if (emptyClear) emptyClear.addEventListener('click', () => {
+    const clearBtn = $('#empty-clear');
+    if (clearBtn) clearBtn.addEventListener('click', () => {
       state.q = ''; state.activeTag = null; $('#search').value = ''; renderAll();
     });
     return;
@@ -475,16 +411,16 @@ function renderMain(){
       <article class="card" data-id="${esc(n.id)}" tabindex="0">
         <div class="card-top">
           <span class="cat-chip"><span class="cat-dot" style="background:${c.color}"></span>${esc(c.icon)} ${esc(c.name)}</span>
-          <time>${fmtDate(n.updatedAt || n.createdAt)}</time>
+          <time>${esc(fmtDate(n))}</time>
         </div>
-        <h3>${esc(n.title || '未命名总结')}</h3>
+        <h3>${esc(n.title)}</h3>
         <p class="summary">${esc(n.summary || n.content || '暂无内容')}</p>
         ${tags ? `<div class="tags">${tags}</div>` : ''}
       </article>`;
   }).join('');
 
   grid.querySelectorAll('.card').forEach(card => {
-    const open = () => openEditor(card.dataset.id);
+    const open = () => openDetail(card.dataset.id);
     card.addEventListener('click', open);
     card.addEventListener('keydown', e => { if (e.key === 'Enter') open(); });
   });
@@ -496,196 +432,78 @@ function renderAll(){
   renderMain();
 }
 
-/* ============ 交互：切换分类 / 搜索 / 排序 ============ */
-function setActiveCat(id){
-  state.activeCat = id;
-  state.activeTag = null;
-  renderAll();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-$('#nav-all').addEventListener('click', () => setActiveCat('all'));
-
-$('#btn-add-cat').addEventListener('click', () => {
-  const form = $('#cat-form');
-  form.hidden = !form.hidden;
-  if (!form.hidden) $('#cat-name').focus();
-});
-function addCategory(){
-  const name = $('#cat-name').value.trim();
-  if (!name) return;
-  if (state.cats.some(c => c.name === name)) { toast('已有同名分类'); return; }
-  const palette = CAT_COLORS[state.cats.length % CAT_COLORS.length];
-  const icons = ['📘','🧪','🌐','🎯','📊','🧩','💡'];
-  state.cats.push({
-    id: 'c_' + uid(), name,
-    icon: icons[state.cats.length % icons.length],
-    color: palette, desc: ''
-  });
-  saveState();
-  $('#cat-name').value = '';
-  $('#cat-form').hidden = true;
-  renderAll();
-  toast(`已添加分类「${name}」`);
-}
-$('#cat-save').addEventListener('click', addCategory);
-$('#cat-name').addEventListener('keydown', e => { if (e.key === 'Enter') addCategory(); });
-
-$('#search').addEventListener('input', e => { state.q = e.target.value; renderMain(); });
-$('#sort').addEventListener('change', e => { state.sort = e.target.value; renderMain(); });
-
-/* ============ 弹层：新建 / 编辑 ============ */
-function fillCatSelect(selected){
-  const sel = $('#f-cat');
-  sel.innerHTML = state.cats.map(c => `<option value="${esc(c.id)}">${esc(c.icon)} ${esc(c.name)}</option>`).join('');
-  if (selected && state.cats.some(c => c.id === selected)) sel.value = selected;
-}
-
-function openEditor(id){
-  state.editingId = id && id !== 'new' ? id : null;
-  const note = state.editingId ? state.notes.find(n => n.id === state.editingId) : null;
-
-  $('#modal-title').textContent = note ? '编辑学习总结' : '新建学习总结';
-  $('#f-title').value = note ? note.title : '';
-  fillCatSelect(note ? note.cat : (state.activeCat !== 'all' ? state.activeCat : state.cats[0].id));
-  $('#f-tags').value = note ? (note.tags || []).join(', ') : '';
-  $('#f-summary').value = note ? (note.summary || '') : '';
-  $('#f-content').value = note ? (note.content || '') : '';
-  $('#btn-delete').hidden = !note;
+/* ============ 只读详情 ============ */
+function openDetail(id){
+  const n = state.notes.find(x => x.id === id);
+  if (!n) return;
+  currentNote = n;
+  const c = getCat(n.cat);
+  const tags = (n.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join('');
+  $('#detail-body').innerHTML = `
+    <div class="detail-meta">
+      <span class="cat-chip"><span class="cat-dot" style="background:${c.color}"></span>${esc(c.icon)} ${esc(c.name)}</span>
+      <span>${esc(fmtDate(n))}</span>
+    </div>
+    <h2 class="detail-title" id="detail-title">${esc(n.title)}</h2>
+    ${n.summary ? `<p class="detail-summary">${esc(n.summary)}</p>` : ''}
+    ${tags ? `<div class="detail-tags">${tags}</div>` : ''}
+    <pre class="detail-content">${esc(n.content || '暂无详细内容')}</pre>`;
 
   $('#overlay').hidden = false;
   document.body.style.overflow = 'hidden';
-  setTimeout(() => $('#f-title').focus(), 30);
+  $('#detail-body').scrollTop = 0;
 }
 
-function closeEditor(){
+function closeDetail(){
   $('#overlay').hidden = true;
   document.body.style.overflow = '';
-  state.editingId = null;
+  currentNote = null;
 }
 
-function saveNote(){
-  const title = $('#f-title').value.trim();
-  if (!title) { toast('请先填写标题'); $('#f-title').focus(); return; }
-
-  const payload = {
-    title,
-    cat: $('#f-cat').value,
-    tags: parseTags($('#f-tags').value),
-    summary: $('#f-summary').value.trim(),
-    content: $('#f-content').value.trim(),
-    updatedAt: Date.now()
-  };
-
-  if (state.editingId) {
-    const n = state.notes.find(x => x.id === state.editingId);
-    if (n) Object.assign(n, payload);
+function copyCurrent(){
+  if (!currentNote) return;
+  const text = `${currentNote.title}\n\n${currentNote.summary ? '一句话总结：' + currentNote.summary + '\n\n' : ''}${currentNote.content}`;
+  const done = () => toast('已复制到剪贴板');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
   } else {
-    state.notes.push({ id: uid(), createdAt: Date.now(), ...payload });
+    fallbackCopy(text, done);
   }
-  if (!saveState()) return;
-  closeEditor();
-  renderAll();
-  toast('已保存');
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动选择文本'); }
+  document.body.removeChild(ta);
 }
 
-function deleteNote(){
-  const n = state.notes.find(x => x.id === state.editingId);
-  if (!n) return;
-  if (!confirm(`确定删除「${n.title}」吗？删除后无法恢复。`)) return;
-  state.notes = state.notes.filter(x => x.id !== state.editingId);
-  saveState();
-  closeEditor();
-  renderAll();
-  toast('已删除');
-}
-
-$('#btn-new').addEventListener('click', () => openEditor(null));
-$('#btn-save').addEventListener('click', saveNote);
-$('#btn-cancel').addEventListener('click', closeEditor);
-$('#btn-delete').addEventListener('click', deleteNote);
-$('#modal-close').addEventListener('click', closeEditor);
-$('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeEditor(); });
+/* ============ 事件 ============ */
+$('#nav-all').addEventListener('click', () => {
+  state.activeCat = 'all'; state.activeTag = null; renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+$('#search').addEventListener('input', e => { state.q = e.target.value; renderMain(); });
+$('#sort').addEventListener('change', e => { state.sort = e.target.value; renderMain(); });
+$('#btn-copy').addEventListener('click', copyCurrent);
+$('#modal-close').addEventListener('click', closeDetail);
+$('#btn-close2').addEventListener('click', closeDetail);
+$('#overlay').addEventListener('click', e => { if (e.target === $('#overlay')) closeDetail(); });
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && !$('#overlay').hidden) closeEditor();
+  if (e.key === 'Escape' && !$('#overlay').hidden) closeDetail();
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     e.preventDefault();
     $('#search').focus();
   }
-  if ((e.metaKey || e.ctrlKey) && e.key === 'Enter' && !$('#overlay').hidden) saveNote();
 });
-
-/* ============ 备份：导出 / 导入 ============ */
-$('#btn-export').addEventListener('click', () => {
-  const data = { app: 'study-kb', version: 1, exportedAt: new Date().toISOString(), cats: state.cats, notes: state.notes };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  const d = new Date();
-  const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
-  a.href = URL.createObjectURL(blob);
-  a.download = `study-kb-backup-${stamp}.json`;
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast('已导出备份文件');
-});
-
-$('#btn-import').addEventListener('click', () => $('#file-import').click());
-$('#file-import').addEventListener('change', e => {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    try {
-      const data = JSON.parse(reader.result);
-      if (!data || !Array.isArray(data.notes)) throw new Error('格式不正确');
-      if (!confirm(`将导入 ${data.notes.length} 条总结，覆盖当前 ${state.notes.length} 条数据，确定继续？`)) return;
-      state.notes = data.notes;
-      if (Array.isArray(data.cats) && data.cats.length) {
-        const map = new Map(data.cats.map(c => [c.id, c]));
-        DEFAULT_CATS.forEach(c => { if (!map.has(c.id)) map.set(c.id, { ...c }); });
-        state.cats = Array.from(map.values());
-      }
-      state.activeCat = 'all'; state.activeTag = null; state.q = ''; $('#search').value = '';
-      saveState();
-      renderAll();
-      toast('导入完成');
-    } catch (err) {
-      toast('导入失败：文件不是有效的知识库备份');
-    } finally {
-      e.target.value = '';
-    }
-  };
-  reader.readAsText(file);
-});
-
-/* ============ 仓库数据：notes-data.js ============ */
-function loadRemoteNotes(){
-  const remote = Array.isArray(window.KB_REMOTE_NOTES) ? window.KB_REMOTE_NOTES : [];
-  if (!remote.length) return;
-  const localIds = new Set(state.notes.map(n => n.id));
-  let added = 0;
-  remote.forEach(r => {
-    if (!r || !r.id || localIds.has(r.id)) return;
-    const t = r.createdAt || (r.date ? Date.parse(r.date) : Date.now());
-    state.notes.push({
-      id: r.id,
-      title: r.title || '',
-      cat: r.cat || 'tech',
-      tags: Array.isArray(r.tags) ? r.tags : [],
-      summary: r.summary || '',
-      content: r.content || '',
-      createdAt: t,
-      updatedAt: r.updatedAt || t
-    });
-    added++;
-  });
-  if (added) renderAll();
-}
 
 /* ============ 启动 ============ */
-loadState();
+loadNotes();
 renderAll();
-loadRemoteNotes();
 </script>
 </body>
 </html>
