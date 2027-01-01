@@ -110,5 +110,20 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-01",
     "content": "- 通用做法（Chrome/Edge 都行）：开两个窗口分别放要对比的页面，选中窗口按 Win+← / Win+→ 左右贴靠各占半边；也可把窗口拖到屏幕左右边缘自动贴靠。Win11 按 Win+Z 可选贴靠布局。\n- Edge 自带分屏：工具栏分屏按钮，或标签页右键把该页添加到分屏窗口 / 选分屏，同一窗口内左右各一个独立页面，中间分隔条可拖宽度，适合同一网站或文档对照。\n- Chrome 无原生分屏：装扩展（如 Tab Resize、Split Screen），或直接用两个窗口贴靠，稳定一样好。\n- 跨应用对照：浏览器贴靠一半，PDF 阅读器/Word 贴靠另一半，同样 Win+←/→。\n- 单页想悬浮不占屏：小窗播放/画中画，或用 PowerToys 的“始终置顶”固定窗口。"
+  },
+  {
+    "id": "game-kit-natural-effects-library",
+    "cat": "game",
+    "title": "游戏特效组件库 GameKit：17 个自然特效组件，勾选即出提示词",
+    "summary": "把 Elemental Serenity 拆成 17 个可复用特效组件（天气/植被/氛围光影/地形水面/系统工具），按分类勾选自动拼好给 AI 的中文提示词，一键复制。",
+    "tags": [
+      "Three.js",
+      "组件库",
+      "提示词",
+      "特效",
+      "GameKit"
+    ],
+    "date": "2027-01-01",
+    "content": "- 地址：https://yueshenye8.github.io/study/assets/game-kit/index.html\n- 用法：勾选一个或多个组件卡片 → 顶部自动生成整段中文提示词（含通用约束：Three.js r160 单文件离线、荣耀平板 10 横屏 ≥55fps、可插拔模块 init/update/dispose、程序化生成不引外部素材）→ 点复制粘贴给 AI 即出同款效果；可切换“从零新建单文件 / 合并进现有游戏”两种口吻。\n- 5 类 17 个组件：天气（雨幕、飘雪、闪电雷暴、风线、远近雾）；植被（实例化草浪、落叶、灌木花丛）；氛围光影（天空穹顶昼夜+日月星、萤火虫、篝火、四季/昼夜调色系统）；地形水面（着色水面、路径染色地面）；系统工具（开场 Reveal、调参面板+FPS、程序化环境音）。\n- 每个组件的提示词都带「效果 + 实现方式（具体到几何/着色器/参数）+ 可调参数」三段，参数取自 Elemental Serenity 源码实测值（如雨 900 段 LineSegments、雪 600 Points、萤火虫 50 个、天空穹顶 8 套预设、草叶 shader 四段注入与 nonPerturbedNormal 修复）。\n- 授权：只提示程序化生成、不含原项目的模型素材（木桥 CC BY-NC 非商用、帐篷 CC BY 需署名）。"
   }
 ];

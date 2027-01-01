@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏特效组件库 · GameKit 知识库</title>
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --line:#e4e8ec; --ink:#1b2430; --ink2:#4b5866; --muted:#8794a3;
+    --accent:#2f7a56; --accent2:#e07a3f; --accent-soft:#eaf5ee; --gold:#c99a2e;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 28px rgba(16,24,40,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:
+      radial-gradient(1100px 460px at 88% -8%, rgba(90,170,140,.15), transparent 60%),
+      radial-gradient(900px 400px at -8% 108%, rgba(224,122,63,.12), transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+    font-size:14px; line-height:1.65; min-height:100vh;
+  }
+  .wrap{max-width:1240px;margin:0 auto;padding:24px 20px 64px}
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+  .brand h1{margin:0;font-size:26px;font-weight:800;letter-spacing:1px}
+  .brand h1 small{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:10px;letter-spacing:1px}
+  .brand p{margin:6px 0 0;color:var(--ink2);font-size:13px}
+  .brand a{color:var(--accent);text-decoration:none}
+  .brand a:hover{text-decoration:underline}
+  .stats{display:flex;gap:8px}
+  .stats div{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:14px;padding:7px 14px;text-align:center;min-width:72px}
+  .stats b{display:block;font-size:20px;line-height:1.15;color:var(--accent)}
+  .stats span{font-size:11px;color:var(--muted);letter-spacing:1px}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 14px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto}
+  .chip{
+    border:1px solid var(--line);background:rgba(255,255,255,.78);color:var(--ink);border-radius:999px;
+    padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s
+  }
+  .chip:hover{background:#fff}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .chip em{font-style:normal;opacity:.55;font-size:11px;margin-left:5px}
+  .search{
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;
+    width:200px;outline:none;font-family:inherit;color:var(--ink)
+  }
+  .search:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,122,86,.12)}
+  .plain{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:12.5px;cursor:pointer;font-family:inherit;color:var(--ink2)}
+  .plain:hover{background:#f6f8f9}
+
+  .dock{
+    position:sticky;top:10px;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:12px 14px 14px;margin-bottom:18px
+  }
+  .dock-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .dock-head b{font-size:15px}
+  .dock-head .scope{font-size:12px;color:var(--muted);flex:1 1 200px}
+  .dock-head .scope.on{color:var(--accent);font-weight:700}
+  .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#f6f8f9}
+  .seg button{border:0;background:transparent;font-family:inherit;font-size:12px;padding:5px 12px;cursor:pointer;color:var(--ink2)}
+  .seg button.on{background:var(--ink);color:#fff}
+  .copy-btn{
+    border:0;background:var(--accent);color:#fff;border-radius:999px;padding:7px 18px;font-size:13px;font-weight:700;
+    cursor:pointer;font-family:inherit;transition:.15s;box-shadow:0 4px 12px rgba(47,122,86,.28)
+  }
+  .copy-btn:hover{filter:brightness(1.06)}
+  .copy-btn.ok{background:#1f6b4a}
+  .copy-btn:disabled{background:#b8c4bd;box-shadow:none;cursor:not-allowed}
+  .prompt-text{
+    margin:0;max-height:230px;overflow:auto;white-space:pre-wrap;word-break:break-word;user-select:all;
+    font-family:ui-monospace,"Cascadia Mono",Consolas,"Microsoft YaHei",monospace;font-size:12.5px;line-height:1.7;
+    color:#2f4038;background:#f3f7f4;border:1px solid #dce9e0;border-radius:12px;padding:11px 13px
+  }
+  .prompt-text.empty{color:var(--muted);user-select:none;background:#f8fafb;border-color:var(--line);font-family:inherit;font-size:13px}
+  .prompt-text::-webkit-scrollbar{width:8px}
+  .prompt-text::-webkit-scrollbar-thumb{background:#c8d5cc;border-radius:8px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);
+    cursor:pointer;transition:transform .14s, box-shadow .14s;display:flex;flex-direction:column;position:relative
+  }
+  .card:hover{transform:translateY(-2px)}
+  .card.sel{outline:2px solid var(--accent2);outline-offset:2px;box-shadow:0 0 0 5px rgba(224,122,63,.15),var(--shadow)}
+  .cover{
+    position:relative;height:118px;display:flex;align-items:center;justify-content:center;overflow:hidden;
+    background:linear-gradient(135deg,var(--c1),var(--c2));border-bottom:1px solid rgba(0,0,0,.05)
+  }
+  .cover .emoji{font-size:46px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transition:transform .18s}
+  .card:hover .cover .emoji{transform:scale(1.07) rotate(-3deg)}
+  .cover .cat{position:absolute;left:10px;top:10px;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:var(--ink);font-weight:600;letter-spacing:.5px;z-index:2}
+  .cover .en{position:absolute;right:10px;bottom:7px;font-size:10.5px;color:rgba(255,255,255,.92);letter-spacing:.6px;font-family:ui-monospace,Consolas,monospace;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .cover.photo{background-size:cover;background-position:center}
+  .cover.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 45%,rgba(0,0,0,.28))}
+  .cover.photo .emoji{opacity:0}
+  .sel-badge{
+    position:absolute;right:10px;top:10px;z-index:3;min-width:24px;height:24px;border-radius:999px;background:var(--accent2);color:#fff;
+    font-size:12px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 7px;box-shadow:0 2px 8px rgba(224,122,63,.45)
+  }
+  .card.sel .sel-badge{display:flex}
+  .body{padding:12px 14px 12px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .title-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .title-row b{font-size:15.5px;letter-spacing:.3px}
+  .title-row span{font-size:11px;color:var(--muted)}
+  .desc{margin:0;font-size:12.6px;color:var(--ink2);line-height:1.6}
+  .tags{display:flex;gap:5px;flex-wrap:wrap}
+  .tags span{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(47,122,86,.08);color:#2c5f49}
+  details{margin-top:1px;font-size:12.2px;color:var(--ink2)}
+  details summary{cursor:pointer;color:var(--accent);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:4px;user-select:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"▸";display:inline-block;transition:transform .15s}
+  details[open] summary::before{transform:rotate(90deg)}
+  details ul{margin:5px 0 0;padding-left:17px}
+  details li{margin:2px 0;line-height:1.6}
+  .empty-hint{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+  footer{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.85}
+  footer code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:#e9edf0;padding:1px 5px;border-radius:5px;color:var(--ink2)}
+  @media (max-width:640px){
+    .wrap{padding:16px 12px 48px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .cover{height:92px}
+    .cover .emoji{font-size:34px}
+    .search{width:100%}
+    .prompt-text{max-height:180px}
+  }
+  @media (max-width:420px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>🎮 游戏特效组件库 <small>GameKit · 自然特效 17 件套</small></h1>
+      <p>来源：开源项目 <a href="https://github.com/SahilK-027/Elemental-Serenity" target="_blank" rel="noopener">Elemental Serenity</a>（代码 MIT）+ 单文件 r160 移植笔记。勾选组件 → 自动拼提示词 → 复制给 AI 一键出同款效果。</p>
+    </div>
+    <div class="stats">
+      <div><b id="statAll">0</b><span>个组件</span></div>
+      <div><b id="statCat">0</b><span>个分类</span></div>
+      <div><b id="statSel">0</b><span>已选中</span></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="chips" id="chips"></div>
+    <input class="search" id="search" type="search" placeholder="搜组件：雨 / 雪 / 草 / 水面…">
+    <button class="plain" id="btnAll">全选当前类</button>
+    <button class="plain" id="btnClear">清空选择</button>
+  </div>
+
+  <div class="dock">
+    <div class="dock-head">
+      <b>📋 给 AI 的提示词</b>
+      <div class="seg" id="modeSeg">
+        <button data-mode="fromScratch" class="on">从零新建单文件</button>
+        <button data-mode="merge">合并进现有游戏</button>
+      </div>
+      <span class="scope" id="scope">未选择组件：点击下方卡片勾选（可多选），这里会实时生成提示词</span>
+      <button class="copy-btn" id="btnCopy" disabled>复制提示词</button>
+    </div>
+    <pre class="prompt-text empty" id="promptText">还没有选中组件。点下面的任意卡片即可选中，可多选——选中后这里会生成一整段可直接粘贴给 AI（豆包 / ChatGPT / Claude 等）的中文提示词。</pre>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <div>📁 本地副本：<code>D:\doubao\work\2027-01-01\new-chat-2\Elemental-Serenity</code>（原始仓库）；<code>D:\doubao\work\2027-01-01\new-chat-2\grass-weather-demo.html</code>（草浪+雨雪已移植的单文件版）。</div>
+    <div>🖼 效果图例：<a href="https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html" target="_blank" rel="noopener">Elemental Serenity 原始图例</a></div>
+    <div>⚠️ 授权：代码 MIT 可自由借鉴；模型素材另有许可（木桥 CC BY-NC 非商用、帐篷/营地 CC BY 需署名）。本页提示词全部要求「纯代码程序化生成、不依赖外部模型」，不含上述模型资产。</div>
+  </footer>
+</div>
+
+<script>
+const CATS = [
+  { id: "weather", name: "天气",  c1: "#8fb8de", c2: "#5c86b8" },
+  { id: "plant",   name: "植被",  c1: "#9fd68a", c2: "#4f9a5e" },
+  { id: "mood",    name: "氛围光影", c1: "#f4c27a", c2: "#d97b4a" },
+  { id: "terrain", name: "地形水面", c1: "#7fd0c8", c2: "#3c8f96" },
+  { id: "system",  name: "系统工具", c1: "#b7a6e8", c2: "#7a63c4" }
+];
+
+const SHOTS = {
+  spring: "https://aka.doubaocdn.com/s/aBuUzgx4Uk",
+  summer: "https://aka.doubaocdn.com/s/Q9NdAXl6WJ",
+  autumn: "https://aka.doubaocdn.com/s/0Uk8DKD2ZQ",
+  winter: "https://aka.doubaocdn.com/s/sHHNGjdXvJ"
+};
+
+const COMPONENTS = [
+  // ========== 天气 ==========
+  {
+    id: "rain", name: "雨幕", en: "RainSystem", cat: "weather", emoji: "🌧️", shot: SHOTS.summer,
+    tags: ["LineSegments", "CPU 粒子", "Additive"],
+    desc: "约 900 根斜向雨丝组成的雨幕，雨滴头亮尾淡，带一点横风飘移。",
+    pts: [
+      "LineSegments + BufferGeometry：每根雨丝两个顶点（position 与 color 各 6 个浮点），头端亮度 1.0、尾端 0.3，形成拖尾。",
+      "雨丝长度 = 下落速度 × 0.08（上限 0.4）；每滴速度随机 −6 ~ −12 m/s，落到底部从天空边界随机重生。",
+      "颜色 (0.7, 0.8, 0.9) 偏冷白蓝，LineBasicMaterial 开 vertexColors、opacity 0.6、AdditiveBlending；每帧叠加 sin/cos 横风 0.02。"
+    ],
+    params: "雨滴数量（默认 900）、下落速度、雨丝长度系数、雨色、横风强度"
+  },
+  {
+    id: "snow", name: "飘雪", en: "SnowFall", cat: "weather", emoji: "❄️", shot: SHOTS.winter,
+    tags: ["Points", "Canvas 贴图", "Additive"],
+    desc: "约 700 片雪花缓缓飘落、左右摇摆并轻微上下浮动。",
+    pts: [
+      "Points + 代码生成的 8×8 径向渐变白点 CanvasTexture（中心亮、边缘透明），sizeAttenuation、AdditiveBlending、depthWrite false。",
+      "每片大小 0.1~0.3 随机；下落 −0.8 ~ −2 m/s；用 sin/cos 按 xz 坐标错开相位做 0.3 的左右摇摆，并叠加 0.05 的上下浮动。",
+      "落到底部（y < 地面）后从上方边界随机重生，并给 0.1~0.2 秒的延迟避免同批出现。"
+    ],
+    params: "雪花数量（默认 700）、大小范围、下落速度、摇摆幅度、雪色与不透明度"
+  },
+  {
+    id: "lightning", name: "闪电雷暴", en: "Lightning", cat: "weather", emoji: "⚡",
+    tags: ["TubeGeometry", "闪光", "镜头震动"],
+    desc: "雨天随机劈下一道蓝青色闪电，伴随全屏瞬闪、镜头震动、火花粒子和延迟雷声。",
+    pts: [
+      "在天空中随机位置用 15 个带随机偏移的点连成 CatmullRomCurve3，再生成 TubeGeometry(曲线, 18 段, 半径 0.07, 8 边)，可选 1~2 条分支。",
+      "ShaderMaterial 用 uProgress 在 0.12 秒内从 0 扫到 1 完成显隐，颜色从 0x0000ff 渐变到 0x00ffff、intensity 3，AdditiveBlending、DoubleSide。",
+      "同时把主方向光强度瞬时提到 3 倍并在 0.1 秒内衰减，叠加一层白色全屏闪光；镜头随机抖动 0.65 秒（强度 0.85）；落点处放 100 个橙→黄（0xff8117→0xffd500）爆炸光粒，生命 1 秒；0.3~1 秒后播放雷声（可静音）。",
+      "只在雨天开启，随机 5~12 秒触发一次。"
+    ],
+    params: "触发间隔、颜色 A/B、强度、震动时长与强度、分支数、是否带雷声"
+  },
+  {
+    id: "windlines", name: "风线", en: "WindLines", cat: "weather", emoji: "💨",
+    tags: ["ShaderMaterial", "曲线条带", "对象池"],
+    desc: "几道半透明的弧形风线从林间掠过，一眼看出风向和风的大小。",
+    pts: [
+      "CatmullRomCurve3：长 11、4 个控制点上下交替（振幅 1）、采样 30 段，展开成双顶点条带并写入 ratio（0→1）属性。",
+      "ShaderMaterial：uProgress 沿 ratio 扫出亮头拖尾，uThickness 0.25、uColor 随季节变化；transparent、DoubleSide、depthWrite false。",
+      "对象池 3 条循环复用，每 0.3~2 秒发射一条，4 秒内沿风向平移 1 米；浮在离地 3 米高度。"
+    ],
+    params: "出现间隔、持续时间、位移距离、粗细、颜色、池大小"
+  },
+  {
+    id: "fog", name: "远近雾", en: "Fog", cat: "weather", emoji: "🌫️",
+    tags: ["FogExp2", "与天空联动"],
+    desc: "随季节和昼夜变色的远近雾，下雨下雪时自动变浓、偏灰蓝，让远景有空气感。",
+    pts: [
+      "scene.fog = new THREE.FogExp2(color, density)；雾色取天空接近地平线的颜色，保证远景和天空无缝衔接。",
+      "由季节配色统一驱动：春·晴密度 0.012，夏雨 ×1.8，冬雪 ×2.2，秋大风 ×1.1，颜色偏灰蓝。",
+      "切换时与天空、地面颜色一并在 0.9 秒内 smoothstep 过渡。"
+    ],
+    params: "基础雾色、基础密度、雨/雪倍率、随季节配色"
+  },
+
+  // ========== 植被 ==========
+  {
+    id: "grass", name: "实例化草浪", en: "GrassManager", cat: "plant", emoji: "🌿", shot: SHOTS.spring,
+    tags: ["InstancedMesh", "onBeforeCompile", "fbm 风场", "billboard"],
+    desc: "上万片草叶组成的草海，随 fbm 噪声风场成片起伏；叶尖亮、叶根暗，自动朝向相机。",
+    pts: [
+      "草叶几何：PlaneGeometry(0.13, 1, 1, 4)，上移 0.5 并按 y 让顶部收尖；整片草用 1 个 InstancedMesh，每实例矩阵只放平移，缩放放属性 aBaseScale，xz 放 aWorldPosition。",
+      "MeshStandardMaterial.onBeforeCompile 注入四段：①common 加入 fbm 风场函数 ②beginnormal_vertex 里 objectNormal = (0,1,0) ③begin_vertex 里按 atan 求相机方向做 billboard，按 position.y 平方加权绕 cross(windDir, up) 弯曲，乘 aBaseScale ④color_fragment 用 smoothstep(position.y) 在 shadow / dark / light 三色间混合。",
+      "片元里把 #include <normal_fragment_begin> 整段替换为 vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal; 避免 DoubleSide 背面法线被翻转导致一半草发黑（漏写 nonPerturbedNormal 会编译报错）。",
+      "草与地面共用同一个 heightAt(x,z) 正弦地形函数落地；按到小路中心线的距离（< 1.05 不长草）做路径避让。"
+    ],
+    params: "密度 4500 / 11000 / 20000 三档、草高、风力、风向、三色（shadow/dark/light）"
+  },
+  {
+    id: "fallingleaves", name: "落叶", en: "FallingLeaves", cat: "plant", emoji: "🍂", shot: SHOTS.autumn,
+    tags: ["InstancedMesh", "欧拉旋转", "季节换色"],
+    desc: "秋日 35 片落叶边翻转边飘落，落到底后从上方循环重生。",
+    pts: [
+      "InstancedMesh（简单叶片几何：两片细长弯曲的平面，MeshStandardMaterial，默认 35 片），开 castShadow。",
+      "每片维护 pos / vel / rot / rotSpeed / scale：下落 −0.02~−0.03、xz 漂移 ±0.05、三轴旋转速度 ±0.05、初始 scale 0 渐入 0.8，y < 地面则重生。",
+      "颜色随季节切换（秋橙、春绿、冬不显示），每帧只更新 instanceMatrix。"
+    ],
+    params: "数量、大小、下落速度、旋转速度、漂移强度、季节颜色"
+  },
+  {
+    id: "bush", name: "灌木花丛", en: "Bush & Flowers", cat: "plant", emoji: "🌸",
+    tags: ["低模实例化", "顶点风动", "季节换色"],
+    desc: "灌木和花丛迎风轻摆，和草浪形成高矮层次，不依赖任何外部模型。",
+    pts: [
+      "程序化生成灌木：3~5 个随机缩放的 IcosahedronGeometry(半径 0.4~0.8, 细分 1) 组合成一丛，顶点色做深浅变化，再点缀若干小圆片花点（粉/黄/白）。",
+      "InstancedMesh 布置 30~60 丛，随机缩放 0.7~1.4、随机 Y 轴旋转，按 heightAt 贴地；避免放在小路上。",
+      "顶点着色器加与草同款的风场，按世界高度平方加权绕风向倾斜，摆动幅度约草的 0.6 倍；颜色随季节变（春绿 / 秋橙 / 冬覆雪白）。"
+    ],
+    params: "数量、丛大小、摆动幅度、花色、季节三色"
+  },
+
+  // ========== 氛围光影 ==========
+  {
+    id: "skydome", name: "天空穹顶（昼夜+日月星）", en: "Skydome", cat: "mood", emoji: "🌅",
+    tags: ["ShaderMaterial", "三段渐变", "太阳光芒", "星空"],
+    desc: "渐变天穹里挂着带光芒的太阳、弯月和闪烁星空，昼夜与四季自动换色。",
+    pts: [
+      "SphereGeometry(150, 32, 16) + ShaderMaterial，side: BackSide；片元按视线方向 y 做三段渐变：uZenithColor（天顶）→ uHorizonColor（地平线）→ uGroundColor（地面以下）。",
+      "太阳：uSunPosition 方向 + uSunColor/uSunGlowColor + uSunSize 0.005 + uSunGlowSize 0.034 + uSunRayCount 12 + uSunRayLength 0.035 + uSunRaySharpness 8（圆盘外一圈径向光芒）。",
+      "月亮：uMoonPosition + uMoonColor/uMoonGlowColor + uMoonSize 0.027；星空：用哈希噪声撒星点，uStarColor/uStarDensity 10/uStarBrightness 2.5，uTime 驱动轻微闪烁。",
+      "4 季 × 昼/夜共 8 套预设（天顶/地平/地面色 + 日月星色），uIsNight 0/1、uSeason 0~3 切换；切换时 0.9 秒平滑过渡。"
+    ],
+    params: "三段渐变色、太阳大小/光芒条数/长度、月亮大小、星空密度与亮度、昼夜开关"
+  },
+  {
+    id: "fireflies", name: "萤火虫", en: "FireFlies", cat: "mood", emoji: "✨",
+    tags: ["Points", "ShaderMaterial", "夜间限定"],
+    desc: "夏夜林间的 50 只萤火虫，缓缓游动并一明一灭地呼吸发光。",
+    pts: [
+      "Points，BufferGeometry 存 50 个位置：环形分布在半径 9~16 米、高度 y 0~3，属性 aScale 0.5~1.5。",
+      "ShaderMaterial：顶点里按 uTime 做 sin/cos 漂移 + 明灭呼吸；gl_PointSize = uSize(10) * aScale * uPixelRatio / -mvPosition.z。",
+      "片元画圆形软边 + 黄绿暖光（约 0.85, 1.0, 0.45），AdditiveBlending、depthWrite false；只在夜间或夏秋显示。"
+    ],
+    params: "数量、环形半径范围、高度范围、发光大小、颜色、闪烁频率"
+  },
+  {
+    id: "fire", name: "篝火", en: "Fire", cat: "mood", emoji: "🔥",
+    tags: ["ShaderMaterial", "PointLight 闪烁", "火星粒子"],
+    desc: "跳动的火焰 + 上升火星 + 忽明忽暗的暖光，是夜景的视觉中心。",
+    pts: [
+      "火焰：2~3 个交叉的竖向平面 + 程序化噪声火焰 ShaderMaterial（橙红→黄白渐变、向上淡出、边缘扰动），AdditiveBlending、depthWrite false。",
+      "火星：20~40 个加法混合的点精灵，从火芯随机向上飘、左右抖动并渐隐，升到顶后从底部重生。",
+      "光照：PointLight 暖橙 0xffa040，强度在 3~5 间按噪声抖动；地面叠一张贴地辉光圆片（径向渐变 CanvasTexture）；可音频叠加篝火噼啪声（可关）。"
+    ],
+    params: "火焰高度与宽度、火焰/火星颜色、光照强度、火星数量、是否带声音"
+  },
+  {
+    id: "season", name: "四季/昼夜调色系统", en: "SeasonManager", cat: "mood", emoji: "🎨",
+    tags: ["单例", "调色板", "smoothstep 过渡", "事件广播"],
+    desc: "一个调色板系统统管所有组件的天空、雾、草、地面、光照与风，切换季节 0.9 秒无缝过渡。",
+    pts: [
+      "全局 SEASONS 预设：春·晴 / 夏·雨·风 / 秋·大风 / 冬·雪 四套，每套含 sky（天顶/地平/地面）、fogColor/fogDensity、groundColor、草三色、sun 色与强度、hemi 色与强度、风力/风向、是否雨/雪/落叶/萤火。",
+      "setSeason(name)：保存 from/tgt 快照，0.9 秒内用 smoothstep 对所有颜色（Color.lerpColors）和数值做插值，结束后统一 apply()：写 scene.background、scene.fog、地面材质、草 uniforms、主光/半球光、雨雪开关与可见性。",
+      "对外暴露 setSeason(name) 与 onChange(cb)；右上角提供春/夏/秋/冬四个切换按钮；把玩家选过的季节记进 localStorage。"
+    ],
+    params: "预设表（8 组色值）、过渡时长 0.9s、默认季节、是否记忆"
+  },
+
+  // ========== 地形水面 ==========
+  {
+    id: "water", name: "着色水面", en: "Water", cat: "terrain", emoji: "🌊",
+    tags: ["ShaderMaterial", "fbm 波纹", "菲涅尔", "高光"],
+    desc: "一方池塘水面：深浅色自然过渡、表面流动波纹、掠射角反光并带太阳高光。",
+    pts: [
+      "水平放置的 Circle/PlaneGeometry + ShaderMaterial（或 onBeforeCompile）；uTime 驱动两层不同速度的 fbm/simplex 噪声，扰动水面法线与颜色混合。",
+      "深水青蓝 / 浅水透亮青绿按离岸距离或深度图混合；菲涅尔项（pow(1-dot(N,V), 3)）让掠射角反射天空色更亮；再用 Blinn-Phong 风格的高光项随太阳方向闪。",
+      "transparent、opacity 0.85，边缘用 smoothstep 软边避免生硬；水面可随四季微调色温。"
+    ],
+    params: "深/浅水色、波纹速度与强度、反光强度、高光锐度、透明度、水面高度"
+  },
+  {
+    id: "ground", name: "路径染色地面", en: "Ground", cat: "terrain", emoji: "🏞️",
+    tags: ["heightAt 地形", "RGB 控制图", "onBeforeCompile"],
+    desc: "微微起伏的草地，用一张 RGB 控制图决定哪里是土路、哪里长草、哪里更密更深。",
+    pts: [
+      "PlaneGeometry(38, 38, 90, 90)，顶点 y 用 heightAt(x,z)（2~3 个不同频率正弦叠加，幅度约 0.15~0.35）；草、落叶、雨雪落地都调用同一个 heightAt。",
+      "地面 MeshStandardMaterial.onBeforeCompile：读取程序化生成的 RGB 控制贴图（R=路径/裸土、G=草密度、B=岩石深浅），在草地绿 / 泥土棕 / 岩石灰间混合颜色。",
+      "路面用一条蜿蜒中心线（pathCenterZ(x)=sin(x*0.30)*2.0+sin(x*0.11+1.0)*0.8，路宽 1.05）同时决定草的避让和地面颜色，保证草和路对齐。"
+    ],
+    params: "地形起伏幅度与频率、路宽、地面三色（草/泥/岩）、控制图尺寸"
+  },
+
+  // ========== 系统工具 ==========
+  {
+    id: "reveal", name: "开场 Reveal", en: "reveal.js", cat: "system", emoji: "🎬",
+    tags: ["顶点位移", "缓动", "开场动画"],
+    desc: "进入页面时场景像被光晕揭开一样从雾里显现，或粒子从四周汇聚成景。",
+    pts: [
+      "方式 A 淡入：全屏叠一层与天空同色的遮罩 + 径向亮斑，1.8~2.5 秒内 opacity 从 1→0，同时相机缓慢推进 8%。",
+      "方式 B 粒子汇聚：用 800~1500 个加法混合光点从随机球面位置缓动飞到各自目标位置后淡出（uProgress 0→1，缓动 easeOutCubic，约 2.5 秒）。",
+      "动画期间隐藏 UI 按钮，完成后显示；提供跳过（点击任意处立即结束）。"
+    ],
+    params: "时长、样式（淡入/粒子汇聚）、粒子数、光色、缓动曲线"
+  },
+  {
+    id: "debug", name: "调参面板 + FPS", en: "DebugGUI", cat: "system", emoji: "🎛️",
+    tags: ["lil-gui 风格", "localStorage", "FPS 监控"],
+    desc: "URL 加 ?mode=debug 打开调参面板，改草色、风力、雨雪、切季节，右下角常驻 FPS。",
+    pts: [
+      "检测 location.search 含 mode=debug 时显示面板（用轻量手写 HTML 面板或内联 lil-gui 都可以，不引外部库更稳）。",
+      "面板分组：草（shadow/dark/light 三色、密度档、风力）、天空（天顶/地平/地面色、太阳/月亮大小）、天气（雨/雪/闪电开关与强度、季节按钮）、总开关「重置默认」。",
+      "参数改动实时写入 uniforms 并存 localStorage（key 如 demoTuneV1），刷新保留；右下角 FPS 每 0.5 秒刷新一次。"
+    ],
+    params: "面板分组、是否记忆到 localStorage、FPS 显示频次"
+  },
+  {
+    id: "audio", name: "程序化环境音", en: "AmbientSound", cat: "system", emoji: "🎧",
+    tags: ["Web Audio", "白噪声合成", "淡入淡出"],
+    desc: "按天气和时段自动播放雨声、风声、虫鸣、雷声，不依赖任何音频文件。",
+    pts: [
+      "Web Audio API：首次用户点击后创建 AudioContext；用一段白噪声 BufferSource + BiquadFilter（带通/低通）+ GainNode 程序化合成雨声（低通 900Hz 噪声）和风声（低通 400Hz 噪声 + 缓慢 LFO 调增益）。",
+      "虫鸣/鸟鸣可用短促的随机间隔振荡器脉冲模拟；每个音轨独立 GainNode，开关时 1.2 秒线性淡入淡出，避免咔嗒声。",
+      "与季节/天气系统联动：切到夏雨自动开雨声，切到冬雪静掉雨声，闪电触发后延迟 0.3~1 秒播雷声（低频噪声爆发）；右上角提供一键静音按钮。"
+    ],
+    params: "各音轨音量、淡入淡出时长、静音键、雷声延迟范围"
+  }
+];
+
+const RULES = [
+  "技术栈：Three.js r160（内联全局构建 THREE），纯前端单文件 HTML，不使用构建工具，不引用任何外部模型、图片、字体或 CDN；所有贴图与几何体都用代码程序化生成。",
+  "目标设备：以荣耀平板 10 横屏为主，兼容电脑浏览器；devicePixelRatio 上限 2，帧率目标 ≥ 55fps；同类物体用 InstancedMesh，粒子上限千级，动画循环里不 new 对象、复用临时 Vector3/Matrix。",
+  "代码结构：每个效果写成独立可插拔模块，暴露 init(scene, params)、update(dt, elapsed)、dispose()；全局只用一个 requestAnimationFrame 循环和 Clock；dispose 时释放 geometry / material / texture。",
+  "美术基调：清新明亮的卡通自然风（参考《森境家园》），柔和渐变、不写实不刺眼；所有颜色、密度、速度集中放顶部 params 对象，方便我后续改。",
+  "界面：画面右下角常驻 FPS 数字；鼠标/触摸拖动旋转视角、滚轮/双指缩放；如果这次只要特效模块，也请给一个最小可运行的演示场景让效果看得见。"
+];
+
+const OPENERS = {
+  fromScratch: "你是一名 Three.js 特效专家。请从零新建一个可直接双击打开的单文件 HTML 页面（内联 Three.js r160 全局构建），在其中实现下面这些自然特效组件，并直接给出完整可运行的代码（不要伪代码、不要省略）。",
+  merge: "你是一名 Three.js 特效专家。请在我现有的 Three.js 单文件游戏/页面里合并实现下面这些自然特效组件：不破坏原有玩法、界面和数据；新增代码用清晰的注释块隔离，并说明加在哪个文件、哪个位置；直接给出完整代码（不要伪代码、不要省略）。"
+};
+
+const state = { cat: "all", q: "", selected: [], mode: "fromScratch" };
+
+const $ = (s) => document.querySelector(s);
+const grid = $("#grid"), chipsEl = $("#chips");
+
+function catName(id){ return (CATS.find(c => c.id === id) || {name:id}).name; }
+function catObj(id){ return CATS.find(c => c.id === id); }
+
+/* ---------- 渲染分类 chips ---------- */
+function renderChips(){
+  chipsEl.innerHTML = "";
+  const all = document.createElement("button");
+  all.className = "chip" + (state.cat === "all" ? " on" : "");
+  all.innerHTML = `全部<em>${COMPONENTS.length}</em>`;
+  all.onclick = () => { state.cat = "all"; renderChips(); renderGrid(); };
+  chipsEl.appendChild(all);
+  CATS.forEach(c => {
+    const n = COMPONENTS.filter(x => x.cat === c.id).length;
+    const b = document.createElement("button");
+    b.className = "chip" + (state.cat === c.id ? " on" : "");
+    b.innerHTML = `${c.name}<em>${n}</em>`;
+    b.onclick = () => { state.cat = c.id; renderChips(); renderGrid(); };
+    chipsEl.appendChild(b);
+  });
+}
+
+/* ---------- 渲染卡片 ---------- */
+function matches(c){
+  if(state.cat !== "all" && c.cat !== state.cat) return false;
+  if(!state.q) return true;
+  const q = state.q.toLowerCase();
+  return (c.name + c.en + c.desc + c.tags.join(" ") + c.pts.join(" ")).toLowerCase().includes(q);
+}
+
+function renderGrid(){
+  grid.innerHTML = "";
+  const list = COMPONENTS.filter(matches);
+  if(!list.length){
+    grid.innerHTML = `<div class="empty-hint">没有匹配的组件，换个关键词试试～</div>`;
+    return;
+  }
+  list.forEach(c => {
+    const co = catObj(c.cat);
+    const card = document.createElement("div");
+    card.className = "card" + (state.selected.includes(c.id) ? " sel" : "");
+    card.dataset.id = c.id;
+    const idx = state.selected.indexOf(c.id);
+    const bg = c.shot ? `style="--c1:${co.c1};--c2:${co.c2};background-image:url('${c.shot}')"` : `style="--c1:${co.c1};--c2:${co.c2}"`;
+    card.innerHTML = `
+      <div class="cover ${c.shot ? "photo" : ""}" ${bg}>
+        <span class="cat">${co.name}</span>
+        <span class="emoji">${c.emoji}</span>
+        <span class="en">${c.en}</span>
+        <span class="sel-badge">${idx >= 0 ? idx + 1 : ""}</span>
+      </div>
+      <div class="body">
+        <div class="title-row"><b>${c.emoji} ${c.name}</b></div>
+        <p class="desc">${c.desc}</p>
+        <div class="tags">${c.tags.map(t => `<span>${t}</span>`).join("")}</div>
+        <details>
+          <summary>实现要点（给 AI 的细节）</summary>
+          <ul>${c.pts.map(p => `<li>${p}</li>`).join("")}</ul>
+        </details>
+      </div>`;
+    card.addEventListener("click", (e) => {
+      if(e.target.closest("details")) return; // 展开详情不算选择
+      toggleSelect(c.id);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function toggleSelect(id){
+  const i = state.selected.indexOf(id);
+  if(i >= 0) state.selected.splice(i, 1);
+  else state.selected.push(id);
+  // 保持按数据顺序生成提示词
+  state.selected.sort((a, b) => COMPONENTS.findIndex(c => c.id === a) - COMPONENTS.findIndex(c => c.id === b));
+  syncUI();
+}
+
+/* ---------- 生成提示词 ---------- */
+function buildPrompt(){
+  const picked = state.selected.map(id => COMPONENTS.find(c => c.id === id)).filter(Boolean);
+  if(!picked.length) return "";
+  const lines = [];
+  lines.push(OPENERS[state.mode]);
+  lines.push("");
+  lines.push("【通用要求】");
+  RULES.forEach((r, i) => lines.push(`${i + 1}. ${r}`));
+  lines.push("");
+  lines.push(`【本次需要的组件（共 ${picked.length} 个）】`);
+  picked.forEach((c, i) => {
+    lines.push("");
+    lines.push(`◆ ${i + 1}. ${c.name}（${c.en}）—— ${c.desc}`);
+    lines.push("  实现方式：");
+    c.pts.forEach(p => lines.push(`  · ${p}`));
+    lines.push(`  可调参数：${c.params}`);
+  });
+  lines.push("");
+  lines.push("【集成与验收】");
+  lines.push("1. 所有组件共享同一份 elapsed 时间和 delta；配色统一由「季节/昼夜预设」驱动，切换时在 0.9 秒内平滑过渡，不要闪跳。");
+  lines.push("2. 每帧只更新当前可见的组件；截图或切到后台时暂停耗时更新。");
+  lines.push("3. 完成后自检并告诉我：页面双击离线可打开、控制台无报错、在平板横屏下帧率不低于 55fps、每个效果都能通过顶部参数对象或面板开关。");
+  return lines.join("\n");
+}
+
+function syncUI(){
+  // 卡片状态
+  document.querySelectorAll(".card").forEach(card => {
+    const id = card.dataset.id;
+    const idx = state.selected.indexOf(id);
+    card.classList.toggle("sel", idx >= 0);
+    const badge = card.querySelector(".sel-badge");
+    if(badge) badge.textContent = idx >= 0 ? idx + 1 : "";
+  });
+  const n = state.selected.length;
+  $("#statSel").textContent = n;
+  const scope = $("#scope");
+  if(n){
+    scope.textContent = `已选 ${n} 个：` + state.selected.map(id => COMPONENTS.find(c => c.id === id).name).join(" + ");
+    scope.classList.add("on");
+  }else{
+    scope.textContent = "未选择组件：点击下方卡片勾选（可多选），这里会实时生成提示词";
+    scope.classList.remove("on");
+  }
+  const box = $("#promptText"), btn = $("#btnCopy");
+  const text = buildPrompt();
+  if(text){
+    box.textContent = text;
+    box.classList.remove("empty");
+    btn.disabled = false;
+  }else{
+    box.textContent = "还没有选中组件。点下面的任意卡片即可选中，可多选——选中后这里会生成一整段可直接粘贴给 AI（豆包 / ChatGPT / Claude 等）的中文提示词。";
+    box.classList.add("empty");
+    btn.disabled = true;
+  }
+}
+
+/* ---------- 交互 ---------- */
+$("#search").addEventListener("input", e => { state.q = e.target.value.trim(); renderGrid(); });
+$("#btnClear").onclick = () => { state.selected = []; syncUI(); };
+$("#btnAll").onclick = () => {
+  const ids = COMPONENTS.filter(matches).map(c => c.id);
+  const allOn = ids.every(id => state.selected.includes(id));
+  if(allOn) state.selected = state.selected.filter(id => !ids.includes(id));
+  else { ids.forEach(id => { if(!state.selected.includes(id)) state.selected.push(id); });
+         state.selected.sort((a, b) => COMPONENTS.findIndex(c => c.id === a) - COMPONENTS.findIndex(c => c.id === b)); }
+  syncUI();
+};
+document.querySelectorAll("#modeSeg button").forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll("#modeSeg button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    state.mode = b.dataset.mode;
+    syncUI();
+  };
+});
+$("#btnCopy").onclick = async () => {
+  const text = buildPrompt();
+  if(!text) return;
+  const btn = $("#btnCopy");
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    }
+    btn.textContent = "✅ 已复制，去粘贴给 AI";
+    btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = "复制提示词"; btn.classList.remove("ok"); }, 1800);
+  }catch(err){
+    btn.textContent = "复制失败，请手动全选文本框";
+    setTimeout(() => { btn.textContent = "复制提示词"; }, 2200);
+  }
+};
+
+/* ---------- 启动 ---------- */
+$("#statAll").textContent = COMPONENTS.length;
+$("#statCat").textContent = CATS.length;
+renderChips();
+renderGrid();
+syncUI();
+</script>
+</body>
+</html>
