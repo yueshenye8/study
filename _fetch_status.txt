@@ -1,0 +1,11 @@
+notes-data.js http=200 size=17694
+assets/ez-trees/gallery.html http=200 size=15554
+assets/ez-trees/ez-tree-forest.html http=200 size=973799
+--- verification ---
+  17694 notes-data.js
+  15554 assets/ez-trees/gallery.html
+ 973799 assets/ez-trees/ez-tree-forest.html
+1007047 total
+forest magic OK
+notes link OK
+gallery link OK
