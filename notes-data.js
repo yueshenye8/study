@@ -129,18 +129,20 @@ window.KB_REMOTE_NOTES = [
   {
     "id": "game-kit-natural-effects-library",
     "cat": "game",
-    "title": "场景组件库 GameKit：32 个自然场景组件 + 造树器 / 草坪器 / 篝火构造器三件免代码工具",
-    "summary": "把 Elemental Serenity 特效（17 件）和 EZ-Tree 树木（8 棵 GLB + 7 件实时生成）整合成 7 类 32 个可复用组件，勾选自动拼给 AI 的中文提示词；另附造树器（22 种树）、草坪器（草皮+三色小花）、篝火构造器三件免代码工具。",
+    "title": "场景组件库 GameKit：33 个自然场景组件 + 造树器 / 草坪器 / 石头构造器 / 篝火构造器 / 房子构造器 免代码工具",
+    "summary": "把 Elemental Serenity 特效（17 件）和 EZ-Tree 树木（8 棵 GLB + 7 件实时生成）整合成 7 类 33 个可复用组件，勾选自动拼给 AI 的中文提示词；另附造树器（22 种树）、草坪器（草皮+三色小花）、石头构造器（程序化乱石）、篝火构造器、房子构造器五件免代码工具。",
     "tags": [
       "Three.js",
       "组件库",
       "提示词",
       "场景组件",
       "GameKit",
-      "EZ-Tree"
+      "EZ-Tree",
+      "石头构造器",
+      "程序化乱石"
     ],
     "date": "2027-01-01",
-    "content": "- 地址：https://yueshenye8.github.io/study/assets/game-kit/index.html（原名“游戏特效组件库”，现名“场景组件库”，已放在知识库最外层菜单）\n- 用法：勾选一个或多个组件卡片 → 顶部自动生成整段中文提示词（含通用约束：Three.js r160 单文件离线、荣耀平板 10 横屏 ≥55fps、可插拔模块 init/update/dispose、程序化生成不引外部素材）→ 点复制粘贴给 AI 即出同款效果；可切换“从零新建单文件 / 合并进现有游戏”两种口吻。\n- 6 类 25 个组件：天气（雨幕、飘雪、闪电雷暴、风线、远近雾）；植被（实例化草浪、落叶、灌木花丛）；树木（橡树 A/B、白蜡 A/B、松树 A/B 各 2 棵 + 灌木、大灌木，GLB 资产在 assets/ez-trees/）；氛围光影（天空穹顶昼夜+日月星、萤火虫、篝火、四季/昼夜调色系统）；地形水面（着色水面、路径染色地面）；系统工具（开场 Reveal、调参面板+FPS、程序化环境音）。\n- 每个组件的提示词都带「效果 + 实现方式（具体到几何/着色器/参数）+ 可调参数」三段，参数取自 Elemental Serenity 源码实测值（如雨 900 段 LineSegments、雪 600 Points、萤火虫 50 个、天空穹顶 8 套预设、草叶 shader 四段注入与 nonPerturbedNormal 修复）。\n- 树木提示词：选中任意树会自动附加「树木接入要求」（GLTFLoader / base64 内嵌 parse、trunk+leaves 两节点、树高归一化为 1 即 scale 米数、InstancedMesh、onBeforeCompile 改 begin_vertex 做风动、实例明暗色差、间距≥冠幅×0.8）和「如何拓展：生成新的树」（让 AI 换预设/换 seed 重生成；用 @dgreenheck/ez-tree 参数化生成 50+ 参数；eztree.dev 调参导出 GLB；归一化上传后在组件库 COMPONENTS 加一条；批量 InstancedMesh 多 seed 混种）；卡片里也有“🌱 如何拓展”折叠说明。\n- 页面自带左侧常驻菜单（返回知识库主菜单 / Elemental 图例 / EZ-Tree 树图鉴），窄屏变顶部横条。\n- 授权：Elemental 只提示程序化生成、不含原项目的模型素材（木桥 CC BY-NC 非商用、帐篷 CC BY 需署名）；EZ-Tree 代码与导出 GLB 均为 MIT。\n- 🪄 造树器已并入组件库：https://yueshenye8.github.io/study/assets/game-kit/tree-maker.html（免代码 · 22 种树 = 官方 16 种 + 扩展 6 种：垂柳大/小、白桦中/大、云杉大、红枫中；选树种→🎲换种子→拖叶量/枝密度/叶色→一键「下载 GLB」或「复制给 AI」，扩展树种提示词内嵌完整参数 JSON）。入口：组件库左侧菜单 + 顶部横幅 + 「实时生成」分类首张工具卡（点开即用，不参与勾选与计数，组件仍是 32 件）。\n- 🌿 草坪器已并入组件库：https://yueshenye8.github.io/study/assets/game-kit/grass-maker.html（免代码 · 官方 grass.glb 一簇草实例化 · 1 万株 = 1 个 draw call；草高 / 密度 / 半径 / 斑块感 / 草色 / 风强 / 三色小花可调，🎲 换种子可复现，一键「复制给 AI」的草坪参数 + 运行时生成代码）。入口：组件库左侧菜单 + 顶部草坪器横幅 + 「实时生成」分类工具卡（点开即用，不参与勾选与计数，组件仍是 32 件）。官方草资产在 assets/game-kit/grass/ 下：grass.glb + flower_white / blue / yellow.glb。"
+    "content": "- 地址：https://yueshenye8.github.io/study/assets/game-kit/index.html（这个地址是一个自动跳转页，实际页面托管在 CDN；原名“游戏特效组件库”，现名“场景组件库”，已放在知识库最外层菜单）\n- 用法：勾选一个或多个组件卡片 → 顶部自动生成整段中文提示词（含通用约束：Three.js r160 单文件离线、荣耀平板 10 横屏 ≥55fps、可插拔模块 init/update/dispose、程序化生成不引外部素材）→ 点复制粘贴给 AI 即出同款效果；可切换“从零新建单文件 / 合并进现有游戏”两种口吻。\n- 组件数：现为 7 类 33 个（早期 6 类 25 个，后续陆续新增；另含 5 张「工具卡」点开即用、不参与勾选与计数）。分类：天气（雨幕、飘雪、闪电雷暴、风线、远近雾）；植被（实例化草浪、落叶、灌木花丛）；树木（橡树 A/B、白蜡 A/B、松树 A/B 各 2 棵 + 灌木、大灌木，GLB 资产在 assets/ez-trees/）；氛围光影（天空穹顶昼夜+日月星、萤火虫、篝火、四季/昼夜调色系统）；地形水面（着色水面、路径染色地面）；系统工具（开场 Reveal、调参面板+FPS、程序化环境音）。\n- 每个组件的提示词都带「效果 + 实现方式（具体到几何/着色器/参数）+ 可调参数」三段，参数取自 Elemental Serenity 源码实测值（如雨 900 段 LineSegments、雪 600 Points、萤火虫 50 个、天空穹顶 8 套预设、草叶 shader 四段注入与 nonPerturbedNormal 修复）。\n- 树木提示词：选中任意树会自动附加「树木接入要求」（GLTFLoader / base64 内嵌 parse、trunk+leaves 两节点、树高归一化为 1 即 scale 米数、InstancedMesh、onBeforeCompile 改 begin_vertex 做风动、实例明暗色差、间距≥冠幅×0.8）和「如何拓展：生成新的树」（让 AI 换预设/换 seed 重生成；用 @dgreenheck/ez-tree 参数化生成 50+ 参数；eztree.dev 调参导出 GLB；归一化上传后在组件库 COMPONENTS 加一条；批量 InstancedMesh 多 seed 混种）；卡片里也有“🌱 如何拓展”折叠说明。\n- 页面自带左侧常驻菜单（返回知识库主菜单 / Elemental 图例 / EZ-Tree 树图鉴），窄屏变顶部横条。\n- 授权：Elemental 只提示程序化生成、不含原项目的模型素材（木桥 CC BY-NC 非商用、帐篷 CC BY 需署名）；EZ-Tree 代码与导出 GLB 均为 MIT。\n- 🪄 造树器已并入组件库：https://yueshenye8.github.io/study/assets/game-kit/tree-maker.html（免代码 · 22 种树 = 官方 16 种 + 扩展 6 种：垂柳大/小、白桦中/大、云杉大、红枫中；选树种→🎲换种子→拖叶量/枝密度/叶色→一键「下载 GLB」或「复制给 AI」，扩展树种提示词内嵌完整参数 JSON）。入口：组件库左侧菜单 + 顶部横幅 + 「实时生成」分类首张工具卡（点开即用，不参与勾选与计数，组件仍是 32 件）。\n- 🌿 草坪器已并入组件库：https://yueshenye8.github.io/study/assets/game-kit/grass-maker.html（免代码 · 官方 grass.glb 一簇草实例化 · 1 万株 = 1 个 draw call；草高 / 密度 / 半径 / 斑块感 / 草色 / 风强 / 三色小花可调，🎲 换种子可复现，一键「复制给 AI」的草坪参数 + 运行时生成代码）。入口：组件库左侧菜单 + 顶部草坪器横幅 + 「实时生成」分类工具卡（点开即用，不参与勾选与计数，组件仍是 32 件）。官方草资产在 assets/game-kit/grass/ 下：grass.glb + flower_white / blue / yellow.glb。\n- 🪨 石头构造器已并入组件库（程序化乱石）：https://yueshenye8.github.io/study/assets/game-kit/rock-maker.html （免代码 · 纯几何零贴图 · 顶点色 + 棱面着色）。7 套形态预设（灰岩 / 扁平卵石 / 高瘦立石 / 大砾石 / 青苔石 / 乱石堆 9 块 / 火山玄武石阵 6 块），种子决定形状（同一「种子 + 参数」永远同一块），可拖 大小 / 压扁 / 拉长 / 棱角 / 块面 / 青苔 / 数量(1~24) / 散落半径，选 面数(20/80/180 面) 与 石色(灰岩/青灰/暖棕/玄武黑/砂岩)；数量>1 时按种子散落并全部合并成 1 个 mesh（1 个 draw call，9 块 720 面约 40ms）。两个出口：⬇ 下载 GLB（高归一化为 1、基部 y=0、x/z 居中、顶点色 COLOR_0 内嵌无贴图，单块名 rock / 一堆名 rocks）；📋 复制给 AI（参数 + 可抄的 three.js 运行时代码 mulberry32/hash3/vnoise3/makeRockGeometry/buildRockPile + GLB 规格 + 用在哪儿）。入口：组件库左侧菜单 + 顶部横幅 + 「地形水面」分类的「🪨 程序化乱石」组件卡（可勾选进提示词）+ 「实时生成」分类工具卡 tool-rock-maker。单文件离线 HTML 约 550KB（内联 three r180）。\n- 🏠 房子构造器也已并入：https://yueshenye8.github.io/study/assets/house-maker/index.html （10 种建筑预设，实时 3D，复制提示词）。\n- 踩坑：石头用 IcosahedronGeometry 做位移时必须按「顶点位置」采样 3D 噪声——非索引几何逐顶点随机会把共享棱角撕开；非索引几何 computeVertexNormals 得到的就是逐面法线，正好配 flatShading。朝上的面按 (法线.y) × 噪声混青苔色 #5f7f3e。"
   },
   {
     "id": "3d-scene-order-template",
@@ -170,6 +172,22 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-01",
     "content": "- 地址：https://yueshenye8.github.io/study/assets/campfire-maker/index.html （从场景组件库顶部横幅 / 左侧菜单 / 篝火卡片进入）。\n- 用法（不会写代码也行）：打开就是实时 3D 篝火，右侧分组拖滑条调 火焰 / 烟 / 火星 / 光照 / 场景 五类参数（粒子速率、寿命、大小、速度、扩散角、4 段颜色、涡流、灯光强度等），6 套预设：森林篝火 / 熊熊烈焰 / 温柔小炉 / 幽蓝鬼火 / 余烬微光 / 火星四溅；🎲 随机、↺ 重置恢复原版。\n- 复制提示词：点页面底部「📋 复制提示词」，会把当前所有参数值 + 实现方案拼成一段中文提示词，直接贴给 AI 就能在别的对话 / 游戏里生成同款篝火；也可先看提示词预览。\n- 还原的真实实现（Elemental Serenity Fire.class.js）：火焰 500 粒/秒 寿命 1s、烟 50 粒/秒 寿命 3s、余烬火星 30 粒/秒 寿命 3s，均为 Points + 自定义 ShaderMaterial，大小 / 颜色 / 闪烁随寿命走 1D 渐变曲线；双 PointLight（#fcad5c 强度 4、#f7bb76 强度 2）按噪声抖动；石圈 11 块 + 交叉木柴 6 根 + 炭床。\n- 踩坑：BufferGeometry 的位置数组必须与 CPU 端共用同一个 Float32Array 并传 BufferAttribute，用 Float32BufferAttribute 会复制数组导致 GPU 缓冲全 0 粒子不可见；贴图改内联 alpha 通道 DataTexture，避免 file:// 下跨域读图。\n- 产出：单文件离线 HTML，内联 Three.js r160，双击即用；构建源码在本地 campfire-maker/（template.html + build.mjs）。"
+  },
+  {
+    "id": "rock-maker-param-builder",
+    "cat": "game",
+    "title": "石头构造器：换种子凿程序化乱石，下载 GLB / 复制提示词给 AI",
+    "summary": "纯几何零贴图的程序化乱石造物器：7 套预设 + 换种子 + 滑条实时预览，一次可散成一片石堆（合并 1 个 draw call），一键下载 GLB（顶点色内嵌）或复制给 AI 的运行时代码。",
+    "tags": [
+      "Three.js",
+      "程序化几何",
+      "石头",
+      "顶点色",
+      "免代码",
+      "提示词"
+    ],
+    "date": "2027-01-01",
+    "content": "- 地址：https://yueshenye8.github.io/study/assets/game-kit/rock-maker.html （从场景组件库顶部横幅 / 左侧菜单 / 「程序化乱石」卡片进入）。本地副本：聊天目录 rock-maker.html。\n- 用法（不会写代码也行）：左侧选形态预设 → 点 🎲 换一块（换种子，同一「种子 + 参数」永远同一组石头）→ 拖 大小 / 压扁 / 拉长 / 棱角 / 块面 / 青苔 / 数量 / 散落半径，选 面数（低 20 / 中 80 / 高 180 面）与 石色（灰岩 #7c8177 / 青灰 #6f7f84 / 暖棕 #8f7a5e / 玄武黑 #4d5057 / 砂岩 #b09a78）→ 看中后点「⬇ 下载 GLB」或「📋 复制给 AI」。\n- 7 套预设：灰岩（默认）/ 扁平卵石 / 高瘦立石 / 大砾石（砂岩）/ 青苔石 / 乱石堆（9 块）/ 火山玄武石阵（6 块）。\n- 做法：new THREE.IcosahedronGeometry(1, detail) 正二十面体 → 按顶点位置采两倍频 3D 值噪声（hash3 + 三线性平滑 vnoise3）沿半径位移（幅度 rough、频率 lump）→ x×elong、y×flat → 非索引几何逐面算明暗（0.78~1.04，朝上更亮、底部压暗）→ 朝上的面按 (nrm.y+0.05)×噪声混青苔色 #5f7f3e（混合量 moss）→ 删 uv、computeVertexNormals 得逐面法线 → MeshStandardMaterial({vertexColors, flatShading, roughness 0.96})。\n- 一堆石头：每块用「种子 + 序号」各自凿（形状都不同），按种子随机散落（半径 radius 内 0.3~1.0 倍 sqrt 分布，大小 0.48~1.0 倍，随机 Y 旋转，下沉 0.2 倍高度），mergeGeometries 合并成 1 个 mesh = 1 个 draw call（9 块 720 面，生成约 40ms）。\n- 下载 GLB：顶点色 COLOR_0 内嵌、无贴图（零 images/textures），高归一化为 1 单位、基部 y=0、x/z 居中（与造树器 GLB 同一套规格，scale 即米数）；单块节点名 rock，一堆 rocks，材质名 rock，80 面单块约 13KB。\n- 复制给 AI：输出约 6000 字提示词 = 当前参数 + 可直接抄的 three.js 运行时代码（mulberry32 / hash3 / vnoise3 / makeRockGeometry / buildRockPile）+ GLB 规格 + 「【这次要用在哪】」占位行。\n- 踩坑：非索引几何逐顶点随机缩放会把共享棱角撕开出现裂缝，位移必须用按「位置」采样的连续噪声；面数实际是 20/80/180 面（IcosahedronGeometry detail 0/1/2 = 20×(detail+1)²）。\n- 为何不做贴图版：官方 rock1/2/3.glb 各约 290KB 写实岩石未采用，用户选了「只用程序化乱石」——零贴图、形状无限、体积极小。单文件离线 HTML 约 550KB（内联 three r180 + GLTFExporter），构建源码在本地 rockmaker/（index.html + app.js + build.mjs）。"
   },
   {
     "id": "hyperframes-ai-video-html-render",
