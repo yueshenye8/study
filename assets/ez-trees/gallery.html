@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EZ-Tree 树资产 · 图例与使用提示词</title>
+<style>
+  :root{ --bg:#f5f6f8; --surface:#fff; --line:#e6e8ec; --ink:#1c2026; --ink2:#4b5563; --muted:#8a93a2; --accent:#4f46e5; --accent-soft:#eef0ff; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:14px;line-height:1.6}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
+  header h1{margin:0 0 6px;font-size:22px}
+  header p{margin:0 0 4px;color:var(--ink2);font-size:13px}
+  header .sub{color:var(--muted);font-size:12.5px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.05);overflow:hidden;margin-top:16px}
+  .stage-wrap{position:relative;background:linear-gradient(180deg,#cfe6f7 0%,#e7f1f7 45%,#eef3e9 100%)}
+  #stage{display:block;width:100%;height:360px;touch-action:none}
+  .labels{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:12px 10px 14px;border-top:1px solid var(--line);background:var(--surface)}
+  .cell{text-align:center;padding:0 5px;min-width:0}
+  .cell b{display:block;font-size:13.5px;white-space:nowrap}
+  .cell .f{display:block;font-size:11px;color:var(--accent);font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cell .m{display:block;font-size:11px;color:var(--muted)}
+  .cell.missing b{color:var(--muted);text-decoration:line-through}
+  .cell .badge{display:none;margin:3px auto 0;width:max-content;font-size:10.5px;color:#b45309;background:#fef3c7;border-radius:99px;padding:0 6px}
+  .cell.missing .badge{display:block}
+  .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border-top:1px solid var(--line);background:#fafbfc;font-size:12.5px;color:var(--ink2)}
+  .bar .sp{flex:1}
+  .btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 12px;font-size:12.5px;cursor:pointer;color:var(--ink);font-family:inherit}
+  .btn:hover{border-color:#c7cbf7;color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#4338ca;color:#fff}
+  .banner{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:#fef3c7;color:#78350f;font-size:12.5px;border:1px solid #fde68a}
+  h2{font-size:16px;margin:26px 0 8px}
+  .prompt-box{position:relative}
+  pre#prompt-text{margin:0;padding:16px 16px 14px;background:#0f172a;color:#e2e8f0;border-radius:14px;font-size:12.8px;line-height:1.75;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,"PingFang SC",monospace;max-height:460px;overflow:auto}
+  .copy-row{display:flex;gap:10px;align-items:center;margin-top:10px}
+  .hint{color:var(--muted);font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+  th{background:#fafbfc;color:var(--ink2);font-weight:600;font-size:12px}
+  tr:last-child td{border-bottom:0}
+  code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:#f1f3f5;padding:1px 5px;border-radius:5px}
+  @media (max-width:820px){
+    #stage{height:220px}
+    .labels{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌳 EZ-Tree 树资产图例</h1>
+    <p>8 棵 · 橡树 / 白蜡 / 松树 / 灌木 · glTF 2.0（贴图内嵌）· 已归一化：<b>树高 = 1 单位，基部 y = 0，x/z 居中</b>，<code>scale</code> 就是"几米高"</p>
+    <p class="sub">来源：开源项目 EZ-Tree（dgreenheck/ez-tree，MIT），<code>tree.generate()</code> 后 <code>GLTFExporter</code> 导出</p>
+  </header>
+
+  <div class="card">
+    <div class="stage-wrap"><canvas id="stage"></canvas></div>
+    <div class="labels" id="labels"></div>
+    <div class="bar">
+      <span id="status">正在加载模型…</span>
+      <span class="sp"></span>
+      <label class="btn" for="file-input">从本地选 glb 预览</label>
+      <input id="file-input" type="file" accept=".glb,.gltf" multiple hidden>
+      <span class="hint">也可以把 .glb 直接拖到页面上</span>
+    </div>
+  </div>
+  <div class="banner" id="banner" hidden></div>
+
+  <h2>📋 使用提示词（整段复制给 AI 即可）</h2>
+  <div class="prompt-box">
+    <pre id="prompt-text"></pre>
+    <div class="copy-row">
+      <button class="btn primary" id="copy-btn">复制提示词</button>
+      <span class="hint" id="copy-hint">粘贴到你用的 AI 对话框，末尾「这次要用树的场景」改成你自己的需求</span>
+    </div>
+  </div>
+
+  <h2>🗂 资产清单</h2>
+  <table>
+    <thead><tr><th>文件</th><th>中文名</th><th>树种 / 预设</th><th>三角面</th><th>大小</th><th>宽高比</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* ---------- 资产表（改这里即可加树） ---------- */
+const ASSETS = [
+  { file: 'oak-medium.glb',   cn: '橡树 A', preset: 'Oak Medium #5203',  tris: 11554, size: '1.01 MB', ratio: '0.86' },
+  { file: 'oak-medium-b.glb', cn: '橡树 B', preset: 'Oak Medium #77120', tris: 11554, size: '1.01 MB', ratio: '0.86' },
+  { file: 'ash-medium.glb',   cn: '白蜡 A', preset: 'Ash Medium #4107',  tris: 13924, size: '1.05 MB', ratio: '0.86' },
+  { file: 'ash-medium-b.glb', cn: '白蜡 B', preset: 'Ash Medium #88231', tris: 13924, size: '1.05 MB', ratio: '0.86' },
+  { file: 'pine-large.glb',   cn: '松树 A', preset: 'Pine Large #6109',  tris: 11908, size: '0.93 MB', ratio: '0.61' },
+  { file: 'pine-large-b.glb', cn: '松树 B', preset: 'Pine Large #30455', tris: 11908, size: '0.93 MB', ratio: '0.60' },
+  { file: 'bush-2.glb',       cn: '灌木',   preset: 'Bush 2 #7001',      tris: 3032,  size: '0.50 MB', ratio: '1.02' },
+  { file: 'bush-3.glb',       cn: '大灌木', preset: 'Bush 3 #7002',      tris: 12420, size: '0.90 MB', ratio: '1.56' },
+];
+const BASE_URL = 'https://yueshenye8.github.io/study/assets/ez-trees/';
+
+/* ---------- 提示词 ---------- */
+const PROMPT = `我有一组 EZ-Tree 导出的树模型（glTF，贴图内嵌），请把它们接进我的项目里。
+
+【资产地址】${BASE_URL}
+- oak-medium.glb / oak-medium-b.glb   橡树（11,554 面，约 1.0 MB）
+- ash-medium.glb / ash-medium-b.glb   白蜡（13,924 面，约 1.05 MB）
+- pine-large.glb / pine-large-b.glb   松树（11,908 面，约 0.93 MB）
+- bush-2.glb 灌木（3,032 面，0.5 MB）/ bush-3.glb 大灌木（12,420 面，0.9 MB）
+
+【规格】每个文件只有两个子节点：trunk（树干）、leaves（树叶）。已归一化：树高 = 1 单位、基部在 y=0、x/z 居中 → scale 直接就是"树有几米高"（例：7 米高的橡树写 scale.setScalar(7)）。PBR 材质，树叶 doubleSided + alphaTest 裁切。
+
+【接入要求】
+1. 用 three.js 的 GLTFLoader 加载（r160 及以上都行）；如果是单文件离线 HTML，就把 glb 转成 base64 内嵌，用 loader.parse(arrayBuffer)，不要用 fetch 读本地文件。
+2. 数量多（>20 棵）用 InstancedMesh，一个树种 2 个 draw call（trunk 一个、leaves 一个）；少量用 gltf.scene.clone(true)。
+3. 摆放：随机 rotation.y、scale 在 0.9~1.1 之间浮动、用 instanceColor 做 0.8~1.1 的明暗色差；树与树的间距不小于冠幅（宽高比 × 树高）× 0.8。
+4. 风：clone 材质后 onBeforeCompile 改写 \`#include <begin_vertex>\`，按 position.y 的高度平方加权、叠加两个不同频率的 sin 摆动 transformed.x/z（树高=1 时叶子强度 0.035、树干 0.012），每帧更新 uTime；改颜色用 instanceColor，不要改共享材质。
+5. 打开 castShadow / receiveShadow；树叶材质保持 alphaTest 裁切，不要改成 transparent: true。
+6. 给我完整可运行的代码（单文件 HTML 优先），并留出可调的 windStrength 参数。
+
+【这次要用树的场景】<改成你的需求，例如：给一个森林主题的儿童英语闯关页加一片小树林，平板横屏 1280×800，约 30 棵树围成环形，能拖动旋转视角>`;
+
+document.getElementById('prompt-text').textContent = PROMPT;
+document.getElementById('copy-btn').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(PROMPT); }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById('prompt-text')); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); }
+  const h = document.getElementById('copy-hint'); const old = h.textContent;
+  h.textContent = '✅ 已复制到剪贴板'; setTimeout(() => h.textContent = old, 1800);
+});
+
+/* ---------- 表格 & 标签 ---------- */
+document.getElementById('tbody').innerHTML = ASSETS.map(a =>
+  `<tr><td><code>${a.file}</code></td><td>${a.cn}</td><td>${a.preset}</td><td>${a.tris.toLocaleString()}</td><td>${a.size}</td><td>${a.ratio}</td></tr>`
+).join('');
+const labelsEl = document.getElementById('labels');
+labelsEl.innerHTML = ASSETS.map(a =>
+  `<div class="cell" data-file="${a.file}"><b>${a.cn}</b><span class="f">${a.file}</span><span class="m">${a.tris.toLocaleString()} 面 · ${a.size}</span><span class="badge">未上传</span></div>`
+).join('');
+
+/* ---------- three 场景：正交前视一字排开 ---------- */
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+
+const scene = new THREE.Scene();
+const SPAN = 15.2;                       // 视野宽度（8 列 × 1.9）
+const SLOT = SPAN / ASSETS.length;       // 1.9
+const cam = new THREE.OrthographicCamera(-SPAN / 2, SPAN / 2, 2.35, -0.45, 0.1, 60);
+cam.position.set(0, 0.95, 24); cam.lookAt(0, 0.95, 0);
+scene.add(new THREE.HemisphereLight(0xeaf4ff, 0x6f8a5a, 1.45));
+const sun = new THREE.DirectionalLight(0xfff1d0, 2.3);
+sun.position.set(-8, 14, 12); sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 1024);
+Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 5, bottom: -3, near: 1, far: 40 });
+scene.add(sun);
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 16), new THREE.ShadowMaterial({ opacity: 0.22 }));
+ground.rotation.x = -Math.PI / 2; ground.position.y = 0; ground.receiveShadow = true;
+scene.add(ground);
+
+function resize() {
+  const w = canvas.clientWidth || 1000, h = canvas.clientHeight || 360;
+  renderer.setSize(w, h, false);
+  const aspect = w / h;
+  const halfH = Math.max((2.35 + 0.45) / 2, (SPAN / 2) / aspect);
+  cam.top = halfH; cam.bottom = -halfH;
+  cam.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+const windMats = [];
+function addWind(mat, strength) {
+  mat.onBeforeCompile = (shader) => {
+    shader.uniforms.uTime = { value: 0 };
+    shader.vertexShader = 'uniform float uTime;\n' + shader.vertexShader;
+    shader.vertexShader = shader.vertexShader.replace('#include <begin_vertex>', `
+      #include <begin_vertex>
+      float h = clamp((position.y - 0.12) / 0.88, 0.0, 1.0);
+      float w = h * h;
+      float ph = position.x * 3.1 + position.z * 2.3;
+      transformed.x += (sin(uTime * 1.0 + ph) * 0.65 + sin(uTime * 2.2 + ph * 2.3) * 0.25) * w * ${strength.toFixed(3)};
+      transformed.z += (sin(uTime * 0.85 + ph * 1.7) * 0.38) * w * ${strength.toFixed(3)};
+    `);
+    mat.userData.shader = shader;
+  };
+  windMats.push(mat);
+  return mat;
+}
+
+const loader = new GLTFLoader();
+const slots = new Array(ASSETS.length).fill(null);
+const SCALE = 2.05;
+const slotOf = (i) => Math.min(SCALE, 1.74 / parseFloat(ASSETS[i].ratio || '1'));
+
+function place(index, gltf) {
+  const g = gltf.scene || gltf.scenes[0];
+  const k = slotOf(index);
+  g.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true; o.receiveShadow = true;
+    o.material = addWind(o.material.clone(), o.name === 'leaves' ? 0.035 * k : 0.012 * k);
+  });
+  g.scale.setScalar(k);
+  g.position.set(-SPAN / 2 + SLOT * (index + 0.5), 0, 0);
+  g.rotation.y = -0.35;
+  scene.add(g);
+  slots[index] = g;
+  labelsEl.children[index].classList.remove('missing');
+}
+
+async function loadOne(index) {
+  const a = ASSETS[index];
+  try {
+    const res = await fetch(new URL('./' + a.file, location.href));
+    if (!res.ok) throw new Error(res.status);
+    const buf = await res.arrayBuffer();
+    const gltf = await loader.parseAsync(buf, '');
+    place(index, gltf);
+    return true;
+  } catch (e) {
+    labelsEl.children[index].classList.add('missing');
+    return false;
+  }
+}
+
+function refreshStatus() {
+  const ok = slots.filter(Boolean).length;
+  const missing = ASSETS.filter((_, i) => !slots[i]).map(a => a.file);
+  const st = document.getElementById('status');
+  const banner = document.getElementById('banner');
+  if (!missing.length) {
+    st.textContent = `✅ ${ok} / ${ASSETS.length} 已加载 · 当前按各自冠幅等比缩放到 1 个槽位展示（树会随风轻摆）`;
+    banner.hidden = true;
+  } else {
+    st.textContent = `已加载 ${ok} / ${ASSETS.length}`;
+    banner.hidden = false;
+    banner.innerHTML = `⚠️ 还缺 ${missing.length} 个文件：<code>${missing.join('</code> <code>')}</code><br>请把这 8 个 .glb 上传到本目录（仓库 <code>assets/ez-trees/</code>），或先点下方「从本地选 glb 预览」/ 直接拖文件进来。`;
+  }
+}
+
+const clock = new THREE.Clock();
+function tick() {
+  const t = clock.getElapsedTime();
+  for (const m of windMats) { const s = m.userData.shader; if (s) s.uniforms.uTime.value = t; }
+  renderer.render(scene, cam);
+  requestAnimationFrame(tick);
+}
+
+resize();
+Promise.all(ASSETS.map((_, i) => loadOne(i))).then(() => { refreshStatus(); tick(); });
+
+/* 本地拖入 / 选择文件预览（上传前先看效果） */
+async function localFiles(fileList) {
+  for (const f of fileList) {
+    const idx = ASSETS.findIndex(a => a.file === f.name);
+    if (idx < 0 || slots[idx]) continue;
+    try { place(idx, await loader.parseAsync(await f.arrayBuffer(), '')); } catch (e) { console.warn('解析失败', f.name, e); }
+  }
+  refreshStatus();
+}
+document.getElementById('file-input').addEventListener('change', (e) => localFiles(e.target.files));
+addEventListener('dragover', (e) => e.preventDefault());
+addEventListener('drop', (e) => { e.preventDefault(); if (e.dataTransfer?.files?.length) localFiles(e.dataTransfer.files); });
+</script>
+</body>
+</html>
