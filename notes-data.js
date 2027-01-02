@@ -1,28 +1,13 @@
 /* 学习总结知识库 · 条目数据（由 AI 总结后推送到此文件，页面会自动加载）
  * 字段说明：
  *   id        唯一标识，建议 kebab-case，如 "threejs-collision"
- *   cat       分类 id：tech(技术) / biz(业务) / game(游戏) / ai(AI)
+ *   cat       分类 id：tech(技术) / biz(业务) / game(游戏) / prompt(提示词) / ai(AI)
  *   title     标题
  *   summary   一句话总结（卡片展示）
  *   tags      标签数组
  *   content   详细内容（纯文本，可含换行）
  *   date      日期 YYYY-MM-DD（createdAt/updatedAt 会自动按此生成）
  */
-/* ---- 新分类注入：页面构造 DEFAULT_CATS（tech/biz/game/ai 四项）时插入 prompt(提示词) 分类 ---- */
-(function () {
-  if (window.__kbCatPatch) return; window.__kbCatPatch = 1;
-  var _map = Array.prototype.map;
-  Array.prototype.map = function (fn, thisArg) {
-    try {
-      if (this.length === 4 && this[0] && this[0].id === 'tech' && this[3] && this[3].id === 'ai') {
-        var arr = this.slice();
-        arr.splice(3, 0, { id: 'prompt', name: '提示词', icon: '\u{1F9E9}', color: '#ec4899', desc: '不会写提示词也能用：场景/页面下单模板、示例话术与迭代口令' });
-        return _map.call(arr, fn, thisArg);
-      }
-    } catch (e) {}
-    return _map.call(this, fn, thisArg);
-  };
-})();
 window.KB_REMOTE_NOTES = [
   {
     "id": "versailles-snow-threejs-roam",
@@ -66,7 +51,7 @@ window.KB_REMOTE_NOTES = [
       "天气系统"
     ],
     "date": "2027-01-01",
-    "content": "- 仓库 github.com/SahilK-027/Elemental-Serenity（代码 MIT），在线 https://elemental-serenity.vercel.app/ ，技术栈 Three.js 0.182 + Vite 6 + GSAP + vite-plugin-glsl + three-perf；URL 加 ?mode=debug 开启 lil-gui 调参面板与 FPS 监控。\n- 原始图例（官方四联图：夏夜 / 秋日 / 冬雪 / 雨天闪电）+ 移植版实测截图：https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html\n- 草：整片草是一个 InstancedMesh，每片草叶在顶点着色器里 billboard 转向相机；一张 RGB 控制贴图决定路/草密/粗细/风强；风场用 fbm 噪声全在顶点着色器算。四档画质草量 10000/12500/25000/50000，存 localStorage。\n- 季节与昼夜：4 季 × 2 时段共 8 套调色板，由 SeasonManager 单例广播；切换时 JS 先插值好颜色，着色器按 u_seasonBlend 混合，不掉帧。\n- 天气与音频：雨用 900 段 LineSegments、雪用 600 个 Points（CPU 更新 BufferAttribute 重生）；Web Audio 空间音频按距离衰减；移除对象必须 dispose() 防显存泄漏（作者说崩溃/泄漏就是靠这个治好的）。\n- 授权边界：代码 MIT 可自由借鉴；模型另算——木桥 CC BY-NC（非商用）、帐篷 CC BY 需署名。移植进单文件 r160 游戏要：GLSL 内联成字符串、去掉 GLB/HDR/贴图外链、按 r160 的 shader chunk 位置注入。\n- 本地副本：D:\\doubao\\work\\2027-01-01\\new-chat-2\\Elemental-Serenity（务必从 D: 真实路径启动，见条目 vite-junction-path-glsl-load-fail）。"
+    "content": "- 仓库 github.com/SahilK-027/Elemental-Serenity（代码 MIT），在线 https://elemental-serenity.vercel.app/ ，技术栈 Three.js 0.182 + Vite 6 + GSAP + vite-plugin-glsl + three-perf；URL 加 ?mode=debug 开启 lil-gui 调参面板与 FPS 监控。\n- 原始图例（官方四联图：夏夜 / 秋日 / 冬雪 / 雨天闪电）+ 移植版实测截图：https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html\n- 草：整片草是一个 InstancedMesh，每片草叶在顶点着色器里 billboard 转向相机；一张 RGB 控制贴图决定路/草密/粗细/风强；风场用 fbm 噪声全在顶点着色器算。四档画质草量 10000/12500/25000/50000，存 localStorage。\n- 季节与昼夜：4 季 × 2 时段共 8 套调色板，由 SeasonManager 单例广播；切换时 JS 先插值好颜色，着色器按 u_seasonBlend 混合，不掉帧。\n- 天气与音频：雨用 900 段 LineSegments、雪用 600 个 Points（CPU 更新 BufferAttribute 重生）；Web Audio 空间音频按距离衰减；移除对象必须 dispose() 防显存泄漏（作者说崩溃/泄漏就是靠这个治好的）。\n- 授权边界：代码 MIT 可自由借鉴；模型另算——木桥 CC BY-NC（非商用）、帐篷 CC BY 需署名。移植进单文件 r160 游戏要：GLSL 内联成字符串、去掉 GLB/HDR/贴图外链、按 r160 的 shader chunk 位置注入。\n- 本地副本：聊天目录 Elemental-Serenity/（务必从 D: 真实路径启动，见条目 vite-junction-path-glsl-load-fail）。"
   },
   {
     "id": "threejs-instanced-grass-weather-singlefile",
@@ -81,7 +66,7 @@ window.KB_REMOTE_NOTES = [
       "粒子"
     ],
     "date": "2027-01-01",
-    "content": "- 成果文件：D:\\doubao\\work\\2027-01-01\\new-chat-2\\grass-weather-demo.html（约 700KB，内联与 word-isle 同一份 three r160 全局构建，离线双击可开）。草密度低/中/高 = 4500/11000/20000 片；四季预设 春·晴 / 夏·雨 / 秋·大风 / 冬·雪；右上“自己调一调”可改草叶深浅色、地面色、天空色、风力、雨雪开关并存 localStorage。四季实测截图：https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html\n- 草叶几何：PlaneGeometry(0.13,1,1,4) 上移 0.5 并让 x 随 y 收尖；InstancedMesh 矩阵只放平移，缩放放自定义属性 aBaseScale、xz 放 aWorldPosition。\n- 材质注入（MeshStandardMaterial.onBeforeCompile，四段）：common 里加 fbm 风场 calculateWindVector + rotateUV/rotateAxis；beginnormal_vertex 换成 objectNormal = (0,1,0) 让草像地面一样受光；begin_vertex 里按 atan 把 xz 旋向相机（billboard）、乘 aBaseScale、按 position.y 平方加权绕 cross(windDir, up) 弯曲；color_fragment 里用 smoothstep(position.y) 在 shadow → dark → light 三色混合。\n- 摆放与地面：圆盘半径 15.2 拒绝采样，离小路中心线 <1.05 不长草；地面 PlaneGeometry(38,38,90,90) 与草共用同一个 heightAt(x,z) 正弦地形函数，草按 heightAt 落地。\n- 雨雪：雨 900 根 LineSegments，每帧 CPU 更新头尾点（长度 = 速度×0.08，头亮尾暗、AdditiveBlending）；雪 700 个 Points + 32px 径向渐变 CanvasTexture + sin 摆动；落到 heightAt 即重生。\n- 换季过渡：PRESETS 里存 hex 色值、风参数、是否雨雪；切换后 0.9 秒 smoothstep 在 from→tgt 间 lerp 颜色，applyCur() 统一写 background / fog / groundMat / 草三色 / sun / hemi / 风 uniforms。\n- 复用方式：把 GRASS_* 注入串、makeGrassMaterial()、buildGrass()、RainSystem、SnowSystem 拷进目标单文件游戏，再把 heightAt 和小路判断换成目标场景自己的即可；非 Three 的 2D 小游戏只能另做 2D 版。"
+    "content": "- 成果文件：聊天目录 grass-weather-demo.html（约 700KB，内联与 word-isle 同一份 three r160 全局构建，离线双击可开）。草密度低/中/高 = 4500/11000/20000 片；四季预设 春·晴 / 夏·雨 / 秋·大风 / 冬·雪；右上“自己调一调”可改草叶深浅色、地面色、天空色、风力、雨雪开关并存 localStorage。四季实测截图：https://yueshenye8.github.io/study/assets/elemental-serenity/gallery.html\n- 草叶几何：PlaneGeometry(0.13,1,1,4) 上移 0.5 并让 x 随 y 收尖；InstancedMesh 矩阵只放平移，缩放放自定义属性 aBaseScale、xz 放 aWorldPosition。\n- 材质注入（MeshStandardMaterial.onBeforeCompile，四段）：common 里加 fbm 风场 calculateWindVector + rotateUV/rotateAxis；beginnormal_vertex 换成 objectNormal = (0,1,0) 让草像地面一样受光；begin_vertex 里按 atan 把 xz 旋向相机（billboard）、乘 aBaseScale、按 position.y 平方加权绕 cross(windDir, up) 弯曲；color_fragment 里用 smoothstep(position.y) 在 shadow → dark → light 三色混合。\n- 摆放与地面：圆盘半径 15.2 拒绝采样，离小路中心线 <1.05 不长草；地面 PlaneGeometry(38,38,90,90) 与草共用同一个 heightAt(x,z) 正弦地形函数，草按 heightAt 落地。\n- 雨雪：雨 900 根 LineSegments，每帧 CPU 更新头尾点（长度 = 速度×0.08，头亮尾暗、AdditiveBlending）；雪 700 个 Points + 32px 径向渐变 CanvasTexture + sin 摆动；落到 heightAt 即重生。\n- 换季过渡：PRESETS 里存 hex 色值、风参数、是否雨雪；切换后 0.9 秒 smoothstep 在 from→tgt 间 lerp 颜色，applyCur() 统一写 background / fog / groundMat / 草三色 / sun / hemi / 风 uniforms。\n- 复用方式：把 GRASS_* 注入串、makeGrassMaterial()、buildGrass()、RainSystem、SnowSystem 拷进目标单文件游戏，再把 heightAt 和小路判断换成目标场景自己的即可；非 Three 的 2D 小游戏只能另做 2D 版。"
   },
   {
     "id": "threejs-grass-doubleside-normal-flip",
@@ -109,7 +94,7 @@ window.KB_REMOTE_NOTES = [
       "Three.js"
     ],
     "date": "2027-01-01",
-    "content": "- 现象：vite dev 页面一直停在 Loading assets...，控制台报 Failed to load module script ... MIME type of \"\"（指向 reveal 的 vertex/fragment.glsl），服务端日志有 Pre-transform error: Failed to load url /src/main.js (resolved id: D:/...). Does the file exist?；vite build 报 emitted chunks/assets fileName must not be absolute: \"D:/.../index.html\"。\n- 原因：项目位于 C:\\Users\\qyduan\\Doubao\\...（映射到 D:\\doubao\\...），进程 cwd 是 C: 写法而 Vite 把 root 解析成 D: 真实路径，两边不一致，导致 vite-plugin-glsl 的 transform 不执行，.glsl 被当静态文件原样返回（无 Content-Type），浏览器拒收为模块。\n- 解决：cd 到真实路径 D:\\doubao\\work\\<项目> 再 npm run dev / npm run build；从 D: 启动后 66 个资源全部正常加载，build 22 秒成功（dist/assets/index-*.js 约 1.29MB）。\n- 一般化：Windows 存在 subst、目录联接（junction）、软链接时，Vite / Rollup 命令行必须在物理真实路径下执行；也适用于其他依赖 id/path 匹配的插件。"
+    "content": "- 现象：vite dev 页面一直停在 Loading assets...，控制台报 Failed to load module script ... MIME type of \"\"（指向 reveal 的 vertex/fragment.glsl），服务端日志有 Pre-transform error: Failed to load url /src/main.js (resolved id: D:/...). Does the file exist?；vite build 报 emitted chunks/assets fileName must not be absolute: \"D:/.../index.html\"。\n- 原因：项目位于 C:\\Users\\<用户>\\Doubao\\...（映射到 D:\\doubao\\...），进程 cwd 是 C: 写法而 Vite 把 root 解析成 D: 真实路径，两边不一致，导致 vite-plugin-glsl 的 transform 不执行，.glsl 被当静态文件原样返回（无 Content-Type），浏览器拒收为模块。\n- 解决：cd 到真实路径 D:\\doubao\\work\\<项目> 再 npm run dev / npm run build；从 D: 启动后 66 个资源全部正常加载，build 22 秒成功（dist/assets/index-*.js 约 1.29MB）。\n- 一般化：Windows 存在 subst、目录联接（junction）、软链接时，Vite / Rollup 命令行必须在物理真实路径下执行；也适用于其他依赖 id/path 匹配的插件。"
   },
   {
     "id": "browser-split-screen-side-by-side",
@@ -232,7 +217,7 @@ window.KB_REMOTE_NOTES = [
       "Blender"
     ],
     "date": "2027-01-01",
-    "content": "- 仓库：https://github.com/KyrieAI-Lab/interactive-3d-city-sandbox （作者 Kyrie 的 AI 实验室，AGPL-3.0-only）；抖音视频「3D城市沙盘作品全部开源啦」指的就是它：视频时开源深圳/上海/杭州，main 分支后加了广州。\n- 离线包（v1.0.0 三城，208MB）：https://github.com/KyrieAI-Lab/interactive-3d-city-sandbox/releases/download/v1.0.0/three-city-sandbox-offline-v1.0.0.zip ，解压双击 city-sandbox.html，用支持 WebGL2 的 Chrome/Edge 离线打开；左上角切城市，右上角切日景/夜景灯光秀。\n- 技术栈：Three.js 0.174.0 + esbuild 0.25 打成 IIFE 内联进单个 HTML（离线版约 283MB），Node≥20：npm ci && npm run build → dist/city-sandbox.html；纯前端无框架、无后端。\n- 内容：深圳南山、上海浦东+外滩、杭州西湖+钱塘江、广州白云山+珠江新城四个场景，共 42 座可单独编辑地标（Blender 建模 GLB，gzip+base64 内嵌；另有 597MB Blender 工程包）。\n- 数据：OpenStreetMap（ODbL）、Copernicus Sentinel-2 影像、Copernicus DEM GLO-30、ESA WorldCover、CNBH-10m/CMAB 建筑高度、AWS Terrain Tiles；地标参考 Wikimedia Commons 照片，Poly Haven CC0 材质。\n- 本地副本（2027-01-01 下载，SHA-256 校验通过）：C:\\Users\\qyduan\\Doubao\\chats\\2027-01-01\\new-chat-9\\city-sandbox\\，含 三城沙盘离线包-v1.0.0\\city-sandbox.html、interactive-3d-city-sandbox-main\\ 源码、两个 zip 和 SHA256SUMS.txt。\n- 注意：原创程序为 AGPL-3.0-only，分发或改后对外提供网络服务须开源；保留 THIRD_PARTY_NOTICES.md 署名。"
+    "content": "- 仓库：https://github.com/KyrieAI-Lab/interactive-3d-city-sandbox （作者 Kyrie 的 AI 实验室，AGPL-3.0-only）；抖音视频「3D城市沙盘作品全部开源啦」指的就是它：视频时开源深圳/上海/杭州，main 分支后加了广州。\n- 离线包（v1.0.0 三城，208MB）：https://github.com/KyrieAI-Lab/interactive-3d-city-sandbox/releases/download/v1.0.0/three-city-sandbox-offline-v1.0.0.zip ，解压双击 city-sandbox.html，用支持 WebGL2 的 Chrome/Edge 离线打开；左上角切城市，右上角切日景/夜景灯光秀。\n- 技术栈：Three.js 0.174.0 + esbuild 0.25 打成 IIFE 内联进单个 HTML（离线版约 283MB），Node≥20：npm ci && npm run build → dist/city-sandbox.html；纯前端无框架、无后端。\n- 内容：深圳南山、上海浦东+外滩、杭州西湖+钱塘江、广州白云山+珠江新城四个场景，共 42 座可单独编辑地标（Blender 建模 GLB，gzip+base64 内嵌；另有 597MB Blender 工程包）。\n- 数据：OpenStreetMap（ODbL）、Copernicus Sentinel-2 影像、Copernicus DEM GLO-30、ESA WorldCover、CNBH-10m/CMAB 建筑高度、AWS Terrain Tiles；地标参考 Wikimedia Commons 照片，Poly Haven CC0 材质。\n- 本地副本（2027-01-01 下载，SHA-256 校验通过）：聊天目录 new-chat-9\\city-sandbox\\，含 三城沙盘离线包-v1.0.0\\city-sandbox.html、interactive-3d-city-sandbox-main\\ 源码、两个 zip 和 SHA256SUMS.txt。\n- 注意：原创程序为 AGPL-3.0-only，分发或改后对外提供网络服务须开源；保留 THIRD_PARTY_NOTICES.md 署名。"
   },
   {
     "id": "openfilm-ai-video-agent",
@@ -278,6 +263,6 @@ window.KB_REMOTE_NOTES = [
       "开源工具"
     ],
     "date": "2027-01-02",
-    "content": "- 是什么：github.com/currenttime/swarm-video-skill（MIT，Python + Remotion 4.0.544），给已剪好的成片套一层「多鼠标蜂群剪辑」演出外壳的特效技能；播放器里是真成片，四周光标、时间线、波形全是生成的演示动画。\n- 输入输出：输入一条成片（≥2 秒，横竖方均可）；输出 swarm-video.mp4（默认 1920×1080、60fps、静音、H.264）+ 可编辑 Remotion 工程 project/ + checks/（report.json 16 项质检、contact-sheet.jpg）+ overlay/ 逐帧透明 PNG（可单独拿去二次合成）。\n- 画面：28 只彩色光标分区协作——左上选素材、左下点工具、右侧调参数（滑杆联动）、下方 11 条轨道从空白逐步铺满；每次点击有高亮反馈，片段严格在点击后落轨；中央播放器是保护区，光标不进入。\n- 用法：克隆到 ~/.agents/skills/swarm-video-skill → python scripts/check_skills.py --json → python scripts/run.py \"成片.mp4\" --output 空目录。可选 --template cut|composite|color；--workspace-image 截图 + --layout 归一化坐标（0..1，player/timeline 不可重叠，时间线≥宽40%高16%）换成剪映/AE/达芬奇界面；--recording 改真实工作区录屏（默认 5 倍速静音，先 --analyze-only 校坐标）；另有 --start/--end、--fps、--speed、--concurrency。\n- 环境：Python ≥3.11（numpy、Pillow）、Node ≥22.13 + npm、FFmpeg/ffprobe；首次联网装 245 个 npm 包并下载 131.1MB Chrome Headless Shell，之后复用。本机已装在 C:\\Users\\qyduan\\.agents\\skills\\swarm-video-skill。\n- 实测案例（2027-01-02，i7-8565U/16G）：10 秒竖版《星瞰中国》1080×1920 → 1920×1080、60fps、10.0s、6.77MB 静音成片，600 帧，16 项质检全过；先跑 3 秒×30fps（90 帧）冒烟测试再跑全量。\n- 边界：时间线/波形/轨迹是演的，不是真实操作录屏；不带原片音轨，无字幕 BGM；输入 ≥2 秒、输出目录必须为空；只适用「剪辑工作区」一种布景——抖音里光标在 Blender 3D 场景建模是作者另改版本，原版装不上；check_skills 会报 4 个 Remotion 指导技能缺失，但不阻塞预置工程渲染。\n- 图解说明页（10 个板块 + 内嵌实测成片）：https://4mk0gxw1hf010.doubao.link/app/app_17n0fwb5bgf"
+    "content": "- 是什么：github.com/currenttime/swarm-video-skill（MIT，Python + Remotion 4.0.544），给已剪好的成片套一层「多鼠标蜂群剪辑」演出外壳的特效技能；播放器里是真成片，四周光标、时间线、波形全是生成的演示动画。\n- 输入输出：输入一条成片（≥2 秒，横竖方均可）；输出 swarm-video.mp4（默认 1920×1080、60fps、静音、H.264）+ 可编辑 Remotion 工程 project/ + checks/（report.json 16 项质检、contact-sheet.jpg）+ overlay/ 逐帧透明 PNG（可单独拿去二次合成）。\n- 画面：28 只彩色光标分区协作——左上选素材、左下点工具、右侧调参数（滑杆联动）、下方 11 条轨道从空白逐步铺满；每次点击有高亮反馈，片段严格在点击后落轨；中央播放器是保护区，光标不进入。\n- 用法：克隆到 ~/.agents/skills/swarm-video-skill → python scripts/check_skills.py --json → python scripts/run.py \"成片.mp4\" --output 空目录。可选 --template cut|composite|color；--workspace-image 截图 + --layout 归一化坐标（0..1，player/timeline 不可重叠，时间线≥宽40%高16%）换成剪映/AE/达芬奇界面；--recording 改真实工作区录屏（默认 5 倍速静音，先 --analyze-only 校坐标）；另有 --start/--end、--fps、--speed、--concurrency。\n- 环境：Python ≥3.11（numpy、Pillow）、Node ≥22.13 + npm、FFmpeg/ffprobe；首次联网装 245 个 npm 包并下载 131.1MB Chrome Headless Shell，之后复用。本机已装在 ~/.agents/skills/swarm-video-skill。\n- 实测案例（2027-01-02，i7-8565U/16G）：10 秒竖版《星瞰中国》1080×1920 → 1920×1080、60fps、10.0s、6.77MB 静音成片，600 帧，16 项质检全过；先跑 3 秒×30fps（90 帧）冒烟测试再跑全量。\n- 边界：时间线/波形/轨迹是演的，不是真实操作录屏；不带原片音轨，无字幕 BGM；输入 ≥2 秒、输出目录必须为空；只适用「剪辑工作区」一种布景——抖音里光标在 Blender 3D 场景建模是作者另改版本，原版装不上；check_skills 会报 4 个 Remotion 指导技能缺失，但不阻塞预置工程渲染。\n- 图解说明页（10 个板块 + 内嵌实测成片）：https://4mk0gxw1hf010.doubao.link/app/app_17n0fwb5bgf"
   }
 ];
