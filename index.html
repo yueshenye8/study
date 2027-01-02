@@ -319,6 +319,19 @@
   .article tr:last-child td{border-bottom:0}
   .article tbody tr:nth-child(even) td{background:#fafbfd}
   .article td:first-child{font-weight:600;color:var(--ink)}
+  .article img{max-width:100%;height:auto;border-radius:12px;margin:12px 0;box-shadow:0 2px 10px rgba(16,24,40,.08)}
+  .article details{margin:12px 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:0}
+  .article summary{cursor:pointer;padding:11px 16px;font-weight:600;color:var(--ink);font-size:14.5px;user-select:none}
+  .article details[open] summary{border-bottom:1px solid var(--line)}
+  .article details > *:not(summary){padding:0 16px}
+  .article mark{background:#fef3c7;color:#92400e;padding:1px 5px;border-radius:5px}
+  .article kbd{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.85em;background:#f1f5f9;border:1px solid #cbd5e1;border-bottom-width:2px;border-radius:6px;padding:1px 6px;color:#0f172a}
+  .article figcaption{text-align:center;font-size:12.5px;color:var(--muted);margin:-4px 0 14px}
+  .article .callout{margin:14px 0;padding:13px 16px;border-radius:12px;border-left:4px solid var(--accent);background:#f1f3ff;line-height:1.8;font-size:15px}
+  .article .callout.warn{border-left-color:#ef4444;background:#fef2f2;color:#991b1b}
+  .article .callout.ok{border-left-color:#10b981;background:#ecfdf5;color:#065f46}
+  .article .callout.info{border-left-color:#3b82f6;background:#eff6ff;color:#1e40af}
+  .article .callout p{margin:3px 0}
 
   .toast{
     position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
@@ -898,13 +911,82 @@ function isRichEntry(s){
     || /\*\*[^*\n]+\*\*/.test(s) || /\[[^\]\n]+\]\(https?:\/\//.test(s) || /^\s*\d+[.)、]\s+/m.test(s);
 }
 
+/* ============ HTML 正文：白名单净化 + 渲染 ============ */
+function isHtmlEntry(s){
+  return /<(h[1-6]|p|div|section|figure|table|ul|ol|pre|blockquote|details)\b[^>]*>/i.test(s);
+}
+
+function sanitizeHtml(src){
+  const doc = new DOMParser().parseFromString('<div id="kb-root">' + src + '</div>', 'text/html');
+  const root = doc.getElementById('kb-root');
+  const KEEP = new Set(['h2','h3','h4','p','ul','ol','li','table','thead','tbody','tr','th','td',
+    'blockquote','pre','code','strong','b','em','i','u','br','hr','a','span','div','img','figure',
+    'figcaption','details','summary','mark','kbd','small','sub','sup']);
+  const DROP_ALL = new Set(['script','style','iframe','object','embed','form','input','button','select','textarea','link','meta','base']);
+  const SAFE_ID = /^[\w-]+$/;
+  const clean = (node) => {
+    for (let i = node.childNodes.length - 1; i >= 0; i--) {
+      const n = node.childNodes[i];
+      if (n.nodeType !== 1) continue;
+      const tag = n.tagName.toLowerCase();
+      if (DROP_ALL.has(tag)) { n.remove(); continue; }
+      if (!KEEP.has(tag)) { clean(n); n.replaceWith(...n.childNodes); continue; }
+      for (const attr of [...n.attributes]) {
+        const name = attr.name.toLowerCase(), val = attr.value;
+        const drop =
+          name.startsWith('on') ||
+          (name !== 'style' && name !== 'class' && name !== 'id' && name !== 'title'
+            && !(tag === 'a' && (name === 'href' || name === 'target' || name === 'rel'))
+            && !(tag === 'img' && (name === 'src' || name === 'alt' || name === 'width' || name === 'height' || name === 'loading'))
+            && !(name === 'colspan' || name === 'rowspan'));
+        if (drop || (name === 'href' && !/^(https?:|\/|#)/i.test(val.trim()))
+              || (name === 'src' && !/^(https:|\/)/i.test(val.trim()))
+              || (name === 'id' && !SAFE_ID.test(val))
+              || (name === 'style' && /expression|javascript:/i.test(val))) {
+          n.removeAttribute(attr.name);
+        }
+      }
+      clean(n);
+    }
+  };
+  clean(root);
+  root.querySelectorAll('table').forEach(tb => {
+    if (tb.parentElement && tb.parentElement.classList.contains('table-wrap')) return;
+    const wrap = doc.createElement('div');
+    wrap.className = 'table-wrap';
+    tb.replaceWith(wrap);
+    wrap.appendChild(tb);
+  });
+  return root.innerHTML;
+}
+
+function renderHtmlEntry(src){
+  const doc = new DOMParser().parseFromString('<div id="kb-root">' + sanitizeHtml(src) + '</div>', 'text/html');
+  const root = doc.getElementById('kb-root');
+  const toc = [];
+  root.querySelectorAll('h2').forEach((h, i) => {
+    if (!h.id) h.id = 'kb-sec-' + (i + 1);
+    toc.push({ id: h.id, text: h.textContent.trim() });
+  });
+  const tocHtml = toc.length >= 2 ? `
+    <nav class="toc" aria-label="本文目录">
+      <p class="toc-title">本文目录 · ${toc.length} 个部分</p>
+      <div class="toc-list">${toc.map((t, idx) =>
+        `<button class="toc-item" type="button" data-target="${t.id}">${String(idx + 1).padStart(2, '0')} ${esc(t.text)}</button>`).join('')}
+      </div>
+    </nav>` : '';
+  return { tocHtml, bodyHtml: '<div class="article">' + root.innerHTML + '</div>' };
+}
+
 function renderDetail(n){
   const c = getCat(n.cat);
   const tags = (n.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join('');
   const srcText = String(n.content || '');
   const plainLen = srcText.replace(/\s+/g, '').length;
   const readMins = Math.max(1, Math.round(plainLen / 350));
-  const rich = isRichEntry(srcText)
+  const rich = isHtmlEntry(srcText)
+    ? renderHtmlEntry(srcText || '暂无详细内容')
+    : isRichEntry(srcText)
     ? renderRich(srcText || '暂无详细内容')
     : { tocHtml: '', bodyHtml: `<div class="kb-content">${renderContent(srcText)}</div>` };
   const pageCard = n.page ? `
