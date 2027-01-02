@@ -175,6 +175,91 @@
     font-size:12.5px;color:var(--muted);
   }
 
+  /* ===== 详情：图解页入口卡 ===== */
+  .page-card{
+    display:flex;align-items:center;gap:14px;margin:0 0 20px;padding:14px 16px;border-radius:16px;
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#4338ca 100%);color:#fff;text-decoration:none;
+    box-shadow:0 12px 28px rgba(30,27,75,.22);transition:transform .15s,box-shadow .15s;border:0;
+  }
+  .page-card:hover{transform:translateY(-2px);box-shadow:0 18px 34px rgba(30,27,75,.3)}
+  .page-card .pc-play{
+    width:44px;height:44px;border-radius:13px;flex:none;display:grid;place-items:center;font-size:15px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.24);
+  }
+  .page-card .pc-text{flex:1;min-width:0}
+  .page-card .pc-text b{display:block;font-size:15px;font-weight:700;letter-spacing:.2px;color:#fff}
+  .page-card .pc-text small{display:block;margin-top:3px;font-size:12.5px;color:rgba(255,255,255,.74);line-height:1.5}
+  .page-card .pc-arrow{font-size:18px;opacity:.85;flex:none}
+
+  /* ===== 详情：目录 + 富文本文章 ===== */
+  .toc{
+    margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);
+    box-shadow:0 1px 2px rgba(16,24,40,.03);
+  }
+  .toc-title{margin:0 0 10px;font-size:12px;color:var(--muted);letter-spacing:.8px;font-weight:600}
+  .toc-list{display:flex;flex-wrap:wrap;gap:8px}
+  .toc-item{
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);font-size:13px;line-height:1.4;
+    padding:5px 12px;border-radius:99px;transition:all .15s;max-width:100%;text-align:left;
+  }
+  .toc-item:hover{border-color:#c7cbf7;color:var(--accent);background:#fff}
+
+  .article{font-size:16px;line-height:1.85;color:#252c38;border-top:1px solid var(--line);padding-top:4px}
+  .article h2{
+    display:flex;align-items:center;gap:10px;margin:38px 0 12px;font-size:20.5px;line-height:1.4;font-weight:760;
+    color:var(--ink);letter-spacing:.2px;padding-left:12px;border-left:4px solid var(--accent);scroll-margin-top:74px;
+  }
+  .article h3{
+    margin:24px 0 8px;font-size:16.5px;font-weight:700;color:var(--ink);line-height:1.5;
+    display:flex;align-items:center;gap:8px;
+  }
+  .article h3::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--accent-2);flex:none;transform:rotate(45deg)}
+  .article p{margin:10px 0}
+  .article strong{color:#0f172a;font-weight:700}
+  .article a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(79,70,229,.32);word-break:break-all}
+  .article a:hover{border-bottom-color:var(--accent)}
+  .article code{
+    font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;
+    background:#eef0ff;color:#4338ca;padding:1px 6px;border-radius:6px;word-break:break-word;
+  }
+  .article pre{
+    margin:14px 0;padding:16px 18px;border-radius:14px;background:#0f172a;color:#e2e8f0;overflow-x:auto;
+    font-size:13.5px;line-height:1.75;
+  }
+  .article pre code{background:transparent;color:inherit;padding:0;font-size:inherit;border-radius:0}
+  .article ul,.article ol{margin:10px 0;padding:0;list-style:none}
+  .article li{position:relative;padding:4px 0 4px 22px;margin:2px 0}
+  .article ul > li::before{
+    content:"";position:absolute;left:5px;top:.95em;width:6px;height:6px;border-radius:50%;
+    background:var(--accent);opacity:.75;
+  }
+  .article ol{counter-reset:ol}
+  .article ol > li{counter-increment:ol;padding-left:32px}
+  .article ol > li::before{
+    content:counter(ol);position:absolute;left:0;top:.42em;width:21px;height:21px;border-radius:7px;
+    background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;font-size:11.5px;font-weight:700;
+    display:grid;place-items:center;line-height:1;
+  }
+  .article blockquote{
+    margin:14px 0;padding:13px 16px;border-radius:12px;background:#f1f3ff;border:1px solid #e0e3ff;border-left:4px solid var(--accent);
+    color:#3730a3;font-size:15px;line-height:1.8;
+  }
+  .article blockquote p{margin:2px 0}
+  .article hr{border:0;height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:28px 0}
+  .table-wrap{
+    margin:14px 0;border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:#fff;
+    box-shadow:0 1px 2px rgba(16,24,40,.03);
+  }
+  .article table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;min-width:520px}
+  .article th{
+    text-align:left;padding:10px 14px;background:#f5f6fa;color:var(--ink);font-weight:700;font-size:13px;
+    white-space:nowrap;border-bottom:1px solid var(--line);
+  }
+  .article td{padding:10px 14px;vertical-align:top;border-bottom:1px solid #eef0f4;color:#333b49}
+  .article tr:last-child td{border-bottom:0}
+  .article tbody tr:nth-child(even) td{background:#fafbfd}
+  .article td:first-child{font-weight:600;color:var(--ink)}
+
   .toast{
     position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);opacity:0;pointer-events:none;
     background:#1f2937;color:#fff;font-size:13px;padding:9px 16px;border-radius:10px;
@@ -198,6 +283,9 @@
     .detail-wrap{padding:24px 18px 70px}
     .detail-title{font-size:23px}
     .detail-content{font-size:15.5px;line-height:1.95}
+    .article{font-size:15.5px;line-height:1.8}
+    .article h2{font-size:18px;margin-top:30px}
+    .article h3{font-size:15.5px}
   }
 </style>
 </head>
@@ -267,6 +355,7 @@
       <span class="crumb" id="crumb"></span>
     </div>
     <div class="right">
+      <a class="btn primary" id="btn-page" target="_blank" rel="noopener" hidden>↗ 图解页</a>
       <button class="btn" id="btn-copy" type="button">复制全文</button>
     </div>
   </div>
@@ -308,6 +397,9 @@ function normalizeNote(r){
     tags: Array.isArray(r.tags) ? r.tags : [],
     summary: r.summary || '',
     content: r.content || '',
+    page: r.page || '',
+    pageTitle: r.pageTitle || '',
+    pageDesc: r.pageDesc || '',
     date: r.date || '',
     createdAt: t,
     updatedAt: r.updatedAt || t
@@ -477,10 +569,166 @@ function getNoteFromHash(){
   return state.notes.find(n => n.id === id) || null;
 }
 
+/* ============ Markdown-lite 富文本排版 ============
+   支持的写法（notes-data.js 的 content 字段）：
+     ## 章节       ### 小节       - 无序项       1. 有序项
+     > 提示条      ``` 代码块      | a | b | 表格  ---  分隔线
+     **加粗**      `行内代码`      [文字](https://链接)   裸链接自动识别
+   不写任何标记的旧条目会按普通段落/列表自然降级。 */
+function mdToPlain(s){
+  return String(s || '')
+    .replace(/^```[a-z]*\n?/gm, '')
+    .replace(/^#{2,4}\s+/gm, '')
+    .replace(/^>\s?/gm, '')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1 $2')
+    .replace(/^\|(?:\s*:?-{2,}:?\s*\|)+\s*$/gm, '')
+    .replace(/\|/g, ' ');
+}
+function stripInlineMd(s){
+  return String(s || '')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1');
+}
+function inlineMd(escaped){
+  const tok = [];
+  const keep = (html) => '\u0001' + (tok.push(html) - 1) + '\u0002';
+  let t = escaped;
+  t = t.replace(/`([^`]+)`/g, (_, c) => keep('<code>' + c + '</code>'));
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, txt, url) =>
+    keep('<a href="' + url + '" target="_blank" rel="noopener">' + txt.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>') + '</a>'));
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  t = t.replace(/https?:\/\/[^\s<>"'）】」，。；]+/g, (u) => keep('<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>'));
+  for (let k = 0; k < 5 && t.indexOf('\u0001') !== -1; k++) {
+    t = t.replace(/\u0001(\d+)\u0002/g, (_, i) => tok[+i]);
+  }
+  return t;
+}
+function renderRich(text){
+  const lines = String(text || '').replace(/\r\n?/g, '\n').split('\n');
+  const toc = [];
+  let html = '', i = 0, secNo = 0;
+  let para = [];
+  let list = null;
+
+  const flushPara = () => {
+    if (para.length) {
+      html += '<p>' + para.map(x => inlineMd(esc(x))).join('<br>') + '</p>';
+      para = [];
+    }
+  };
+  const flushList = () => {
+    if (list) {
+      html += '<' + list.type + '>' + list.items.map(it => '<li>' + inlineMd(esc(it)) + '</li>').join('') + '</' + list.type + '>';
+      list = null;
+    }
+  };
+  const flushAll = () => { flushPara(); flushList(); };
+
+  while (i < lines.length) {
+    const line = lines[i].trim();
+    if (!line) { flushAll(); i++; continue; }
+
+    if (/^```/.test(line)) {
+      flushAll();
+      const buf = [];
+      i++;
+      while (i < lines.length && !/^```/.test(lines[i].trim())) { buf.push(lines[i]); i++; }
+      i++;
+      html += '<pre><code>' + esc(buf.join('\n')) + '</code></pre>';
+      continue;
+    }
+    let m;
+    if ((m = line.match(/^##\s+(.+)$/))) {
+      flushAll(); secNo++;
+      const id = 'sec-' + secNo;
+      toc.push({ id, text: stripInlineMd(m[1]) });
+      html += '<h2 id="' + id + '">' + inlineMd(esc(m[1])) + '</h2>';
+      i++; continue;
+    }
+    if ((m = line.match(/^#{3,4}\s+(.+)$/))) {
+      flushAll();
+      html += '<h3>' + inlineMd(esc(m[1])) + '</h3>';
+      i++; continue;
+    }
+    if (/^-{3,}$/.test(line)) { flushAll(); html += '<hr>'; i++; continue; }
+
+    if (/^>/.test(line)) {
+      flushAll();
+      const buf = [];
+      while (i < lines.length && /^>/.test(lines[i].trim())) {
+        buf.push(lines[i].trim().replace(/^>\s?/, '')); i++;
+      }
+      html += '<blockquote>' + buf.map(x => '<p>' + inlineMd(esc(x)) + '</p>').join('') + '</blockquote>';
+      continue;
+    }
+    if (/^\|.*\|\s*$/.test(line)) {
+      flushAll();
+      const rows = [];
+      while (i < lines.length && /^\|.*\|\s*$/.test(lines[i].trim())) { rows.push(lines[i].trim()); i++; }
+      const cells = r => r.replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+      const isSep = r => cells(r).every(c => /^:?-{2,}:?$/.test(c));
+      let head = null; const body = [];
+      rows.forEach((r, idx) => {
+        if (isSep(r)) return;
+        if (idx === 0) head = cells(r); else body.push(cells(r));
+      });
+      html += '<div class="table-wrap"><table>';
+      if (head) html += '<thead><tr>' + head.map(c => '<th>' + inlineMd(esc(c)) + '</th>').join('') + '</tr></thead>';
+      html += '<tbody>' + body.map(r => '<tr>' + r.map(c => '<td>' + inlineMd(esc(c)) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>';
+      continue;
+    }
+    if ((m = line.match(/^[-*+]\s+(.+)$/))) {
+      flushPara();
+      if (list && list.type !== 'ul') flushList();
+      if (!list) list = { type: 'ul', items: [] };
+      list.items.push(m[1]); i++; continue;
+    }
+    if ((m = line.match(/^\d+[.)、]\s+(.+)$/))) {
+      flushPara();
+      if (list && list.type !== 'ol') flushList();
+      if (!list) list = { type: 'ol', items: [] };
+      list.items.push(m[1]); i++; continue;
+    }
+    flushList();
+    para.push(line);
+    i++;
+  }
+  flushAll();
+
+  const tocHtml = toc.length >= 2 ? `
+    <nav class="toc" aria-label="本文目录">
+      <p class="toc-title">本文目录 · ${toc.length} 个部分</p>
+      <div class="toc-list">${toc.map((t, idx) =>
+        `<button class="toc-item" type="button" data-target="${t.id}">${String(idx + 1).padStart(2, '0')} ${esc(t.text)}</button>`).join('')}
+      </div>
+    </nav>` : '';
+
+  return { tocHtml, bodyHtml: '<div class="article">' + html + '</div>' };
+}
+
 function renderDetail(n){
   const c = getCat(n.cat);
   const tags = (n.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join('');
+  const rich = renderRich(n.content || '暂无详细内容');
+  const pageCard = n.page ? `
+    <a class="page-card" href="${esc(n.page)}" target="_blank" rel="noopener">
+      <span class="pc-play">▶</span>
+      <span class="pc-text">
+        <b>${esc(n.pageTitle || '打开原版图解页')}</b>
+        <small>${esc(n.pageDesc || '点击在新窗口查看完整互动页面')}</small>
+      </span>
+      <span class="pc-arrow">↗</span>
+    </a>` : '';
+
   $('#crumb').textContent = n.title;
+  const pageBtn = $('#btn-page');
+  if (pageBtn) {
+    if (n.page) { pageBtn.href = n.page; pageBtn.hidden = false; }
+    else { pageBtn.hidden = true; pageBtn.removeAttribute('href'); }
+  }
   $('#detail-wrap').innerHTML = `
     <div class="detail-meta">
       <span class="cat-chip"><span class="cat-dot" style="background:${c.color}"></span>${esc(c.icon)} ${esc(c.name)}</span>
@@ -489,14 +737,22 @@ function renderDetail(n){
     </div>
     <h1 class="detail-title">${esc(n.title)}</h1>
     ${n.summary ? `<p class="detail-summary">${esc(n.summary)}</p>` : ''}
+    ${pageCard}
     ${tags ? `<div class="detail-tags">${tags}</div>` : ''}
-    <pre class="detail-content">${esc(n.content || '暂无详细内容')}</pre>
+    ${rich.tocHtml}
+    ${rich.bodyHtml}
     <div class="detail-foot">
       <span>来自我的学习总结知识库 · 只读展示</span>
       <button class="btn" id="btn-back2" type="button">← 返回知识库</button>
     </div>`;
   const b2 = $('#btn-back2');
   if (b2) b2.addEventListener('click', goBack);
+  $('#detail-wrap').querySelectorAll('.toc-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById(btn.dataset.target);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
   $('#detail-scroll').scrollTop = 0;
   document.title = n.title + ' · 我的知识库';
 }
@@ -532,7 +788,7 @@ function goBack(){
 function copyCurrent(){
   const n = state.notes.find(x => x.id === state.currentId);
   if (!n) return;
-  const text = `${n.title}\n\n${n.summary ? '一句话总结：' + n.summary + '\n\n' : ''}${n.content}`;
+  const text = `${n.title}\n\n${n.summary ? '一句话总结：' + n.summary + '\n\n' : ''}${mdToPlain(n.content)}`;
   const done = () => toast('已复制到剪贴板');
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
