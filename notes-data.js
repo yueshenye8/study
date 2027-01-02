@@ -249,5 +249,20 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-02",
     "content": "- 是什么：github.com/openfilm/openfilm，MIT 开源的 AI 视频智能体（2026-10-04 建仓，12-30 约 1.2 万 Star，当前 0.6.1，官网 openfilm.dev 有中文版）。把 Claude Code、Codex、Cursor、Qwen Code、DeepSeek 等任何能跑命令的编程智能体变成剪辑师。\n- 原理：一部片 = 一个文件夹 + film.html（按轨道摆片段/文字/字幕/配音/音乐，CSS 排版）；每个镜头是一个网页，暴露 frame(t) 函数，同一 t 永远画出同一帧（确定性），可用 CSS/SVG/Canvas/WebGL/three.js，不依赖 Remotion、HyperFrames；并行渲染最高 4K（--4k/--blur/--alpha）。\n- 人机协作：本地 Studio（Chrome/Edge）四个编辑器——Screening（全屏点哪改哪）、Edit（多轨时间线）、Canvas（画布规划）、Color（色轮+示波器+LUT）；圈选/点选让智能体改，手改存入 overrides，智能体重写代码不覆盖；时间线可导出 Final Cut Pro / Premiere / DaVinci Resolve。\n- 安装：桌面版（macOS/Windows，自带 ffmpeg、浏览器、内置智能体，可接自己的 Codex/Claude Code）；或 npx skills add openfilm/openfilm（需 Node 22.2+、ffmpeg）；或 npx -y openfilm@latest；或 MCP 接入。命令：openfilm open / film look（抽帧自检缺图、裁字、字体）/ film render / film export / film history / doctor。\n- 费用与边界：剪辑、渲染、本机转文字与抠图免费、不用账号；生成配音/音乐/图片/视频要自备 key（ElevenLabs、OpenAI、Google、fal，也有豆包/火山）或 OpenFilm 积分；桌面内置智能体走 OpenFilm 余额，接自己的 Codex 只耗 Codex 额度。素材本地链接不复制。项目年轻日更；内置智能体以用户身份直接跑命令，不逐条确认。\n- 与 HyperFrames 对比：同为「AI 写网页→逐帧渲染 MP4」。OpenFilm 偏本地 + 手动精修（MIT、四编辑器、导出专业剪辑软件）；HyperFrames（HeyGen，Apache 2.0）偏托管 Studio + 约 450 个现成组件 + Free/Pro $25 月费，可并存互补。\n- 抖音视频（尔东陈述，109 秒）演示：一句话改片（开头再抓人、节奏快但别让人感觉快、横版改竖版、再来十个版本）；可不给素材直接「许愿」；Chat/Studio 双模式；可并行 10 个项目；该期视频本身即用 OpenFilm 制作。"
+  },
+  {
+    "id": "opengame-gui-mcp-game-ui-references",
+    "cat": "ai",
+    "title": "OpenGame GUI MCP：1.5万张 AI 重绘游戏 UI 参考，免 Key 接入",
+    "summary": "免 API Key 的游戏界面参考库 MCP：按风格锁定同一套 5~15 屏参考再设计 UI，治 AI 的网页味；图是 AI 重绘非真实截图，别照搬商用。",
+    "tags": [
+      "MCP",
+      "游戏UI",
+      "AI游戏开发",
+      "Codex",
+      "OpenGame GUI"
+    ],
+    "date": "2027-01-02",
+    "content": "- 是什么：OpenGame 的 Game UI Database，免费游戏界面参考库，15,112 张 1920×1080 屏幕、1,574 套（每套 5~15 屏同一风格，涵盖主菜单/背包/技能树/HUD/设置等 29 种屏幕类型，8 大类），另有 1,574 段 6 秒玩法片段。\n- 接入（免 API Key、免账号）：远程 Streamable HTTP MCP，地址 https://gui.opengame.io/mcp 。Codex 在 ~/.codex/config.toml 加 [mcp_servers.opengame-gui] 和 url = \"https://gui.opengame.io/mcp\"；Claude Code 用 claude mcp add --transport http opengame-gui https://gui.opengame.io/mcp；Codex CLI 用 codex mcp add opengame-gui --url https://gui.opengame.io/mcp。2027-01-02 已装进本机 Codex 桌面版，实测 initialize 成功、7 个工具：search_screens / search_sets / get_set / get_screen / get_gameplay_video / list_types / get_my_library。\n- 推荐用法：让 AI 先 search_sets 锁同一套风格 → get_screen 看图 → 拆 5 个维度（布局结构、字体规范、图标质感、色彩方案、信息层级）→ 再出自己游戏的 UI；不要东拼西凑不同游戏的界面，否则主菜单/背包/技能树风格会乱。\n- 踩坑与边界：所有图是 AI（Nano Banana 2）按已发售游戏风格重绘的概念图，不是真实游戏截图；与原版 Game UI Database（2,050 款游戏 81,021 屏）存在抓取重绘争议；适合找风格方向，别当真实竞品截图精学，别照搬商用。\n- 来源：抖音「深深聊玩法」视频《AI做游戏必备的4套MCP工具》第 3 个推荐（另三套为 Blender MCP、Unity MCP、Godot MCP）。"
   }
 ];
