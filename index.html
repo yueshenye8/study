@@ -517,7 +517,7 @@ function renderCats(){
   $('#count-all').textContent = state.notes.length;
   $('#nav-all').classList.toggle('active', state.activeCat === 'all');
 
-  $('#cat-list').innerHTML = state.cats.map(c => `
+  $('#cat-list').innerHTML = state.cats.filter(c => (counts[c.id] || 0) > 0).map(c => `
     <button class="nav-item ${state.activeCat === c.id ? 'active' : ''}" data-cat="${esc(c.id)}" type="button">
       <span class="ico" style="color:${c.color}">${esc(c.icon)}</span>
       <span class="name">${esc(c.name)}</span>
@@ -982,7 +982,7 @@ function renderDetail(n){
   const c = getCat(n.cat);
   const tags = (n.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join('');
   const srcText = String(n.content || '');
-  const plainLen = srcText.replace(/\s+/g, '').length;
+  const plainLen = srcText.replace(/<[^>]*>/g, '').replace(/[#*`>|]/g, '').replace(/\s+/g, '').length;
   const readMins = Math.max(1, Math.round(plainLen / 350));
   const rich = isHtmlEntry(srcText)
     ? renderHtmlEntry(srcText || '暂无详细内容')
