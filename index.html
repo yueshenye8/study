@@ -169,6 +169,66 @@
     font-family:inherit;font-size:16px;line-height:2.0;color:#252c38;
     border-top:1px solid var(--line);padding-top:24px;
   }
+  .detail-progress{position:fixed;left:0;top:0;right:0;height:3px;z-index:40;pointer-events:none}
+  .detail-progress i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);
+    background:linear-gradient(90deg,#4f46e5,#8b5cf6 55%,#ec4899);transition:transform .08s linear}
+  .kb-content{border-top:1px solid var(--line);padding-top:24px;font-size:16px;line-height:1.95;color:#252c38;word-break:break-word}
+  .kb-empty{margin:0;color:var(--muted)}
+  .kb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .kb-item{
+    display:flex;gap:13px;padding:13px 16px;border:1px solid #edf0f6;border-radius:14px;background:#fff;
+    box-shadow:0 1px 2px rgba(16,24,40,.03);
+    animation:kbIn .36s ease both;animation-delay:calc(var(--i,0) * 26ms);
+    transition:border-color .18s,box-shadow .18s,transform .18s;
+  }
+  .kb-item:hover{border-color:#d9def8;box-shadow:0 8px 22px rgba(79,70,229,.08);transform:translateY(-1px)}
+  .kb-num{
+    flex:none;width:26px;height:26px;margin-top:3px;border-radius:9px;display:grid;place-items:center;
+    font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    font-variant-numeric:tabular-nums;letter-spacing:.2px;
+  }
+  .kb-item-body{flex:1;min-width:0;line-height:1.9}
+  .kb-label{
+    display:inline-block;margin-right:8px;padding:1px 9px 2px;border-radius:7px;border:1px solid transparent;
+    font-size:12.5px;font-weight:650;line-height:1.72;vertical-align:1px;white-space:nowrap;
+  }
+  .kb-label[data-tone="info"]{background:#eef0ff;color:#4338ca;border-color:#dfe3ff}
+  .kb-label[data-tone="good"]{background:#ecfdf5;color:#047857;border-color:#a7f3d0}
+  .kb-label[data-tone="warn"]{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+  .kb-label[data-tone="link"]{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+  .kb-link{
+    color:#4338ca;text-decoration:none;border-bottom:1px dashed #a5b4fc;padding-bottom:1px;
+    word-break:break-all;transition:color .15s,border-color .15s,background .15s;
+  }
+  .kb-link::after{content:"↗";font-size:10px;margin-left:2px;opacity:.55;vertical-align:1px;border:0}
+  .kb-link:hover{color:#6d28d9;border-bottom-style:solid;border-color:#8b5cf6;background:#f5f3ff}
+  .kb-plain{margin:0 0 12px;color:#2f3746;white-space:pre-wrap}
+  .kb-plain:last-child{margin-bottom:0}
+  .kb-plain-after{margin-top:16px}
+  .kb-prompts{display:flex;flex-direction:column;gap:12px}
+  .kb-list + .kb-prompts{margin-top:14px}
+  .kb-prompts > .kb-plain{margin:0}
+  .kb-prompt{
+    border:1px solid #e6e9f5;border-radius:14px;padding:14px 16px 15px;
+    background:linear-gradient(180deg,#fbfbff,#f6f7fc);
+    animation:kbIn .36s ease both;animation-delay:calc(var(--i,0) * 26ms);
+  }
+  .kb-prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .kb-prompt-title{font-size:13px;font-weight:700;color:#4338ca;letter-spacing:.2px}
+  .kb-copy-btn{
+    border:1px solid var(--line);background:#fff;border-radius:8px;font-size:11.5px;color:var(--ink-2);
+    padding:3px 10px;line-height:1.6;transition:border-color .15s,color .15s,background .15s;
+  }
+  .kb-copy-btn:hover{border-color:#c7cbf7;color:var(--accent)}
+  .kb-copy-btn.done{color:#047857;border-color:#a7f3d0;background:#ecfdf5}
+  .kb-prompt-body{font-size:14.5px;line-height:1.9;color:#333b4a;white-space:pre-wrap}
+  .kb-prompt-body p{margin:0 0 6px}
+  .kb-prompt-body p:last-child{margin-bottom:0}
+  @keyframes kbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){
+    .kb-item,.kb-prompt{animation:none}
+    .detail-progress i{transition:none}
+  }
   .detail-foot{
     margin-top:36px;padding-top:18px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
@@ -286,6 +346,11 @@
     .article{font-size:15.5px;line-height:1.8}
     .article h2{font-size:18px;margin-top:30px}
     .article h3{font-size:15.5px}
+    .kb-content{font-size:15px;line-height:1.9}
+    .kb-item{padding:11px 12px;gap:10px}
+    .kb-num{width:23px;height:23px;font-size:10.5px;border-radius:8px;margin-top:2px}
+    .kb-label{font-size:12px;padding:1px 8px 2px}
+    .kb-prompt{padding:12px 13px 13px}
   }
 </style>
 </head>
@@ -349,6 +414,7 @@
 
 <!-- ===== 视图二：全屏详情 ===== -->
 <section class="detail-view" id="detail-view" hidden>
+  <div class="detail-progress" aria-hidden="true"><i id="kb-progress"></i></div>
   <div class="detail-topbar">
     <div class="left">
       <button class="back-btn" id="btn-back" type="button">← 返回知识库</button>
@@ -709,10 +775,138 @@ function renderRich(text){
   return { tocHtml, bodyHtml: '<div class="article">' + html + '</div>' };
 }
 
+/* ============ 详情正文：结构化渲染 ============ */
+function shortUrl(u){
+  let d = String(u).replace(/^https?:\/\//i, '').replace(/^www\./i, '');
+  if (d.length <= 58) return d;
+  return d.slice(0, 42) + '…' + d.slice(-12);
+}
+function fmtPlain(text){
+  let html = esc(text);
+  // 裸域名自动补链接（如 github.com/xxx、eztree.dev）
+  html = html.replace(/(^|[^A-Za-z0-9_/@.-])((?:[A-Za-z0-9][A-Za-z0-9-]*\.)+(?:com|dev|io|app|cn|org|net|ai|xyz|me|tv)(?:\/[\w./#?=&%~+@-]*)?)/g,
+    (m, pre, dom) => pre + `<a class="kb-link" href="https://${dom}" target="_blank" rel="noopener noreferrer" title="https://${dom}">${dom}</a>`);
+  return html;
+}
+function linkify(text){
+  const re = /https?:\/\/[^\s<>"'（）【】，。；、！？]+/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(text))) {
+    out += fmtPlain(text.slice(last, m.index));
+    const url = m[0].replace(/[.,;!?)\]】]+$/, '');
+    const tail = m[0].slice(url.length);
+    out += `<a class="kb-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" title="${esc(url)}">${esc(shortUrl(url))}</a>`;
+    out += fmtPlain(tail);
+    last = m.index + m[0].length;
+  }
+  out += fmtPlain(text.slice(last));
+  return out;
+}
+function labelTone(label){
+  if (/踩坑|注意|坑|风险|边界|限制|授权|问题|原因|代价|不足|失效|失败|为何|为什么/.test(label)) return 'warn';
+  if (/地址|链接|在线|仓库|Demo|来源|入口|下载|图例|图册|说明页|体验/i.test(label)) return 'link';
+  if (/做法|解决|用法|推荐|接入|复用|修法|原理|技巧|方案|效果|能力|玩法|交互|功能/.test(label)) return 'good';
+  return 'info';
+}
+function splitLabel(text){
+  const m = text.match(/^([^：:\n]{1,16})[：:]\s*(.+)$/);
+  if (!m) return null;
+  const lab = m[1].trim();
+  if (!lab || lab.length > 14) return null;
+  if (/[，。；、\s]/.test(lab) || /https?/i.test(lab)) return null;
+  for (const [a, b] of [['（', '）'], ['(', ')'], ['【', '】']]) {
+    let ca = 0, cb = 0;
+    for (const ch of lab) { if (ch === a) ca++; if (ch === b) cb++; }
+    if (ca !== cb) return null;
+  }
+  return { label: lab, rest: m[2] };
+}
+function renderInlineBody(text){
+  const sp = splitLabel(text);
+  if (!sp) return linkify(text);
+  return `<span class="kb-label" data-tone="${labelTone(sp.label)}">${esc(sp.label)}</span>${linkify(sp.rest)}`;
+}
+function renderTextBlock(lines, afterList){
+  const text = lines.join('\n');
+  const hasHead = /^\s*【.+?】\s*$/m.test(text);
+  if (!hasHead) {
+    const paras = text.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+    if (!paras.length) return '';
+    return `<div class="kb-plain${afterList ? ' kb-plain-after' : ''}">` + paras.map(p => `<p>${linkify(p)}</p>`).join('') + '</div>';
+  }
+  const out = [];
+  let cur = null, idx = 0;
+  const pushCur = () => {
+    if (!cur) return;
+    const body = cur.lines.join('\n').trim();
+    if (body) {
+      const paras = body.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
+      out.push(`<div class="kb-prompt" style="--i:${Math.min(idx++, 14)}"><div class="kb-prompt-head"><span class="kb-prompt-title">${esc(cur.title)}</span><button class="kb-copy-btn" type="button" data-copy="${esc(body)}">复制</button></div><div class="kb-prompt-body">${paras.map(p => `<p>${linkify(p)}</p>`).join('')}</div></div>`);
+    }
+    cur = null;
+  };
+  for (const line of lines) {
+    const h = line.match(/^\s*【(.+?)】\s*$/);
+    if (h) { pushCur(); cur = { title: h[1], lines: [] }; }
+    else if (cur) cur.lines.push(line);
+    else if (line.trim()) out.push(`<p class="kb-plain">${linkify(line.trim())}</p>`);
+  }
+  pushCur();
+  return `<div class="kb-prompts">${out.join('')}</div>`;
+}
+function renderContent(raw){
+  const src = String(raw || '').replace(/\r\n?/g, '\n');
+  if (!src.trim()) return '<p class="kb-empty">暂无详细内容</p>';
+  const html = [];
+  let items = [], buffered = [], sawList = false;
+  const flushList = () => {
+    if (!items.length) return;
+    html.push('<ul class="kb-list">' + items.map((t, i) =>
+      `<li class="kb-item" style="--i:${Math.min(i, 14)}"><span class="kb-num">${String(i + 1).padStart(2, '0')}</span><div class="kb-item-body">${renderInlineBody(t)}</div></li>`
+    ).join('') + '</ul>');
+    items = [];
+  };
+  const flushText = () => {
+    if (!buffered.length) return;
+    const block = renderTextBlock(buffered, sawList);
+    if (block) html.push(block);
+    buffered = [];
+  };
+  for (const line of src.split('\n')) {
+    const m = line.match(/^\s*-\s+(.*)$/);
+    if (m) { flushText(); items.push(m[1]); sawList = true; }
+    else { flushList(); buffered.push(line); }
+  }
+  flushList();
+  flushText();
+  return html.join('');
+}
+function updateProgress(){
+  const bar = $('#kb-progress');
+  if (!bar) return;
+  const docMax = document.documentElement.scrollHeight - window.innerHeight;
+  let p = docMax > 4 ? window.scrollY / docMax : 0;
+  const sc = $('#detail-scroll');
+  if (sc && sc.scrollHeight > sc.clientHeight + 4 && sc.scrollTop > 0) {
+    p = sc.scrollTop / (sc.scrollHeight - sc.clientHeight);
+  }
+  bar.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
+}
+
+function isRichEntry(s){
+  return /^#{2,4}\s/m.test(s) || /^```/m.test(s) || /^>\s?/m.test(s) || /^\|.*\|\s*$/m.test(s)
+    || /\*\*[^*\n]+\*\*/.test(s) || /\[[^\]\n]+\]\(https?:\/\//.test(s) || /^\s*\d+[.)、]\s+/m.test(s);
+}
+
 function renderDetail(n){
   const c = getCat(n.cat);
   const tags = (n.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join('');
-  const rich = renderRich(n.content || '暂无详细内容');
+  const srcText = String(n.content || '');
+  const plainLen = srcText.replace(/\s+/g, '').length;
+  const readMins = Math.max(1, Math.round(plainLen / 350));
+  const rich = isRichEntry(srcText)
+    ? renderRich(srcText || '暂无详细内容')
+    : { tocHtml: '', bodyHtml: `<div class="kb-content">${renderContent(srcText)}</div>` };
   const pageCard = n.page ? `
     <a class="page-card" href="${esc(n.page)}" target="_blank" rel="noopener">
       <span class="pc-play">▶</span>
@@ -734,6 +928,8 @@ function renderDetail(n){
       <span class="cat-chip"><span class="cat-dot" style="background:${c.color}"></span>${esc(c.icon)} ${esc(c.name)}</span>
       <span class="sep"></span>
       <span>${esc(fmtDate(n))}</span>
+      <span class="sep"></span>
+      <span>${plainLen} 字 · 约 ${readMins} 分钟读完</span>
     </div>
     <h1 class="detail-title">${esc(n.title)}</h1>
     ${n.summary ? `<p class="detail-summary">${esc(n.summary)}</p>` : ''}
@@ -772,6 +968,7 @@ function showDetailView(n){
   $('#detail-view').hidden = false;
   document.body.classList.add('is-detail');
   window.scrollTo(0, 0);
+  requestAnimationFrame(updateProgress);
 }
 
 function route(){
@@ -817,6 +1014,28 @@ $('#sort').addEventListener('change', e => { state.sort = e.target.value; render
 $('#btn-copy').addEventListener('click', copyCurrent);
 $('#btn-back').addEventListener('click', goBack);
 window.addEventListener('hashchange', route);
+window.addEventListener('scroll', updateProgress, { passive: true });
+window.addEventListener('resize', updateProgress);
+
+// 旧式条目里每段提示词卡片的「复制」按钮（事件委托）
+document.addEventListener('click', e => {
+  const btn = e.target && e.target.closest ? e.target.closest('.kb-copy-btn') : null;
+  if (!btn) return;
+  const text = btn.getAttribute('data-copy') || '';
+  const oldText = btn.textContent;
+  const done = () => {
+    toast('已复制这段提示词');
+    btn.textContent = '已复制 ✓';
+    btn.classList.add('done');
+    clearTimeout(btn._t);
+    btn._t = setTimeout(() => { btn.textContent = oldText; btn.classList.remove('done'); }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else {
+    fallbackCopy(text, done);
+  }
+});
 
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && document.body.classList.contains('is-detail')) {
