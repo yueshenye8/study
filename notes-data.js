@@ -240,5 +240,20 @@ window.KB_REMOTE_NOTES = [
     "pageTitle": "打开原版互动图解页（含实测成片 · 画面解剖 · 模板预览）",
     "pageDesc": "10 个板块：定位、成片演示、画面解剖悬停联动、三套模板、五步流程、参数表、实战案例、边界与下一步",
     "updatedAt": "2027-01-02"
+  },
+  {
+    "id": "xingkan-china-hyperframes-promo-index",
+    "cat": "ai",
+    "title": "星瞰中国宣传片 index.html：8 场 HyperFrames 合成与换声重渲",
+    "summary": "52.8 秒 1080p 宣传片根合成：8 个场景宿主 + 普通话旁白与原创配乐，附一键换声、重渲染脚本和 Windows 踩坑。",
+    "tags": [
+      "AI视频剪辑",
+      "HyperFrames",
+      "星瞰中国",
+      "旁白配音"
+    ],
+    "date": "2027-01-02",
+    "content": "<div class=\"callout info\"><p><strong>文件：</strong>本地 <code>D:/WorkBuddy/2027-01-01-21-35-43/xingkan-promo/index.html</code>，HyperFrames 0.10.85 根合成，<code>data-duration=\"52.8\"</code>、1920×1080 @ 30 fps；用 <code>data-composition-src</code> 挂 8 个场景，根音轨为 <code>assets/audio/soundtrack.wav</code>。成片 <code>out/xingkan-china-promo-1080p.mp4</code>：52.8 s / 1920×1080 / H.264+AAC / 75.98 MB / −13.9 LUFS。</p></div>\n<h2>八场时间轴</h2>\n<table><thead><tr><th>场景</th><th>时间</th><th>内容</th></tr></thead><tbody>\n<tr><td>s1-ignite</td><td>0–7.2 s</td><td>星空 + 虹膜开图 + 钩子文案</td></tr>\n<tr><td>s2-numbers</td><td>7.2–14.4 s</td><td>34 省 / 150 城 / 388 名人故事 / 2917 词条计数</td></tr>\n<tr><td>s3-reveal</td><td>14.4–19.2 s</td><td>品牌徽标 + 星瞰中国 · 人文风物图鉴</td></tr>\n<tr><td>s4-province</td><td>19.2–26.4 s</td><td>光标点湖南 → 涟漪 → 缩放穿门 → 省图字幕</td></tr>\n<tr><td>s5-city</td><td>26.4–36.0 s</td><td>点张家界 → 城市卡片 2× 特写 + 三张实名注解</td></tr>\n<tr><td>s6-montage</td><td>36.0–40.8 s</td><td>八省快切，每 0.6 s 一省，与鼓点、省名配音对齐</td></tr>\n<tr><td>s7-claim</td><td>40.8–46.8 s</td><td>一图在手，山河皆可寻访（金字流光）</td></tr>\n<tr><td>s8-endcard</td><td>46.8–52.8 s</td><td>品牌落版 + 三卖点胶囊 + CTA</td></tr>\n</tbody></table>\n<h2>写法约定</h2>\n<ul><li>每场是独立子合成 <code>compositions/sX.html</code>，内部 <code>data-start/data-duration</code> 相对本场；所有动画走 GSAP 暂停时间线并注册 <code>window.__timelines[\"sX\"]</code>。</li>\n<li>计数用对象 + <code>onUpdate</code>，不用 <code>Date.now()</code> / <code>Math.random()</code>；字幕容器标 <code>data-track-kind=\"captions\"</code>，装饰层标 <code>data-layout-ignore</code>，大标题标 <code>data-layout-allow-overflow</code>。</li>\n<li>截图由 Playwright + Edge 在 dsf=2 下从真实看板采 3840×2160，在 1080p 合成中缩小即 2× 超采样；点击点坐标用 <code>tools/probe_coords.py</code> 实测。</li></ul>\n<h2>声音与常用命令</h2>\n<ul><li>旁白：edge-tts 微软普通话男声 <code>zh-CN-YunjianNeural</code>（rate −4%、pitch −2 Hz），8 句正文 + 8 个省名单词；首版用本地 Kokoro <code>zm_yunyang</code> 带口音、ASR 几乎全错，已弃用。试听页 <code>qa/voice-preview/index.html</code> 可对比云健/云扬/云希等 8 个可用音色。</li>\n<li>配乐与音效：<code>tools/make_music.py</code> 用 numpy 程序化合成 100 BPM 八段制式（古筝/钢琴/太鼓/riser/impact）；<code>tools/mix_audio.py</code> 做旁白对齐、侧链闪避（常规压 62%、快切压 42%）与 loudnorm。</li>\n<li><code>bash tools/rebuild.sh --lint</code> 快速校验，<code>bash tools/rebuild.sh</code> 重渲染（约 6–10 分钟）；<code>bash tools/switch_voice.sh zh-CN-YunyangNeural yunyang -4% -2Hz</code> 一键换声 → 重混 → 渲染。换声后句内停顿变化，s3 字幕擦入与 s8 落版 CTA 需微调 0.2–0.4 s。</li></ul>\n<h2>Windows 踩坑</h2>\n<div class=\"callout warn\"><p><strong>渲染：</strong>必须显式设 <code>HYPERFRAMES_BROWSER_PATH</code> 指向本机 chrome.exe，否则会去下载 chrome-headless-shell 卡住；C 盘剩余 &lt;1 GB 时渲染报 <code>Low disk space</code>，把 <code>TMP/TEMP/TMPDIR</code> 指到 D 盘即可；上述脚本已自动处理。<br><strong>旁白：</strong>edge-tts 前必须清空 <code>HTTP_PROXY/HTTPS_PROXY/ALL_PROXY</code>，否则本地代理对微软端点返回 400。</p></div>",
+    "updatedAt": "2027-01-02"
   }
 ];
