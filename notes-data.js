@@ -233,5 +233,21 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-01",
     "content": "- 仓库：https://github.com/KyrieAI-Lab/interactive-3d-city-sandbox （作者 Kyrie 的 AI 实验室，AGPL-3.0-only）；抖音视频「3D城市沙盘作品全部开源啦」指的就是它：视频时开源深圳/上海/杭州，main 分支后加了广州。\n- 离线包（v1.0.0 三城，208MB）：https://github.com/KyrieAI-Lab/interactive-3d-city-sandbox/releases/download/v1.0.0/three-city-sandbox-offline-v1.0.0.zip ，解压双击 city-sandbox.html，用支持 WebGL2 的 Chrome/Edge 离线打开；左上角切城市，右上角切日景/夜景灯光秀。\n- 技术栈：Three.js 0.174.0 + esbuild 0.25 打成 IIFE 内联进单个 HTML（离线版约 283MB），Node≥20：npm ci && npm run build → dist/city-sandbox.html；纯前端无框架、无后端。\n- 内容：深圳南山、上海浦东+外滩、杭州西湖+钱塘江、广州白云山+珠江新城四个场景，共 42 座可单独编辑地标（Blender 建模 GLB，gzip+base64 内嵌；另有 597MB Blender 工程包）。\n- 数据：OpenStreetMap（ODbL）、Copernicus Sentinel-2 影像、Copernicus DEM GLO-30、ESA WorldCover、CNBH-10m/CMAB 建筑高度、AWS Terrain Tiles；地标参考 Wikimedia Commons 照片，Poly Haven CC0 材质。\n- 本地副本（2027-01-01 下载，SHA-256 校验通过）：C:\\Users\\qyduan\\Doubao\\chats\\2027-01-01\\new-chat-9\\city-sandbox\\，含 三城沙盘离线包-v1.0.0\\city-sandbox.html、interactive-3d-city-sandbox-main\\ 源码、两个 zip 和 SHA256SUMS.txt。\n- 注意：原创程序为 AGPL-3.0-only，分发或改后对外提供网络服务须开源；保留 THIRD_PARTY_NOTICES.md 署名。"
+  },
+  {
+    "id": "openfilm-ai-video-agent",
+    "cat": "ai",
+    "title": "OpenFilm：开源的 AI 视频智能体（AI 写片 + 人可手改）",
+    "summary": "MIT 开源 AI 视频智能体：智能体把片子写成 film.html 网页，本地 Studio 可手改时间线，免费渲染最高 4K，可导出 PR/达芬奇。",
+    "tags": [
+      "OpenFilm",
+      "AI视频剪辑",
+      "HTML转视频",
+      "开源工具",
+      "Claude Code",
+      "Codex"
+    ],
+    "date": "2027-01-02",
+    "content": "- 是什么：github.com/openfilm/openfilm，MIT 开源的 AI 视频智能体（2026-10-04 建仓，12-30 约 1.2 万 Star，当前 0.6.1，官网 openfilm.dev 有中文版）。把 Claude Code、Codex、Cursor、Qwen Code、DeepSeek 等任何能跑命令的编程智能体变成剪辑师。\n- 原理：一部片 = 一个文件夹 + film.html（按轨道摆片段/文字/字幕/配音/音乐，CSS 排版）；每个镜头是一个网页，暴露 frame(t) 函数，同一 t 永远画出同一帧（确定性），可用 CSS/SVG/Canvas/WebGL/three.js，不依赖 Remotion、HyperFrames；并行渲染最高 4K（--4k/--blur/--alpha）。\n- 人机协作：本地 Studio（Chrome/Edge）四个编辑器——Screening（全屏点哪改哪）、Edit（多轨时间线）、Canvas（画布规划）、Color（色轮+示波器+LUT）；圈选/点选让智能体改，手改存入 overrides，智能体重写代码不覆盖；时间线可导出 Final Cut Pro / Premiere / DaVinci Resolve。\n- 安装：桌面版（macOS/Windows，自带 ffmpeg、浏览器、内置智能体，可接自己的 Codex/Claude Code）；或 npx skills add openfilm/openfilm（需 Node 22.2+、ffmpeg）；或 npx -y openfilm@latest；或 MCP 接入。命令：openfilm open / film look（抽帧自检缺图、裁字、字体）/ film render / film export / film history / doctor。\n- 费用与边界：剪辑、渲染、本机转文字与抠图免费、不用账号；生成配音/音乐/图片/视频要自备 key（ElevenLabs、OpenAI、Google、fal，也有豆包/火山）或 OpenFilm 积分；桌面内置智能体走 OpenFilm 余额，接自己的 Codex 只耗 Codex 额度。素材本地链接不复制。项目年轻日更；内置智能体以用户身份直接跑命令，不逐条确认。\n- 与 HyperFrames 对比：同为「AI 写网页→逐帧渲染 MP4」。OpenFilm 偏本地 + 手动精修（MIT、四编辑器、导出专业剪辑软件）；HyperFrames（HeyGen，Apache 2.0）偏托管 Studio + 约 450 个现成组件 + Free/Pro $25 月费，可并存互补。\n- 抖音视频（尔东陈述，109 秒）演示：一句话改片（开头再抓人、节奏快但别让人感觉快、横版改竖版、再来十个版本）；可不给素材直接「许愿」；Chat/Studio 双模式；可并行 10 个项目；该期视频本身即用 OpenFilm 制作。"
   }
 ];
