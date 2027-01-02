@@ -264,5 +264,20 @@ window.KB_REMOTE_NOTES = [
     ],
     "date": "2027-01-02",
     "content": "- 是什么：OpenGame 的 Game UI Database，免费游戏界面参考库，15,112 张 1920×1080 屏幕、1,574 套（每套 5~15 屏同一风格，涵盖主菜单/背包/技能树/HUD/设置等 29 种屏幕类型，8 大类），另有 1,574 段 6 秒玩法片段。\n- 接入（免 API Key、免账号）：远程 Streamable HTTP MCP，地址 https://gui.opengame.io/mcp 。Codex 在 ~/.codex/config.toml 加 [mcp_servers.opengame-gui] 和 url = \"https://gui.opengame.io/mcp\"；Claude Code 用 claude mcp add --transport http opengame-gui https://gui.opengame.io/mcp；Codex CLI 用 codex mcp add opengame-gui --url https://gui.opengame.io/mcp。2027-01-02 已装进本机 Codex 桌面版，实测 initialize 成功、7 个工具：search_screens / search_sets / get_set / get_screen / get_gameplay_video / list_types / get_my_library。\n- 推荐用法：让 AI 先 search_sets 锁同一套风格 → get_screen 看图 → 拆 5 个维度（布局结构、字体规范、图标质感、色彩方案、信息层级）→ 再出自己游戏的 UI；不要东拼西凑不同游戏的界面，否则主菜单/背包/技能树风格会乱。\n- 踩坑与边界：所有图是 AI（Nano Banana 2）按已发售游戏风格重绘的概念图，不是真实游戏截图；与原版 Game UI Database（2,050 款游戏 81,021 屏）存在抓取重绘争议；适合找风格方向，别当真实竞品截图精学，别照搬商用。\n- 来源：抖音「深深聊玩法」视频《AI做游戏必备的4套MCP工具》第 3 个推荐（另三套为 Blender MCP、Unity MCP、Godot MCP）。"
+  },
+  {
+    "id": "swarm-video-skill-multi-cursor",
+    "cat": "ai",
+    "title": "swarm-video-skill：给成片套上多鼠标蜂群剪辑演示",
+    "summary": "把成片放进播放器，28 只彩色光标+11 轨时间线在剪辑工作区分工演出；一条命令输出 1080p60 成片与可编辑 Remotion 工程。",
+    "tags": [
+      "AI视频剪辑",
+      "swarm-video-skill",
+      "Remotion",
+      "多鼠标效果",
+      "开源工具"
+    ],
+    "date": "2027-01-02",
+    "content": "- 是什么：github.com/currenttime/swarm-video-skill（MIT，Python + Remotion 4.0.544），给已剪好的成片套一层「多鼠标蜂群剪辑」演出外壳的特效技能；播放器里是真成片，四周光标、时间线、波形全是生成的演示动画。\n- 输入输出：输入一条成片（≥2 秒，横竖方均可）；输出 swarm-video.mp4（默认 1920×1080、60fps、静音、H.264）+ 可编辑 Remotion 工程 project/ + checks/（report.json 16 项质检、contact-sheet.jpg）+ overlay/ 逐帧透明 PNG（可单独拿去二次合成）。\n- 画面：28 只彩色光标分区协作——左上选素材、左下点工具、右侧调参数（滑杆联动）、下方 11 条轨道从空白逐步铺满；每次点击有高亮反馈，片段严格在点击后落轨；中央播放器是保护区，光标不进入。\n- 用法：克隆到 ~/.agents/skills/swarm-video-skill → python scripts/check_skills.py --json → python scripts/run.py \"成片.mp4\" --output 空目录。可选 --template cut|composite|color；--workspace-image 截图 + --layout 归一化坐标（0..1，player/timeline 不可重叠，时间线≥宽40%高16%）换成剪映/AE/达芬奇界面；--recording 改真实工作区录屏（默认 5 倍速静音，先 --analyze-only 校坐标）；另有 --start/--end、--fps、--speed、--concurrency。\n- 环境：Python ≥3.11（numpy、Pillow）、Node ≥22.13 + npm、FFmpeg/ffprobe；首次联网装 245 个 npm 包并下载 131.1MB Chrome Headless Shell，之后复用。本机已装在 C:\\Users\\qyduan\\.agents\\skills\\swarm-video-skill。\n- 实测案例（2027-01-02，i7-8565U/16G）：10 秒竖版《星瞰中国》1080×1920 → 1920×1080、60fps、10.0s、6.77MB 静音成片，600 帧，16 项质检全过；先跑 3 秒×30fps（90 帧）冒烟测试再跑全量。\n- 边界：时间线/波形/轨迹是演的，不是真实操作录屏；不带原片音轨，无字幕 BGM；输入 ≥2 秒、输出目录必须为空；只适用「剪辑工作区」一种布景——抖音里光标在 Blender 3D 场景建模是作者另改版本，原版装不上；check_skills 会报 4 个 Remotion 指导技能缺失，但不阻塞预置工程渲染。\n- 图解说明页（10 个板块 + 内嵌实测成片）：https://4mk0gxw1hf010.doubao.link/app/app_17n0fwb5bgf"
   }
 ];
